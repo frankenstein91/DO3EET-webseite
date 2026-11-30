@@ -1,6 +1,6 @@
 +++
 title = 'Aomori Day 2: Apple Chōzuya, Shōwa Daibutsu – and Empty Stalls Without Nokkedon at 14:50'
-date = "2026-11-30T17:27:00+09:00"
+date = "2026-11-30T21:00:00+09:00"
 draft = false
 author = "Frank Tornack"
 summary = "Day two in Aomori—from a calm morning across Hirota, Kaneuminari, and Utou Shrine to Seiryu-ji Temple and the Shōwa Daibutsu, ending in a fatal swap of the last two stops: why unmaintained Google Maps hours ruined my planned Nokkedon lunch at the Aomori Gyosai Center at 14:50."

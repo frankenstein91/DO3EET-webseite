@@ -1,6 +1,6 @@
 +++
 title = 'Aomori Tag 2: Apfel-Chōzuya, Shōwa Daibutsu – und um 14:50 Uhr ohne Nokkedon vor leeren Ständen'
-date = "2026-11-30T17:27:00+09:00"
+date = "2026-11-30T21:00:00+09:00"
 draft = false
 author = "Frank Tornack"
 summary = "Zweiter Tag in Aomori – von einem entspannten Vormittag am Hirota-, Kaneuminari- und Utou-Schrein über den Seiryu-ji-Tempel samt Shōwa Daibutsu bis zum verhängnisvollen Tausch der letzten beiden Programmpunkte: Warum ungepflegte Google-Maps-Öffnungszeiten das erhoffte Nokkedon im Aomori Gyosai Center um 14:50 Uhr zunichtemachten."
