@@ -108,4 +108,8 @@ Belatedly pulling up the official website solved the mystery in the driest possi
 
 And this is where plain disappointment after an otherwise lovely day turns into genuine annoyance: the Aomori Gyosai Center is clearly happy to use **Google Maps** as a free advertising and discovery platform, yet apparently cannot spare **five minutes a month** to keep its actual opening hours accurate there. Especially for a venue that relies on travelers and walk-in visitors, a full hour discrepancy between Google Maps and reality isn't a minor quirk—it's simply frustrating.
 
-Of course, the full truth also calls for a healthy dose of self-irony: it's partly on me for being too comfortable at noon to double-check the official website instead of trusting Google Maps blindly—and managing to outsmart myself right into an empty market hall. Lesson learned. For now, the rest of the day in Aomori needs a bit of re-planning.
+Of course, the full truth also calls for a healthy dose of self-irony: it's partly on me for being too comfortable at noon to double-check the official website instead of trusting Google Maps blindly—and managing to outsmart myself right into an empty market hall. Lesson learned.
+
+## The Final Re-Plan: Hotel → Crêpe → Hotel → MOS Burger
+
+So what did the emergency plan for the rest of the day end up looking like? Fairly unspectacular, yet completely dependable: after the missed Nokkedon, it was back to the **hotel** first, out again for a **crêpe**, back to the **hotel**—and finally off to **MOS Burger**. When the fish market closes early, at least my old Aomori standby from [Summer 2025]({{< ref "/post/JapanSommer2025-Aomori" >}}) never lets me down.

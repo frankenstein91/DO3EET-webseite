@@ -108,4 +108,8 @@ Der verspätete Blick auf die offizielle Website lieferte dann die trockene Aufl
 
 Und genau hier kippt die Enttäuschung nach einem sonst so schönen Tag in ordentlichen Ärger: Das Aomori Gyosai Center nutzt **Google Maps** offensichtlich gern als kostenlose Werbe- und Anlaufplattform, scheint aber nicht einmal **fünf Minuten im Monat** übrig zu haben, um dort seine tatsächlichen Öffnungszeiten aktuell zu halten. Gerade bei einem Ort, der von Laufkundschaft und Reisenden lebt, ist eine glatte Stunde Differenz zwischen Karten-Eintrag und Realität kein kleines Versehen, sondern schlicht ärgerlich.
 
-Gleichzeitig gehört zur Wahrheit natürlich auch eine Portion Selbstironie: Selber schuld, wenn man in der Mittagspause zu bequem ist, kurz auf die Original-Website zu schauen, und sich blind auf Google Maps verlässt – nur um beim vermeintlich cleveren „Punkte-Tauschen“ punktgenau vor dem leeren Markt zu landen. Die Lektion sitzt. Und der restliche Tag in Aomori braucht jetzt erst einmal eine kleine Neuplanung.
+Gleichzeitig gehört zur Wahrheit natürlich auch eine Portion Selbstironie: Selber schuld, wenn man in der Mittagspause zu bequem ist, kurz auf die Original-Website zu schauen, und sich blind auf Google Maps verlässt – nur um beim vermeintlich cleveren „Punkte-Tauschen“ punktgenau vor dem leeren Markt zu landen. Die Lektion sitzt.
+
+## Die finale Neuplanung: Hotel → Crêpe → Hotel → MOS Burger
+
+Und wie sah der Notfallplan für den Rest des Tages aus? Ziemlich unspektakulär, dafür aber absolut verlässlich: Nach dem verpassten Nokkedon ging es erst einmal zurück ins **Hotel**, später noch einmal kurz hinaus für einen **Crêpe**, wieder zurück ins **Hotel** – und zum Abschluss zu **MOS Burger**. Wenn der Fischmarkt schon dichtmacht, ist auf den alten Aomori-Klassiker aus dem [Sommer 2025]({{< ref "/post/JapanSommer2025-Aomori" >}}) wenigstens immer Verlass.
