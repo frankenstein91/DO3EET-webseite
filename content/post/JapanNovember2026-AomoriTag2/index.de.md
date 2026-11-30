@@ -54,9 +54,9 @@ Auf dem weitläufigen Schreingelände lohnte sich noch der Blick auf ein zweites
 
 {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/JapanNovember2026-AomoriTag2/PXL_20261130_003617095.jpg" alt="Aufgeplatzter reifer Granatapfel im kahlen Zweigwerk" width="600" height="1067" >}}
 
-## Weiter zum Utou-Schrein: Katze, rote Brücke und Teichruhe
+## Weiter zum Utou-Schrein: Katzen, rote Brücke und Teichruhe
 
-Nächster Halt war der **Utou-Schrein**. Dort saß zunächst ganz entspannt eine schwarz-weiße Katze auf den abgetretenen Holzstufen vor dem Gebäude und ließ sich von der spätherbstlichen Kühle nicht aus der Ruhe bringen.
+Nächster Halt war der **Utou-Schrein**. Dort waren gleich zwei Katzen unterwegs – allerdings habe ich nur diese eine schwarz-weiße Vertreterin vor die Linse bekommen, die ganz entspannt auf den abgetretenen Holzstufen vor dem Gebäude saß und sich von der spätherbstlichen Kühle nicht aus der Ruhe bringen ließ.
 
 {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/JapanNovember2026-AomoriTag2/PXL_20261130_005727297.jpg" alt="Schwarz-weiße Katze auf den hölzernen Stufen des Utou-Schreins" width="600" height="1067" >}}
 

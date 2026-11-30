@@ -54,9 +54,9 @@ Across the shrine grounds, a second stone dragon fountain tucked under low pine 
 
 {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/JapanNovember2026-AomoriTag2/PXL_20261130_003617095.jpg" alt="Split ripe pomegranate hanging on bare winter branches" width="600" height="1067" >}}
 
-## On to Utou Shrine: Cat, Red Bridge, and Pond Calm
+## On to Utou Shrine: Cats, Red Bridge, and Pond Calm
 
-Next up was **Utou Shrine**, where a black-and-white cat sat calmly on the worn wooden steps, completely unfazed by the chilly late-autumn air.
+Next up was **Utou Shrine**, where two cats were actually hanging around—though I only managed to get this black-and-white one on camera, sitting calmly on the worn wooden steps and completely unfazed by the chilly late-autumn air.
 
 {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/JapanNovember2026-AomoriTag2/PXL_20261130_005727297.jpg" alt="Black-and-white cat sitting on the wooden steps of Utou Shrine" width="600" height="1067" >}}
 
