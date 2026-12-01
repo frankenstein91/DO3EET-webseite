@@ -52,9 +52,9 @@ Wie schon im [Vorjahr]({{< ref "/post/Hakodate2025" >}}) blieb ich in Hakodate k
 
 {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/JapanNovember2026-HakodateTag1/PXL_20261201_040014782.jpg" alt="Blick über die Festungsmauer von Goryōkaku hinauf zum Goryōkaku Tower" width="600" height="1067" >}}
 
-Kaum im Park angekommen, lief mir um kurz nach 13:00 Uhr zunächst ein dreiköpfiges Fernseh- bzw. Kamerateam samt großer Tonangel über den Weg, das am Rande des Geländes drehte.
+Kaum im Park angekommen, lief mir um kurz nach 13:00 Uhr zunächst ein vierköpfiges Fernseh- bzw. Kamerateam samt großer Tonangel über den Weg, das am Rande des Geländes drehte (auf dem Foto ist die vierte Person allerdings gerade hinter den anderen verdeckt).
 
-{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/JapanNovember2026-HakodateTag1/PXL_20261201_040327461.jpg" alt="Dreiköpfiges Kamerateam mit Tonangel bei Dreharbeiten im Goryōkaku-Park" width="1200" height="675" >}}
+{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/JapanNovember2026-HakodateTag1/PXL_20261201_040327461.jpg" alt="Kamerateam mit Tonangel bei Dreharbeiten im Goryōkaku-Park" width="1200" height="675" >}}
 
 Auf dem Innenhof der Sternfestung stand wieder das rekonstruierte **Hakodate Bugyōsho** (das historische Regierungsgebäude), das in der Langzeitbelichtung durch die vorbeilaufenden Besucher schön dynamisch wirkt. Davor grüßten der *„Welcome to HAKODATE!“*-Aufsteller mit Shinsengumi-Vizekommandeur **Hijikata Toshizō** sowie eine der alten Kanonen auf dem Platz.
 
