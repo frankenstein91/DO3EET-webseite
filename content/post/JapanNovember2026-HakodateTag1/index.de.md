@@ -96,7 +96,7 @@ Auf dem Wasser vor dem Kai erhob sich der große, über und über beleuchtete **
 
 Vom Weihnachtsmarkt ging es weiter zur Talstation der **Mount Hakodate Ropeway** und mit der Seilbahn hinauf auf den **334 Meter hohen Gipfel**. Und siehe da: Während mein Google Pixel 9 Pro XL im [Dezember 2025]({{< ref "/post/Hakodate2025" >}}) oben auf der Plattform noch ein unaufschiebbares Zwangsupdate einlegen musste, blieb die Technik diesmal völlig brav und ließ mich in Ruhe fotografieren.
 
-Der Klassiker ist und bleibt das weite Panorama über die sanduhrförmige Landzunge von Hakodate, links und rechts eingerahmt vom dunklen Meer:
+Der Klassiker ist und bleibt das weite Panorama über die sanduhrförmige Landzunge von Hakodate, links und rechts eingerahmt vom dunklen Meer – nicht umsonst oft als „Million-Dollar-Aussicht“ bezeichnet und eine der Schlüsselszenen im 27. *Detektiv-Conan*-Kinofilm ***Meitantei Konan: Hyakuman Doru no Michishirube*** (*Das 1-Million-Dollar-Pentagramm*), in dem neben genau diesem Nachtblick vom Mount Hakodate auch Goryōkaku und Hijikata Toshizō im Mittelpunkt stehen:
 
 {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/JapanNovember2026-HakodateTag1/PXL_20261201_095143983.NIGHT.jpg" alt="Berühmter Nachtblick vom Mount Hakodate über die beleuchtete Landzunge und beide Buchten" width="1200" height="675" >}}
 
