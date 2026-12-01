@@ -44,7 +44,7 @@ Ein kleines Fundstück rund um die Bahnfahrt hat mir auf dem Weg noch ein Schmun
 
 Auf der Überfahrt unter der Tsugaru-Straße ging es durch den **53,85 Kilometer langen Seikan-Tunnel** (davon 23,3 Kilometer unter dem Meeresboden, bis zu 240 Meter unter dem Meeresspiegel). Da sich der Hokkaido-Shinkansen hier auf einem Dreischienengleis die Trasse mit konventionellen Schmalspur-Güterzügen teilt, ist das Tempo im Regelbetrieb ohnehin auf **160 km/h** gedeckelt. Diesmal fiel mir zusätzlich auf, dass der Zug im Tunnel ziemlich **ungleichmäßig verzögerte** – vermutlich, weil nach der Wetterstörung der Takt erst wieder sortiert werden musste.
 
-In **Shin-Hakodate-Hokuto** klappte der Umstieg in den **Hakodate Liner** dafür problemlos. Nach der Ankunft im Bahnhof Hakodate blieb noch kurz Zeit, das Gepäck abzuladen, bevor es direkt in die Stadt ging.
+In **Shin-Hakodate-Hokuto** klappte zwar der Umstieg in den **Hakodate Liner**, allerdings kostete auch das noch einmal Geduld: Der Zubringerzug wartete dort ganze **20 Minuten** auf einen weiteren Anschlusszug, bevor es endlich in die Stadt ging. Nach der Ankunft im Bahnhof Hakodate blieb noch kurz Zeit, das Gepäck abzuladen, und dann startete das Tagesprogramm.
 
 ## Goryōkaku: Straßenbahn, Kamerateam und eine heiße Schoko-Pause
 
