@@ -861,7 +861,7 @@ Dort stand gegen 16:00 Uhr zunächst der **Yukura-Schrein** auf dem Plan: Hinter
 
 {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/JapanNovember2026-HakodateTag2/PXL_20261202_070733330.jpg" alt="Rote Wand mit Hasen-Silhouetten und rundem Fenster voller Hasen-Omikuji am Yukura-Schrein" width="600" height="1067" >}}
 
-Kurz darauf wartete gleich die passende Belohnung für die vielen Kilometer zu Fuß: das öffentliche Straßen-Fußbad (**Ashiyu**) von Yunokawa. Durch die einsetzende Dämmerung leuchtete das heiße Thermalwasser dort von unten in knalligem Grün – perfekt, um die Füße in der Dezemberkälte wieder auf Betriebstemperatur zu bringen.
+Kurz darauf wartete gleich die passende Belohnung für die vielen Kilometer zu Fuß: das öffentliche Straßen-Fußbad (**Ashiyu**) von Yunokawa. Durch die einsetzende Dämmerung leuchtete das heiße Thermalwasser dort von unten in knalligem Grün – perfekt, um die Füße in der Dezemberkälte wieder auf Betriebstemperatur zu bringen. Eine kurze Messung mit dem eingebauten Temperatursensor meines **Google Pixel 9 Pro XL** zeigte an der Wasseroberfläche **fast 42 °C** an – das wärmt tatsächlich bis in die Zehenspitzen durch.
 
 {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/JapanNovember2026-HakodateTag2/PXL_20261202_073516755.jpg" alt="Füße im grün von unten beleuchteten heißen Straßen-Fußbad von Yunokawa" width="1200" height="675" >}}
 
