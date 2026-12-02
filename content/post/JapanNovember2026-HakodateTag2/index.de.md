@@ -123,169 +123,335 @@ Zum Ausprobieren kannst du hier beide Varianten – Raymons ursprünglichen **1-
     }
     .eu-term-badge {
       font-size: 0.7rem;
-      padding: 0.15rem 0.45rem;
+      padding: 0.15rem 0.5rem;
       border: 1px solid var(--accent-color, #00ff41);
       border-radius: 4px;
       color: var(--accent-color, #00ff41);
       background: rgba(0, 255, 65, 0.1);
       white-space: nowrap;
+      font-weight: 700;
     }
     .eu-stage {
       position: relative;
-      height: 310px;
-      padding: 1.25rem 1.5rem 0 1.5rem;
-      background: linear-gradient(180deg, #162447 0%, #1f4068 58%, #2b5876 88%, #1a2433 88%, #10151f 100%);
+      height: 390px;
+      background: linear-gradient(
+        180deg,
+        #0f2447 0%,
+        #1b4575 38%,
+        #3d76a8 68%,
+        #79a9cc 84%,
+        #223042 84%,
+        #131922 100%
+      );
       overflow: hidden;
       cursor: pointer;
       user-select: none;
     }
+    .eu-sky-glow {
+      position: absolute;
+      inset: 0 0 62px 0;
+      background: radial-gradient(circle at 78% 22%, rgba(255, 244, 214, 0.22), transparent 46%);
+      pointer-events: none;
+    }
     .eu-clouds {
       position: absolute;
-      inset: 0 0 38px 0;
+      inset: 0 0 70px 0;
       pointer-events: none;
-      opacity: 0.35;
+      opacity: 0.36;
       background:
-        radial-gradient(ellipse 90px 24px at 22% 24%, rgba(255,255,255,0.65), transparent 70%),
-        radial-gradient(ellipse 120px 28px at 68% 18%, rgba(255,255,255,0.55), transparent 70%),
-        radial-gradient(ellipse 75px 20px at 82% 40%, rgba(255,255,255,0.45), transparent 70%);
-      animation: euCloudDrift 18s linear infinite alternate;
+        radial-gradient(ellipse 72px 26px at 16% 24%, rgba(255, 255, 255, 0.7), transparent 72%),
+        radial-gradient(ellipse 56px 22px at 21% 21%, rgba(255, 255, 255, 0.65), transparent 72%),
+        radial-gradient(ellipse 92px 28px at 66% 18%, rgba(255, 255, 255, 0.58), transparent 72%),
+        radial-gradient(ellipse 68px 22px at 72% 16%, rgba(255, 255, 255, 0.52), transparent 72%),
+        radial-gradient(ellipse 64px 20px at 84% 37%, rgba(255, 255, 255, 0.45), transparent 72%),
+        radial-gradient(ellipse 52px 18px at 88% 35%, rgba(255, 255, 255, 0.38), transparent 72%);
+      animation: euCloudDrift 28s ease-in-out infinite alternate;
     }
     @keyframes euCloudDrift {
-      from { transform: translateX(-12px); }
-      to { transform: translateX(16px); }
+      from { transform: translateX(-14px); }
+      to { transform: translateX(18px); }
+    }
+    .eu-horizon-hill {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 62px;
+      height: 46px;
+      background: linear-gradient(180deg, #1b2c40 0%, #142030 100%);
+      clip-path: polygon(0% 100%, 0% 72%, 14% 58%, 31% 66%, 54% 48%, 73% 26%, 86% 32%, 100% 60%, 100% 100%);
+      opacity: 0.68;
+      pointer-events: none;
+    }
+    .eu-ground-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 62px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(148, 179, 210, 0.15), rgba(186, 214, 240, 0.45), rgba(148, 179, 210, 0.15));
+      pointer-events: none;
     }
     .eu-pole-assembly {
       position: relative;
       height: 100%;
       width: 100%;
-      max-width: 420px;
+      max-width: 460px;
       margin: 0 auto;
+    }
+    .eu-ground-shadow {
+      position: absolute;
+      left: 34px;
+      bottom: 24px;
+      width: 140px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 25% 50%, rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0.0) 72%);
+      pointer-events: none;
+      z-index: 1;
     }
     .eu-pole {
       position: absolute;
-      left: 34px;
-      top: 14px;
-      bottom: 24px;
+      left: 56px;
+      top: 22px;
+      bottom: 34px;
+      width: 10px;
+      clip-path: polygon(16% 0%, 84% 0%, 100% 100%, 0% 100%);
+      background: linear-gradient(
+        90deg,
+        #4e5766 0%,
+        #9aa5b4 24%,
+        #eef3f8 46%,
+        #848f9f 70%,
+        #323945 100%
+      );
+      filter: drop-shadow(3px 2px 5px rgba(0, 0, 0, 0.45));
+      z-index: 6;
+    }
+    .eu-finial-neck {
+      position: absolute;
+      left: 57px;
+      top: 19px;
       width: 8px;
-      border-radius: 4px;
-      background: linear-gradient(90deg, #7c8594 0%, #e5e9f0 45%, #5c6470 100%);
-      box-shadow: 2px 0 8px rgba(0, 0, 0, 0.45);
-      z-index: 3;
+      height: 5px;
+      background: linear-gradient(90deg, #997300, #ffe680, #8a6500);
+      border-radius: 2px;
+      z-index: 7;
     }
     .eu-finial {
       position: absolute;
-      left: 30px;
-      top: 2px;
-      width: 16px;
-      height: 16px;
+      left: 52px;
+      top: 4px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #fff3a1, #ffcc00 55%, #997300 100%);
-      box-shadow: 0 0 8px rgba(255, 204, 0, 0.5);
+      background: radial-gradient(circle at 34% 28%, #fff8c4 0%, #ffd23f 42%, #b58300 82%, #6e4e00 100%);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45), 0 0 10px rgba(255, 210, 63, 0.35);
+      z-index: 8;
+    }
+    .eu-pulley-arm {
+      position: absolute;
+      left: 63px;
+      top: 24px;
+      width: 10px;
+      height: 8px;
+      border-radius: 0 4px 4px 0;
+      background: linear-gradient(180deg, #cbd5e1, #64748b);
+      z-index: 5;
+    }
+    .eu-pulley-wheel {
+      position: absolute;
+      left: 67px;
+      top: 24px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1.5px solid #e2e8f0;
+      background: repeating-conic-gradient(#475569 0deg 45deg, #cbd5e1 45deg 90deg);
+      z-index: 7;
+      transform: rotate(0deg);
+    }
+    .eu-halyard-front,
+    .eu-halyard-back {
+      position: absolute;
+      top: 28px;
+      bottom: 84px;
+      width: 2px;
+      background: repeating-linear-gradient(
+        180deg,
+        #e2e8f0 0px,
+        #e2e8f0 3px,
+        #94a3b8 3px,
+        #94a3b8 6px
+      );
+      background-position: 0 0;
+      pointer-events: none;
+    }
+    .eu-halyard-front {
+      left: 71px;
+      z-index: 5;
+      opacity: 0.92;
+    }
+    .eu-halyard-back {
+      left: 67px;
+      z-index: 2;
+      opacity: 0.55;
+    }
+    .eu-cleat {
+      position: absolute;
+      left: 64px;
+      bottom: 78px;
+      width: 14px;
+      height: 16px;
+      z-index: 8;
+      pointer-events: none;
+    }
+    .eu-cleat::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 8px;
+      height: 4px;
+      background: linear-gradient(180deg, #cbd5e1, #475569);
+      border-radius: 1px;
+    }
+    .eu-cleat::after {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 0;
+      width: 4px;
+      height: 16px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #e2e8f0, #64748b);
+      box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    }
+    .eu-cleat-coil {
+      position: absolute;
+      left: 66px;
+      bottom: 66px;
+      width: 12px;
+      height: 18px;
+      border: 2px solid rgba(226, 232, 240, 0.72);
+      border-radius: 6px;
+      transform: rotate(12deg);
       z-index: 4;
+      pointer-events: none;
+    }
+    .eu-base-flange {
+      position: absolute;
+      left: 44px;
+      bottom: 34px;
+      width: 34px;
+      height: 7px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #475569, #cbd5e1 45%, #334155);
+      z-index: 7;
     }
     .eu-base {
       position: absolute;
-      left: 18px;
-      bottom: 12px;
-      width: 40px;
-      height: 16px;
-      border-radius: 4px 4px 0 0;
-      background: linear-gradient(180deg, #4b5563, #1f2937);
-      border-top: 2px solid #9ca3af;
-      z-index: 4;
-    }
-    .eu-halyard {
-      position: absolute;
-      left: 44px;
-      top: 16px;
-      bottom: 28px;
-      width: 2px;
-      background: repeating-linear-gradient(180deg, rgba(255,255,255,0.65) 0 4px, rgba(200,200,200,0.25) 4px 8px);
-      z-index: 2;
+      left: 34px;
+      bottom: 18px;
+      width: 54px;
+      height: 17px;
+      border-radius: 3px 3px 2px 2px;
+      background: linear-gradient(180deg, #64748b 0%, #3b4454 35%, #1e2430 100%);
+      border-top: 1px solid rgba(226, 232, 240, 0.5);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
+      z-index: 6;
     }
     .eu-flag-carriage {
       position: absolute;
-      left: 42px;
-      top: 20px;
-      width: 210px;
-      height: 140px;
-      transform-origin: left center;
-      transform: translateY(0px);
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      left: 72px;
+      top: 30px;
+      width: 240px;
+      height: 220px;
       z-index: 5;
-      perspective: 600px;
-    }
-    #eu-flag-widget.is-lowered .eu-flag-carriage {
-      transform: translateY(108px);
-    }
-    .eu-flag-cloth {
-      position: relative;
-      width: 210px;
-      height: 140px;
-      background: #003399;
-      border-radius: 2px 4px 4px 2px;
-      box-shadow: 6px 8px 18px rgba(0, 0, 0, 0.45);
-      overflow: hidden;
-      transform-origin: left center;
-      animation: euFlagWave 2.6s ease-in-out infinite;
-      transition: background-color 0.4s ease, transform 0.6s ease;
-    }
-    #eu-flag-widget.mode-raymon .eu-flag-cloth {
-      background: #1453b8;
-    }
-    #eu-flag-widget.is-lowered .eu-flag-cloth {
-      animation: euFlagRest 4.5s ease-in-out infinite;
-      transform: rotate(3deg) skewY(2deg) scaleX(0.92);
-    }
-    .eu-flag-cloth::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        105deg,
-        rgba(255,255,255,0.0) 10%,
-        rgba(255,255,255,0.16) 28%,
-        rgba(0,0,0,0.22) 45%,
-        rgba(255,255,255,0.14) 64%,
-        rgba(0,0,0,0.20) 82%,
-        rgba(255,255,255,0.0) 100%
-      );
-      background-size: 200% 100%;
-      animation: euFabricSheen 2.6s linear infinite;
       pointer-events: none;
+    }
+    .eu-clip {
+      position: absolute;
+      left: -4px;
+      width: 8px;
+      height: 6px;
+      border-radius: 3px;
+      border: 1.5px solid #cbd5e1;
+      background: #475569;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+      z-index: 9;
+    }
+    .eu-clip-top { top: 4px; }
+    .eu-clip-bot { top: 138px; }
+    .eu-flag-mesh {
+      position: relative;
+      width: 224px;
+      height: 148px;
+      transform-origin: left top;
+    }
+    .eu-strip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 7.8px;
+      height: 148px;
+      overflow: hidden;
+      transform-origin: left top;
+      will-change: transform;
+      backface-visibility: hidden;
+    }
+    .eu-strip-inner {
+      position: absolute;
+      top: 0;
+      width: 224px;
+      height: 148px;
+      background-color: #003399;
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.03) 0px,
+          rgba(255, 255, 255, 0.03) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(0, 0, 0, 0.04) 0px,
+          rgba(0, 0, 0, 0.04) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+      transition: background-color 0.35s ease;
+    }
+    #eu-flag-widget.mode-raymon .eu-strip-inner {
+      background-color: #1453b8;
+    }
+    .eu-hoist-band {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 9px;
+      background: linear-gradient(90deg, #cbd5e1 0%, #f1f5f9 55%, #d6dde6 100%);
+      border-right: 1px dashed rgba(100, 116, 139, 0.55);
+      z-index: 2;
+    }
+    .eu-grommet {
+      position: absolute;
+      left: 2px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #1e293b;
+      border: 1.5px solid #d4a72c;
       z-index: 3;
     }
-    #eu-flag-widget.is-lowered .eu-flag-cloth::before {
-      animation-duration: 6s;
-      opacity: 0.45;
-    }
-    @keyframes euFlagWave {
-      0%, 100% {
-        transform: perspective(500px) rotateY(-4deg) skewY(0.8deg) scaleX(1);
-      }
-      25% {
-        transform: perspective(500px) rotateY(7deg) skewY(-1.8deg) scaleX(0.985);
-      }
-      50% {
-        transform: perspective(500px) rotateY(-6deg) skewY(1.6deg) scaleX(0.975);
-      }
-      75% {
-        transform: perspective(500px) rotateY(5deg) skewY(-1.2deg) scaleX(0.99);
-      }
-    }
-    @keyframes euFlagRest {
-      0%, 100% { transform: rotate(4deg) skewY(2.5deg) scaleX(0.88); }
-      50% { transform: rotate(5deg) skewY(1.5deg) scaleX(0.90); }
-    }
-    @keyframes euFabricSheen {
-      0% { background-position: 180% 0; }
-      100% { background-position: -20% 0; }
-    }
+    .eu-grommet-top { top: 5px; }
+    .eu-grommet-bot { bottom: 5px; }
     .eu-stars-layer {
       position: absolute;
       inset: 0;
       z-index: 2;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.28s ease;
     }
     .eu-star {
       position: absolute;
@@ -297,20 +463,38 @@ Zum Ausprobieren kannst du hier beide Varianten – Raymons ursprünglichen **1-
       transform: translate(-50%, -50%);
     }
     .eu-stars-1955 .eu-star {
-      width: 15px;
-      height: 15px;
+      width: 15.5px;
+      height: 15.5px;
     }
     .eu-stars-1950 {
       opacity: 0;
     }
     .eu-stars-1950 .eu-star {
-      left: 50%;
+      left: 52%;
       top: 50%;
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
     }
     #eu-flag-widget.mode-raymon .eu-stars-1955 { opacity: 0; }
     #eu-flag-widget.mode-raymon .eu-stars-1950 { opacity: 1; }
+    .eu-strip-shade {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .eu-stage-hint {
+      position: absolute;
+      right: 12px;
+      bottom: 8px;
+      font-size: 0.7rem;
+      color: rgba(203, 213, 225, 0.75);
+      background: rgba(10, 15, 26, 0.55);
+      padding: 0.18rem 0.48rem;
+      border-radius: 4px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      pointer-events: none;
+    }
     .eu-controls {
       padding: 0.9rem 1rem;
       background: #060b08;
@@ -353,6 +537,9 @@ Zum Ausprobieren kannst du hier beide Varianten – Raymons ursprünglichen **1-
     .eu-status-line strong {
       color: #ffcc00;
     }
+    @media (prefers-reduced-motion: reduce) {
+      .eu-clouds { animation: none; }
+    }
   </style>
   <div class="eu-term-box">
     <div class="eu-term-bar">
@@ -361,38 +548,34 @@ Zum Ausprobieren kannst du hier beide Varianten – Raymons ursprünglichen **1-
         <span class="eu-dot-y"></span>
         <span class="eu-dot-g"></span>
       </div>
-      <div class="eu-term-cmd">frank@do3eet:~/hakodate/raymon$ ./eu_flagpole.sh</div>
+      <div class="eu-term-cmd">frank@do3eet:~/hakodate/raymon$ ./eu_flagpole.sh --cloth-sim</div>
       <div class="eu-term-badge" id="eu-flag-state">GEHISST</div>
     </div>
-    <div class="eu-stage" id="eu-flag-stage" title="Klicken zum Hissen oder Senken">
+    <div class="eu-stage" id="eu-flag-stage" title="Klicken zum Hissen oder Einholen">
+      <div class="eu-sky-glow"></div>
       <div class="eu-clouds"></div>
+      <div class="eu-horizon-hill"></div>
+      <div class="eu-ground-line"></div>
       <div class="eu-pole-assembly">
+        <div class="eu-ground-shadow"></div>
         <div class="eu-finial"></div>
+        <div class="eu-finial-neck"></div>
+        <div class="eu-pulley-arm"></div>
+        <div class="eu-pulley-wheel" id="eu-pulley-wheel"></div>
         <div class="eu-pole"></div>
-        <div class="eu-halyard"></div>
+        <div class="eu-halyard-back" id="eu-halyard-back"></div>
+        <div class="eu-halyard-front" id="eu-halyard-front"></div>
+        <div class="eu-cleat"></div>
+        <div class="eu-cleat-coil"></div>
+        <div class="eu-base-flange"></div>
         <div class="eu-base"></div>
-        <div class="eu-flag-carriage">
-          <div class="eu-flag-cloth">
-            <div class="eu-stars-layer eu-stars-1955">
-              <span class="eu-star" style="left:50%;top:16.7%;"></span>
-              <span class="eu-star" style="left:61.1%;top:21.1%;"></span>
-              <span class="eu-star" style="left:69.2%;top:33.3%;"></span>
-              <span class="eu-star" style="left:72.2%;top:50%;"></span>
-              <span class="eu-star" style="left:69.2%;top:66.7%;"></span>
-              <span class="eu-star" style="left:61.1%;top:78.9%;"></span>
-              <span class="eu-star" style="left:50%;top:83.3%;"></span>
-              <span class="eu-star" style="left:38.9%;top:78.9%;"></span>
-              <span class="eu-star" style="left:30.8%;top:66.7%;"></span>
-              <span class="eu-star" style="left:27.8%;top:50%;"></span>
-              <span class="eu-star" style="left:30.8%;top:33.3%;"></span>
-              <span class="eu-star" style="left:38.9%;top:21.1%;"></span>
-            </div>
-            <div class="eu-stars-layer eu-stars-1950">
-              <span class="eu-star"></span>
-            </div>
-          </div>
+        <div class="eu-flag-carriage" id="eu-flag-carriage">
+          <div class="eu-clip eu-clip-top"></div>
+          <div class="eu-clip eu-clip-bot" id="eu-clip-bot"></div>
+          <div class="eu-flag-mesh" id="eu-flag-mesh"></div>
         </div>
       </div>
+      <div class="eu-stage-hint">Klick auf Mast/Flagge zum Hissen &amp; Einholen</div>
     </div>
     <div class="eu-controls">
       <div class="eu-btn-group">
@@ -408,18 +591,211 @@ Zum Ausprobieren kannst du hier beide Varianten – Raymons ursprünglichen **1-
       var root = document.getElementById("eu-flag-widget");
       if (!root) return;
       var stage = document.getElementById("eu-flag-stage");
+      var mesh = document.getElementById("eu-flag-mesh");
+      var carriage = document.getElementById("eu-flag-carriage");
+      var clipBot = document.getElementById("eu-clip-bot");
+      var pulley = document.getElementById("eu-pulley-wheel");
+      var ropeFront = document.getElementById("eu-halyard-front");
+      var ropeBack = document.getElementById("eu-halyard-back");
       var hoistBtn = document.getElementById("eu-toggle-hoist");
       var btn1955 = document.getElementById("eu-mode-1955");
       var btn1950 = document.getElementById("eu-mode-1950");
       var badge = document.getElementById("eu-flag-state");
       var info = document.getElementById("eu-flag-info");
-      var isLowered = false;
-      function toggleHoist() {
-        isLowered = !isLowered;
-        root.classList.toggle("is-lowered", isLowered);
-        hoistBtn.textContent = isLowered ? "⬆️ Flagge hissen" : "⬇️ Flagge einholen";
-        badge.textContent = isLowered ? "EINGEHOLT" : "GEHISST";
+
+      var STRIPS = 40;
+      var FLAG_W = 224;
+      var FLAG_H = 148;
+      var STRIP_W = FLAG_W / STRIPS;
+      var TOP_Y = 30;
+      var BOT_Y = 132;
+
+      var starCoords = [];
+      for (var s = 0; s < 12; s++) {
+        var ang = (s * 30 - 90) * Math.PI / 180;
+        var sx = 52 + 22.0 * Math.cos(ang);
+        var sy = 50 + 33.33 * Math.sin(ang);
+        starCoords.push('<span class="eu-star" style="left:' + sx.toFixed(2) + '%;top:' + sy.toFixed(2) + '%;"></span>');
       }
+      var stars1955Html = starCoords.join("");
+
+      var stripEls = [];
+      var shadeEls = [];
+      var frag = document.createDocumentFragment();
+      for (var i = 0; i < STRIPS; i++) {
+        var strip = document.createElement("div");
+        strip.className = "eu-strip";
+        strip.style.width = STRIP_W + "px";
+
+        var inner = document.createElement("div");
+        inner.className = "eu-strip-inner";
+        inner.style.left = (-i * STRIP_W) + "px";
+        inner.innerHTML =
+          '<div class="eu-hoist-band"><span class="eu-grommet eu-grommet-top"></span><span class="eu-grommet eu-grommet-bot"></span></div>' +
+          '<div class="eu-stars-layer eu-stars-1955">' + stars1955Html + '</div>' +
+          '<div class="eu-stars-layer eu-stars-1950"><span class="eu-star"></span></div>';
+
+        var shade = document.createElement("div");
+        shade.className = "eu-strip-shade";
+
+        strip.appendChild(inner);
+        strip.appendChild(shade);
+        frag.appendChild(strip);
+        stripEls.push(strip);
+        shadeEls.push(shade);
+      }
+      mesh.appendChild(frag);
+
+      var targetHoist = 1.0;
+      var hoist = 1.0;
+      var hoistVel = 0.0;
+      var simTime = 0.0;
+      var lastTs = 0;
+      var isVisible = true;
+      var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function smoothstep(x) {
+        var c = Math.max(0, Math.min(1, x));
+        return c * c * (3 - 2 * c);
+      }
+
+      function renderCloth(t, h) {
+        var fly = smoothstep(h);
+        var drape = 1.0 - fly;
+
+        var cy = BOT_Y + (TOP_Y - BOT_Y) * h;
+        carriage.style.transform = "translate3d(0," + (cy - TOP_Y).toFixed(2) + "px,0)";
+
+        var ropeDelta = (1.0 - h) * (BOT_Y - TOP_Y);
+        ropeFront.style.backgroundPosition = "0 " + ropeDelta.toFixed(1) + "px";
+        ropeBack.style.backgroundPosition = "0 " + (-ropeDelta).toFixed(1) + "px";
+        pulley.style.transform = "rotate(" + (ropeDelta * 3.8).toFixed(1) + "deg)";
+
+        var gust = 0.65 + 0.35 * Math.sin(t * 0.72) * Math.cos(t * 0.29);
+
+        // Precompute exact vertex positions (xs[0..STRIPS], ys[0..STRIPS]) for seamless zero-gap cloth edges
+        var xs = new Array(STRIPS + 1);
+        var ys = new Array(STRIPS + 1);
+        var slopes = new Array(STRIPS);
+        var pleatPhases = new Array(STRIPS);
+
+        xs[0] = 0;
+        ys[0] = 0;
+
+        for (var k = 1; k <= STRIPS; k++) {
+          var u = k / STRIPS;
+          var uMid = (k - 0.5) / STRIPS;
+
+          // Hoisted traveling multi-harmonic S-wave
+          var p1 = u * 6.2 - t * 4.4;
+          var p2 = u * 11.4 - t * 7.2 + 0.9;
+          var waveY = (Math.sin(p1) * 0.74 + Math.sin(p2) * 0.26) * Math.pow(u, 1.32) * (12.5 + gust * 5.5);
+          var flySag = u * u * (4.5 - gust * 1.8);
+
+          var p1m = uMid * 6.2 - t * 4.4;
+          var p2m = uMid * 11.4 - t * 7.2 + 0.9;
+          var waveSlope = (Math.cos(p1m) * 0.74 * 6.2 + Math.cos(p2m) * 0.26 * 11.4) * Math.pow(uMid, 1.1);
+          slopes[k - 1] = waveSlope;
+
+          // Lowered gravity drape: soft rounded catenary fall + 4 deep vertical hanging pleats hugging the mast
+          var pleatPhase = uMid * 8.0 * Math.PI; // 4 full smooth pleats
+          pleatPhases[k - 1] = pleatPhase;
+
+          // Horizontal step: stays pinned at hoist band, then folds into soft pleats (~52px total draped width)
+          var flyStep = Math.max(0.84, 1.0 - 0.0022 * waveSlope * waveSlope);
+          var hoistPin = uMid < 0.06 ? 0.85 : 1.0;
+          var pleatFactor = (0.18 + 0.085 * Math.cos(pleatPhase) + 0.06 * (1.0 - uMid)) * hoistPin;
+          var drapeSwayX = Math.sin(t * 1.15 - uMid * 1.6) * Math.pow(uMid, 1.4) * 0.025;
+          var stepScale = flyStep * fly + Math.max(0.085, pleatFactor + drapeSwayX) * drape;
+
+          xs[k] = xs[k - 1] + STRIP_W * stepScale;
+
+          // Smooth rounded gravity droop (steep curve near mast transitioning to gentle vertical curtain hang)
+          var catenary = Math.sin(u * Math.PI * 0.5) * 46.0 + Math.pow(u, 1.6) * 14.0;
+          var pleatRipple = Math.sin(u * 8.0 * Math.PI) * 1.6 * Math.sin(u * Math.PI);
+          var drapeSwayY = Math.sin(t * 1.35 - u * 2.1) * Math.pow(u, 1.4) * 2.2;
+
+          ys[k] = (waveY + flySag) * fly + (catenary + pleatRipple + drapeSwayY) * drape;
+        }
+
+        clipBot.style.top = "138px";
+
+        for (var i = 0; i < STRIPS; i++) {
+          var u = i / (STRIPS - 1);
+          var dx = xs[i + 1] - xs[i];
+          var dy = ys[i + 1] - ys[i];
+          var scaleX = dx / STRIP_W;
+          var skewRad = Math.atan2(dy, Math.max(0.6, dx));
+          var skewDeg = Math.max(-72, Math.min(72, skewRad * 180 / Math.PI));
+
+          // Slight overlap compensation so transformed seams stay completely airtight
+          var overlapScale = (dx + 0.65) / STRIP_W;
+          var scaleY = 1.0 - 0.04 * u * drape;
+
+          stripEls[i].style.transform =
+            "translate3d(" + xs[i].toFixed(2) + "px," + ys[i].toFixed(2) + "px,0) " +
+            "skewY(" + skewDeg.toFixed(2) + "deg) " +
+            "scaleX(" + overlapScale.toFixed(4) + ") " +
+            "scaleY(" + scaleY.toFixed(4) + ")";
+
+          // Directional lighting + deep accordion fold shadows
+          var flyLight = Math.max(-1, Math.min(1, slopes[i] / 7.2));
+          var drapeLight = Math.sin(pleatPhases[i]);
+          var lightVal = flyLight * fly + drapeLight * drape;
+
+          var mastAO = u < 0.14 ? (1.0 - u / 0.14) * (0.24 + 0.24 * drape) : 0;
+          var bottomShadow = drape * (0.10 + 0.16 * u);
+
+          var shadeBg;
+          if (lightVal >= 0) {
+            var hi = (lightVal * (0.21 * fly + 0.26 * drape)).toFixed(3);
+            var ao = Math.min(0.55, mastAO + bottomShadow).toFixed(3);
+            shadeBg = "linear-gradient(180deg, rgba(255,255,255," + hi + ") 0%, rgba(255,255,255," + (hi * 0.55).toFixed(3) + ") 58%, rgba(0,8,28," + ao + ") 100%)";
+          } else {
+            var sh = Math.min(0.72, (-lightVal * (0.36 * fly + 0.56 * drape)) + mastAO + bottomShadow).toFixed(3);
+            shadeBg = "linear-gradient(180deg, rgba(0,8,28," + (sh * 0.72).toFixed(3) + ") 0%, rgba(0,8,28," + sh + ") 100%)";
+          }
+          shadeEls[i].style.background = shadeBg;
+        }
+      }
+
+      function tick(ts) {
+        if (!lastTs) lastTs = ts;
+        var dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+
+        if (isVisible) {
+          // Spring-damped hoist rope movement
+          var diff = targetHoist - hoist;
+          if (Math.abs(diff) > 0.001 || Math.abs(hoistVel) > 0.001) {
+            var accel = diff * 16.0 - hoistVel * 6.8;
+            hoistVel += accel * dt;
+            hoist = Math.max(0, Math.min(1, hoist + hoistVel * dt));
+            if (Math.abs(targetHoist - hoist) < 0.002 && Math.abs(hoistVel) < 0.01) {
+              hoist = targetHoist;
+              hoistVel = 0;
+            }
+          }
+          if (!reducedMotion) {
+            simTime += dt;
+          }
+          renderCloth(simTime, hoist);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      function toggleHoist() {
+        var lowering = targetHoist > 0.5;
+        targetHoist = lowering ? 0.0 : 1.0;
+        root.classList.toggle("is-lowered", lowering);
+        hoistBtn.textContent = lowering ? "⬆️ Flagge hissen" : "⬇️ Flagge einholen";
+        badge.textContent = lowering ? "EINGEHOLT" : "GEHISST";
+        if (reducedMotion) {
+          hoist = targetHoist;
+          renderCloth(simTime, hoist);
+        }
+      }
+
       function setMode(mode) {
         var isRaymon = mode === "1950";
         root.classList.toggle("mode-raymon", isRaymon);
@@ -429,10 +805,21 @@ Zum Ausprobieren kannst du hier beide Varianten – Raymons ursprünglichen **1-
           ? "<strong>1950:</strong> Karl Raymons Entwurf aus Hakodate – ein goldener Stern auf ruhigem Blau."
           : "<strong>1955:</strong> Zwölf goldene Sterne – beschlossen vom Europarat in Straßburg.";
       }
+
       stage.addEventListener("click", toggleHoist);
       hoistBtn.addEventListener("click", toggleHoist);
       btn1955.addEventListener("click", function() { setMode("1955"); });
       btn1950.addEventListener("click", function() { setMode("1950"); });
+
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function(entries) {
+          isVisible = entries[0].isIntersecting;
+        }, { threshold: 0.05 });
+        io.observe(root);
+      }
+
+      renderCloth(0.8, hoist);
+      requestAnimationFrame(tick);
     })();
   </script>
 </div>
