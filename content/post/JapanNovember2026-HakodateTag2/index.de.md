@@ -480,6 +480,10 @@ Kurz darauf wartete gleich die passende Belohnung für die vielen Kilometer zu F
 
 {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/JapanNovember2026-HakodateTag2/PXL_20261202_073535699.LONG_EXPOSURE-01.jpg" alt="Langzeitbelichtung des Thermalwasser-Zulaufs am grün leuchtenden Fußbad in Yunokawa" width="600" height="1067" >}}
 
+## 18:00 Uhr beim Feuerwerk: Perfekte Sicht, aber leider viel kürzer
+
+Um **18:00 Uhr** stand ich dann noch einmal beim Feuerwerk am Weihnachtsmarkt – diesmal natürlich schlauer aus der Erfahrung des Vortags: Mit einem deutlich besser gewählten Platz gab es endlich freie, unversperrte Sicht auf den Nachthimmel über dem Hafen, ganz ohne sperrige Weihnachtsdeko vor der Nase. Ein kleines Aber blieb trotzdem: Im Vergleich zum Vorabend fiel das Feuerwerk heute leider spürbar kürzer aus.
+
 ## Gemütlicher Ausklang bei McDonald's: Bolognese Gracoro und Choco Frappé
 
 Zurück in Bahnhofsnähe ging dieser lange Tag kurz vor 19:00 Uhr ganz unkompliziert bei **McDonald's** zu Ende – mit einem Blick auf die japanischen Winterspecials auf dem Tablett:
