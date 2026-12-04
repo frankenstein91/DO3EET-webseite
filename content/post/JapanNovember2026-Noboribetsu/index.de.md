@@ -1,9 +1,10 @@
 +++
 title = 'Zurück nach Noboribetsu: Pünktlicher Hokuto, Klemmbaustein-Diorama, verschneite Hölle mit Spikes und „Onibi no Michi“'
 date = "2026-12-03T21:35:54+09:00"
+lastmod = "2026-12-04T15:24:00+09:00"
 draft = false
 author = "Frank Tornack"
-summary = "Weiterreise von Hakodate nach Noboribetsu: Mit dem pünktlichen Limited Express Hokuto, Ice Cocoa und Melon Sparkling vorbei an einem Klemmbaustein-Diorama im Bahnhof hinauf ins Adex Inn samt Onsen-Zugang im Dai-ichi Takimotokan – diesmal mit viel Schneematsch auf den Wegen, sauberem Weiß nur auf den unberührten Schwefelfeldern und Spikes gegen die spiegelglatten Holzstege im Jigokudani."
+summary = "Zwei Wintertage in Noboribetsu: Am 3. Dezember im pünktlichen Limited Express Hokuto ins Adex Inn und mit Spikes durch Schneematsch und glatte Holzstege ins Jigokudani samt Onibi no Michi. Update vom 4. Dezember: Knappe 4-km-Vormittagsrunde vorbei an der blauen Oni-Statue, dampfendem Oyunumagawa-Wasserfall, Ōyunuma und Oku no Yu bis auf 294 m, vorbei an einem Schnee-Kirby zurück ins Höllental und zu steinernen Schaf-Bänken im Ort."
 tags = [
     "Japan",
     "Reise",
@@ -11,8 +12,11 @@ tags = [
     "Hokkaidō",
     "Bahn",
     "Jigokudani",
+    "Ōyunuma",
+    "Oku no Yu",
     "Onsen",
     "Schnee",
+    "Kirby",
     "Klemmbausteine",
     "Fotografie",
     "Winter",
@@ -74,3 +78,43 @@ Nach dem Ausflug in die Kälte folgten erst einmal das verdiente Aufwärmen im h
 Ganz ohne einen zweiten Blick ins Tal wollte ich den Tag dann aber doch nicht beenden: Gegen **20:40 Uhr** zog es mich noch einmal hinaus in die Dunkelheit auf den beleuchteten **Onibi no Michi** (*Pfad des Dämonenfeuers*). Genau wie schon im [letzten Jahr]({{< ref "/post/Noboribetsu2025" >}}) ist diese späte Stunde dort draußen etwas ganz Besonderes: Kaum noch Besucher unterwegs, nur die warmen Weglichter entlang des Stegs, der weiße Schnee und die zischenden Dampfwolken der Vulkanschlote – ein surrealer, herrlich ruhiger Abschluss für den Tag.
 
 {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/JapanNovember2026-Noboribetsu/PXL_20261203_114055496.jpg" alt="Beleuchteter Holzweg Onibi no Michi durch das verschneite Jigokudani bei Nacht" width="1200" height="675" >}}
+
+## Update 4. Dezember: Vormittagsrunde um Ōyunuma, Oku no Yu, Schnee-Kirby und Mufflon-Gruß
+
+Am nächsten Morgen ging es bereits kurz vor **09:00 Uhr** zu einer knappen Vier-Kilometer-Wanderrunde (**rund 3,9 Kilometer**, **2 Stunden 49 Minuten**, Höhenbereich zwischen **203 m** und **294 m**) wieder hinaus in die vulkanische Winterlandschaft – natürlich erneut mit den **Spikes** unter den Schuhen, die auf den verschneiten Wald- und Höhenwegen zuverlässigen Halt gaben. Kurz nach dem Start passierte ich um **09:15 Uhr** die verschneite blaue Eltern-Kind-Oni-Statue (*Oyako Kizō*) und legte später am dampfenden Thermalwasserfall entlang des **Oyunumagawa** eine längere Foto- und Verschnaufpause ein. Dort entstand um **09:45 Uhr** auch eine Langzeitbelichtung des heißen Wasserfalls – ins [natürliche Fluss-Fußbad]({{< ref "/post/Noboribetsu2025" >}}) bin ich diesmal allerdings nicht gestiegen, denn der Boden war mir zu nass und draußen war es schlicht zu kalt.
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.5rem 0;">
+  <div>
+    {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/JapanNovember2026-Noboribetsu/PXL_20261204_001458966.jpg" alt="Verschneite blaue Eltern-Kind-Oni-Statue Oyako Kizo in Noboribetsu" width="600" height="1067" >}}
+  </div>
+  <div>
+    {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/JapanNovember2026-Noboribetsu/PXL_20261204_004514310.LONG_EXPOSURE-01.COVER.jpg" alt="Langzeitbelichtung eines dampfenden Thermalwasserfalls am Oyunumagawa" width="600" height="1067" >}}
+  </div>
+</div>
+
+Weiter bergauf erreichte ich gegen **10:15 Uhr** zunächst den großen, dampfenden Kratersee **Ōyunuma** mit seinem dunklen Schwefelufer und der milchig-türkisfarbenen Bucht am rechten Rand sowie kurz darauf um **10:22 Uhr** den unmittelbar daneben liegenden, kräftig brodelnden **Oku no Yu**. Anschließend ging es weiter hinauf bis auf rund **294 m** zum Aussichtspunkt mit Blick von oben zurück auf das Dampffeld des Ōyunuma.
+
+{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/JapanNovember2026-Noboribetsu/PXL_20261204_011746299.PANO.jpg" alt="Panorama des dampfenden Kratersees Oyunuma mit türkisblauer Bucht und Schneeresten" width="1200" height="561" >}}
+
+{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/JapanNovember2026-Noboribetsu/PXL_20261204_012210620.jpg" alt="Dampfender Schlammpool Oku no Yu hinter einem Holzzaun mit Schneeresten" width="1200" height="675" >}}
+
+{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/JapanNovember2026-Noboribetsu/PXL_20261204_014523054.jpg" alt="Blick vom höher gelegenen Aussichtspunkt auf den dampfenden Ōyunuma" width="1200" height="675" >}}
+
+Auf dem Rückweg Richtung Tal wartete um **11:05 Uhr** in einem offenen Holzpavillon eine unerwartete Winter-Skulptur: ein sauber geformter **Schnee-Kirby**, den bereits jemand auf einem der Holzpfosten platziert hatte. Wenig später führte der Höhenweg wieder oberhalb des **Jigokudani** vorbei – inklusive weiter Aussicht über die dampfenden Vulkankegel und einer Nahaufnahme der gelblich-grauen Schwefel- und Fumarolenkruste direkt am Rand der Pfade, bevor die Runde kurz vor **11:50 Uhr** wieder im Tal endete.
+
+{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/JapanNovember2026-Noboribetsu/PXL_20261204_020515667.jpg" alt="Auf einem Holzpfosten in einem Pavillon geformter Schnee-Kirby" width="600" height="1067" >}}
+
+{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/JapanNovember2026-Noboribetsu/PXL_20261204_022539864.PANO.jpg" alt="Panorama über die dampfenden Schwefelhügel des Jigokudani vom Höhenweg" width="1200" height="489" >}}
+
+{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/JapanNovember2026-Noboribetsu/PXL_20261204_022726712.jpg" alt="Nahaufnahme von gelb-grauen Schwefelablagerungen und Fumarolenkruste im Jigokudani" width="1200" height="675" >}}
+
+Am frühen Nachmittag folgte um **13:28 Uhr** unten im Ort Noboribetsu Onsen noch ein Schmunzel-Fund vor einer Natursteinmauer: gleich drei steinerne **Schaf-Sitzbänke**, stilecht mit kleiner schwarzer Fliege am Hals. Nach der kleinen Widder- bzw. Mufflon-Entdeckung vor ein paar Tagen am [Atago-Schrein in Sendai]({{< ref "/post/JapanNovember2026-SendaiTag2" >}}) ist das die nächste Pflichtablieferung – beste Grüße an [das__mufflon](https://www.twitch.tv/das__mufflon) aus Noboribetsu!
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.5rem 0; align-items: center;">
+  <div>
+    {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/JapanNovember2026-Noboribetsu/PXL_20261204_042821435.jpg" alt="Drei steinerne Schaf-Sitzbänke vor einer Natursteinmauer in Noboribetsu Onsen" width="1200" height="675" >}}
+  </div>
+  <div>
+    {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/JapanNovember2026-Noboribetsu/PXL_20261204_042827249.jpg" alt="Nahaufnahme einer steinernen Schaf-Bank mit schwarzer Fliege" width="600" height="1067" >}}
+  </div>
+</div>
