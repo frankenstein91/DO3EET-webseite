@@ -1,0 +1,264 @@
+{{- $data := hugo.Data.japan2026_summary -}}
+{{- $viewpoints := $data.viewpoints -}}
+{{- $excluded := $data.excludedLandmarks -}}
+
+<section class="jp26-shell" id="jp26-vp-app" aria-label="Interaktiver Aussichten-Höhenvergleich">
+  <div class="jp26-control-deck">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.65rem;">
+      <div>
+        <strong style="color:var(--accent-color); font-size:0.95rem;">📊 Vergleichsmodus wählen (m ü. NN vs. Bodenlevel m AGL)</strong>
+      </div>
+      <button type="button" class="jp26-btn jp26-btn--ghost" popovertarget="jp26-geoid-popover">
+        ℹ️ Warum weicht Smartphone-GPS ab?
+      </button>
+    </div>
+
+    <div id="jp26-geoid-popover" class="jp26-popover" popover="auto">
+      <strong style="color:var(--accent-color); display:block; margin-bottom:0.4rem;">m ü. NN vs. Bodenlevel (AGL) vs. GPS-Höhe</strong>
+      <p style="margin:0 0 0.5rem 0; font-size:0.82rem;">
+        <strong>Höhe ü. NN (Normalnull)</strong> misst die absolute Lage über dem Meeresspiegel.
+        <strong>Bodenlevel (m AGL)</strong> misst die relative Höhe über dem direkten Geländesockel (z. B. Etagenhöhe eines Turms oder Aufstieg ab Talboden).
+      </p>
+      <p style="margin:0 0 0.7rem 0; font-size:0.82rem;">
+        <strong>GPS-Hinweis:</strong> Smartphones melden rohe WGS84-Ellipsoidhöhen. In Japan liegt das Geoid ca. +35 bis +45 m über dem Ellipsoid – deshalb zeigte das Pixel z. B. am Sendai AER (real ~179 m ü. NN) ganze 209,7 m GPS-Höhe an.
+      </p>
+      <button type="button" class="jp26-btn" popovertarget="jp26-geoid-popover" popovertargetaction="hide">Schließen</button>
+    </div>
+
+    <div class="jp26-segmented" role="radiogroup" aria-label="Darstellungsmodus der Höhenbalken">
+      <label class="jp26-seg-option">
+        <input type="radio" name="jp26-mode" value="combined" checked>
+        <span>Kombiniert (Basis + AGL)</span>
+      </label>
+      <label class="jp26-seg-option">
+        <input type="radio" name="jp26-mode" value="nn">
+        <span>Nur Höhe ü. NN</span>
+      </label>
+      <label class="jp26-seg-option">
+        <input type="radio" name="jp26-mode" value="agl">
+        <span>Nur Bodenlevel (m AGL)</span>
+      </label>
+    </div>
+
+    <div class="jp26-filter-row">
+      <div class="jp26-field">
+        <label for="jp26-vp-region">Region</label>
+        <select id="jp26-vp-region" class="jp26-select">
+          <option value="all">Alle Regionen ({{ len $viewpoints }})</option>
+          <option value="tokio">Tokio (3)</option>
+          <option value="chubu">Chūbu &amp; Shizuoka (6)</option>
+          <option value="tohoku">Kantō-Nord &amp; Tōhoku (12)</option>
+          <option value="hokkaido">Hokkaidō (6)</option>
+        </select>
+      </div>
+
+      <div class="jp26-field">
+        <label for="jp26-vp-type">Typ</label>
+        <select id="jp26-vp-type" class="jp26-select">
+          <option value="all">Alle Typen</option>
+          <option value="turm">Turm / Hochhaus</option>
+          <option value="terrasse">Aussichtsterrasse / Balkon / Brücke</option>
+          <option value="burg">Burg / Wall</option>
+          <option value="berg">Berg / Hügel / Klippe</option>
+        </select>
+      </div>
+
+      <div class="jp26-field">
+        <label for="jp26-vp-sort">Sortierung</label>
+        <select id="jp26-vp-sort" class="jp26-select">
+          <option value="chronological">Chronologisch (Reiseverlauf)</option>
+          <option value="nn-desc">Höchste ü. NN zuerst</option>
+          <option value="agl-desc">Höchste zum Bodenlevel (m AGL)</option>
+          <option value="base-desc">Höchste Geländebasis ü. NN</option>
+          <option value="name-asc">Alphabetisch (A–Z)</option>
+        </select>
+      </div>
+
+      <div class="jp26-field">
+        <label for="jp26-vp-search">Suche</label>
+        <input id="jp26-vp-search" class="jp26-input" type="search" placeholder="z. B. Sendai, Burg, Fuji, 52F …">
+      </div>
+
+      <div>
+        <button type="button" id="jp26-vp-reset" class="jp26-btn jp26-btn--ghost">↺ Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="jp26-vp-summary-strip">
+    <div class="jp26-legend-row">
+      <span class="jp26-legend-chip"><span class="jp26-swatch jp26-swatch--base"></span> Geländebasis ü. NN</span>
+      <span class="jp26-legend-chip"><span class="jp26-swatch jp26-swatch--agl"></span> Bodenlevel (m AGL)</span>
+      <span class="jp26-legend-chip"><span class="jp26-swatch jp26-swatch--nn"></span> Gesamthöhe ü. NN</span>
+    </div>
+    <div id="jp26-vp-count" style="color:var(--accent-color); font-weight:700;" aria-live="polite">
+      {{ len $viewpoints }} von {{ len $viewpoints }} Aussichten sichtbar
+    </div>
+  </div>
+
+  <div id="jp26-vp-maxinfo" class="jp26-vp-city" aria-live="polite"></div>
+
+  <div class="jp26-vp-list" id="jp26-vp-list">
+    {{- range $idx, $vp := $viewpoints }}
+    {{- $postUrl := "" -}}
+    {{- if $vp.slug -}}
+      {{- $postUrl = relref $.Page (printf "/post/%s" $vp.slug) -}}
+    {{- else -}}
+      {{- $postUrl = $vp.anchor | default "/post/japannovember2026-zusammenfassung/etappen/#sapporo-tag-0512" -}}
+    {{- end -}}
+    {{- $base := sub $vp.nn $vp.agl -}}
+    {{- if lt $base 0 }}{{ $base = 0 }}{{ end -}}
+    {{- $basePct := printf "%.2f" (div (mul (float $base) 100.0) 550.0) -}}
+    {{- $aglCombPct := printf "%.2f" (div (mul (float $vp.agl) 100.0) 550.0) -}}
+    {{- $nnPct := printf "%.2f" (div (mul (float $vp.nn) 100.0) 550.0) -}}
+    {{- $aglPct := printf "%.2f" (div (mul (float $vp.agl) 100.0) 470.0) -}}
+
+    <article class="jp26-vp-item"
+             data-order="{{ $idx }}"
+             data-region="{{ $vp.region }}"
+             data-type="{{ $vp.type }}"
+             data-type-label="{{ $vp.typeLabel }}"
+             data-title="{{ $vp.name }}"
+             data-city="{{ $vp.city }}"
+             data-date="{{ $vp.date }}"
+             data-slug="{{ $vp.slug }}"
+             data-post-url="{{ $postUrl }}"
+             data-nn="{{ $vp.nn }}"
+             data-agl="{{ $vp.agl }}"
+             data-nn-label="{{ $vp.nnLabel }}"
+             data-agl-label="{{ $vp.aglLabel }}"
+             data-nn-src="{{ $vp.nnSource }}"
+             data-agl-src="{{ $vp.aglSource }}"
+             data-gps="{{ $vp.gps | default 0 }}"
+             data-note="{{ $vp.note }}"
+             data-img="{{ $vp.image }}"
+             data-img-alt="{{ $vp.imageAlt }}">
+      <div class="jp26-vp-grid">
+        <div>
+          <div class="jp26-vp-meta">
+            <span>{{ $vp.date }}</span>
+            <span class="jp26-tag">{{ $vp.regionLabel }}</span>
+            <span class="jp26-tag jp26-tag--type">{{ $vp.typeLabel }}</span>
+          </div>
+          <h3 class="jp26-vp-title">{{ $vp.name }}</h3>
+          <div class="jp26-vp-city">{{ $vp.city }}</div>
+          {{- if $vp.gps }}
+          <div class="jp26-gps-marker">📡 Smartphone-GPS im Post: ~{{ $vp.gps }} m</div>
+          {{- end }}
+        </div>
+
+        <div class="jp26-bars">
+          <div class="jp26-bar-line jp26-bar-line--combined">
+            <div class="jp26-bar-labels">
+              <span>Basis ~{{ $base }} m + AGL {{ $vp.agl }} m</span>
+              <strong>= {{ $vp.nn }} m ü. NN</strong>
+            </div>
+            <div class="jp26-bar-track" title="Kombiniert: Basis ~{{ $base }} m + {{ $vp.agl }} m AGL = {{ $vp.nn }} m ü. NN">
+              <div class="jp26-bar-fill jp26-bar-fill--base" style="inline-size: {{ $basePct }}%;"></div>
+              <div class="jp26-bar-fill jp26-bar-fill--agl" style="inline-size: {{ $aglCombPct }}%;"></div>
+            </div>
+          </div>
+
+          <div class="jp26-bar-line jp26-bar-line--nn">
+            <div class="jp26-bar-labels">
+              <span>ü. NN: {{ $vp.nnLabel }}</span>
+              <span>[{{ $vp.nnSource }}]</span>
+            </div>
+            <div class="jp26-bar-track">
+              <div class="jp26-bar-fill jp26-bar-fill--nn" style="inline-size: {{ $nnPct }}%;"></div>
+            </div>
+          </div>
+
+          <div class="jp26-bar-line jp26-bar-line--agl">
+            <div class="jp26-bar-labels">
+              <span>Bodenlevel: {{ $vp.aglLabel }}</span>
+              <span>[{{ $vp.aglSource }}]</span>
+            </div>
+            <div class="jp26-bar-track">
+              <div class="jp26-bar-fill jp26-bar-fill--agl" style="inline-size: {{ $aglPct }}%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:0.4rem;">
+          <button type="button" class="jp26-btn jp26-vp-detail-btn">🔍 {{ if $vp.image }}Foto &amp; Details{{ else }}Details &amp; Daten{{ end }}</button>
+          <a href="{{ $postUrl }}" class="jp26-vp-city" style="text-align:center;">{{ if $vp.slug }}Zum Beitrag →{{ else }}Zur Etappe →{{ end }}</a>
+        </div>
+      </div>
+    </article>
+    {{- end }}
+  </div>
+
+  <dialog id="jp26-vp-dialog" class="jp26-dialog" closedby="any" aria-labelledby="jp26-dlg-title">
+    <div class="jp26-dialog__header">
+      <h2 id="jp26-dlg-title" class="jp26-dialog__title">Aussichtspunkt</h2>
+      <button type="button" id="jp26-dlg-close" class="jp26-btn jp26-btn--ghost" autofocus>✕ Schließen</button>
+    </div>
+    <div class="jp26-dialog__body">
+      <div id="jp26-dlg-meta" class="jp26-vp-city"></div>
+      <img id="jp26-dlg-img" alt="" width="1200" height="675" loading="lazy">
+      <div id="jp26-dlg-img-placeholder" class="jp26-pending-notice" hidden style="padding:0.65rem 0.85rem; font-size:0.8rem;">
+        📷 <strong>[ENTWURF-TODO]</strong> Foto existiert lokal (05.12.2026), ist aber noch nicht auf R2 hochgeladen – wird nach R2-Upload verknüpft.
+      </div>
+      <div class="jp26-dialog__metrics">
+        <div class="jp26-metric-pill"><span>Höhe über Normalnull</span><strong id="jp26-dlg-nn"></strong></div>
+        <div class="jp26-metric-pill"><span>Höhe zum Bodenlevel</span><strong id="jp26-dlg-agl"></strong></div>
+        <div class="jp26-metric-pill"><span>Geländebasis</span><strong id="jp26-dlg-base"></strong></div>
+        <div class="jp26-metric-pill"><span>GPS-Log</span><strong id="jp26-dlg-gps"></strong></div>
+      </div>
+      <p id="jp26-dlg-note" style="margin:0; font-size:0.86rem;"></p>
+      <div>
+        <a id="jp26-dlg-link" class="jp26-btn" href="#">Originalen Reisebericht öffnen →</a>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="jp26-accordion">
+    <details>
+      <summary>Komplette Vergleichstabelle (alle {{ len $viewpoints }} Aussichten) &amp; Sonderfälle</summary>
+      <div class="jp26-details-body">
+        <div class="jp26-table-wrap">
+          <table class="jp26-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Aussichtspunkt</th>
+                <th>Ort</th>
+                <th>Typ</th>
+                <th>m ü. NN</th>
+                <th>Bodenlevel (m AGL)</th>
+                <th>Beitrag</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{- range $i, $vp := $viewpoints }}
+              {{- $rowUrl := "" -}}
+              {{- if $vp.slug -}}
+                {{- $rowUrl = relref $.Page (printf "/post/%s" $vp.slug) -}}
+              {{- else -}}
+                {{- $rowUrl = $vp.anchor | default "/post/japannovember2026-zusammenfassung/etappen/#sapporo-tag-0512" -}}
+              {{- end -}}
+              <tr>
+                <td>{{ add $i 1 }}</td>
+                <td>{{ $vp.name }}</td>
+                <td>{{ $vp.city }}</td>
+                <td>{{ $vp.typeLabel }}</td>
+                <td>{{ $vp.nnLabel }}</td>
+                <td>{{ $vp.aglLabel }}</td>
+                <td><a href="{{ $rowUrl }}">{{ $vp.date }}</a></td>
+              </tr>
+              {{- end }}
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:1.1rem;">Nicht bestiegene / geschlossene Landmarken</h3>
+        <ul>
+          {{- range $excluded }}
+          <li><strong>{{ .name }}</strong> ({{ .height }}): {{ .reason }}</li>
+          {{- end }}
+        </ul>
+      </div>
+    </details>
+  </div>
+</section>

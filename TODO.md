@@ -34,3 +34,17 @@
        ```bash
        rclone deletefile DO3EET-r3:do3eet-assets/posts/JapanNovember2026-Utsunomiya/PXL_20261123_075050956.mp4 --s3-no-check-bucket
        ```
+
+## Japan Nov/Dez 2026 Zusammenfassungsbeitrag
+
+- [ ] **Entwurf nach Rückkehr in Deutschland vervollständigen und veröffentlichen**
+  - **Beitrag (Entwurfsstatus):** Mehrseitiger Zusammenfassungsbeitrag zur Japanreise Nov/Dez 2026 in `content/post/JapanNovember2026-Zusammenfassung/index.de.md` sowie `content/japan2026-zusammenfassung/*.de.md` (derzeit als Entwurf mit `draft = true` und deutscher Zeitzone `+01:00` für die Veröffentlichung nach der Rückkehr in Deutschland vorbereitet). Der **Sapporo-Tag (05.12.2026)** ist direkt in diese Zusammenfassung integriert (kein eigener Einzelpost).
+  - **Lokale Vorschau während der Entwurfsphase:** `hugo server -D`
+  - **Aufgaben:**
+    1. Den letzten Reisetag / die Rückreise nach Deutschland (**06.12.2026**) im Zusammenfassungsbeitrag ergänzen – samt eventueller weiterer besuchter Aussichten (mit Höhe ü. NN und Bodenlevel/AGL im interaktiven Höhenvergleich) sowie dem abschließenden Reise-Fazit.
+    2. Die Bilder vom **Sapporo-Tag (05.12.2026)** sowie etwaige Abschluss-/Rückreisebilder auf Cloudflare R2 hochladen und anschließend die zugehörigen `{{< imgwebp ... >}}`-Shortcodes im Zusammenfassungsbeitrag nachziehen.
+    3. Alle offenen Entwurfs-Platzhalter (`[ENTWURF-TODO]`) und Hinweise im Beitrag bzw. den zugehörigen Daten entfernen/aktualisieren.
+    4. Vor der Veröffentlichung in allen 5 Kapitel-Dateien (`content/post/JapanNovember2026-Zusammenfassung/index.de.md` und `content/japan2026-zusammenfassung/*.de.md`) `draft = false` setzen und das finale Veröffentlichungsdatum (`date` / `lastmod` mit `+01:00`) abgleichen.
+    5. Anschließend bei Bedarf die englische Übersetzung (`index.en.md` bzw. entsprechende `.en.md`-Dateien) ergänzen.
+    6. Erst nach vollständiger Ergänzung (und erfolgreicher Prüfung mit `hugo`) den fertigen Beitrag ins Git committen.
+
