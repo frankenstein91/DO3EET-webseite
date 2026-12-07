@@ -1,0 +1,898 @@
+/* ==========================================================================
+   DO3EET Japan Nov/Dez 2026 Multi-Page Interactive Summary
+   Tokyo-Night + Matrix-Green Terminal Aesthetic | Modern CSS3 Showcase
+   ========================================================================== */
+
+:root {
+  interpolate-size: allow-keywords;
+  --jp-cyan: #7dcfff;
+  --jp-blue: #7aa2f7;
+  --jp-amber: #ffaa00;
+  --jp-purple: #bb9af7;
+  --jp-rose: #f7768e;
+  --jp-surface: rgba(11, 14, 22, 0.88);
+  --jp-surface-alt: rgba(0, 22, 0, 0.42);
+  --jp-grid-line: rgba(0, 255, 65, 0.14);
+}
+
+/* 1. Pure-CSS Cross-Document View Transitions (MPA Chapter Navigation) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .jp26-chapter-nav {
+    view-transition-name: jp26-chapter-nav;
+  }
+
+  .jp26-chapter-stage {
+    view-transition-name: jp26-chapter-stage;
+  }
+
+  ::view-transition-old(jp26-chapter-stage) {
+    animation: jp26-vt-fade-out 0.2s cubic-bezier(0.4, 0, 1, 1) both;
+  }
+
+  ::view-transition-new(jp26-chapter-stage) {
+    animation: jp26-vt-fade-in 0.24s cubic-bezier(0, 0, 0.2, 1) both;
+  }
+}
+
+@keyframes jp26-vt-fade-out {
+  to { opacity: 0; transform: translateY(-4px); }
+}
+@keyframes jp26-vt-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+/* 2. Container Query Wrapper */
+.jp26-shell {
+  container: jp26shell / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-block: 1rem 2rem;
+}
+
+/* 5. Chapter Navigation Bar */
+.jp26-chapter-nav {
+  background: linear-gradient(180deg, rgba(0, 26, 0, 0.92), rgba(11, 14, 22, 0.96));
+  border: 1px solid var(--terminal-border, #003b00);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  box-shadow: 0 8px 24px rgba(0, 255, 65, 0.08);
+}
+
+.jp26-nav-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--off-fg, #566f56);
+  border-bottom: 1px dashed var(--terminal-border, #003b00);
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.75rem;
+}
+
+.jp26-nav-status strong {
+  color: var(--accent-color, #00ff41);
+}
+
+.jp26-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid rgba(255, 170, 0, 0.55);
+  background: rgba(255, 170, 0, 0.1);
+  color: var(--jp-amber);
+  font-size: 0.72rem;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+
+.jp26-chapter-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.jp26-chapter-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--terminal-border, #003b00);
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--fg-color, #c0caf5);
+  text-decoration: none;
+  font-size: 0.78rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.jp26-chapter-tab:hover,
+.jp26-chapter-tab:focus-visible {
+  border-color: var(--accent-color, #00ff41);
+  background: rgba(0, 255, 65, 0.1);
+  outline: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .jp26-chapter-tab:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.jp26-chapter-tab[aria-current="page"] {
+  border-color: var(--accent-color, #00ff41);
+  background: rgba(0, 255, 65, 0.16);
+  box-shadow: inset 0 0 12px rgba(0, 255, 65, 0.18), 0 0 12px rgba(0, 255, 65, 0.15);
+}
+
+.jp26-chapter-tab__code {
+  font-size: 0.68rem;
+  color: var(--accent-color, #00ff41);
+  letter-spacing: 0.04em;
+}
+
+.jp26-chapter-tab__name {
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Prev / Next Chapter Footer Bar */
+.jp26-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 2rem;
+  padding: 1rem;
+  border: 1px solid var(--terminal-border, #003b00);
+  border-radius: 8px;
+  background: var(--jp-surface);
+}
+
+.jp26-pager-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid var(--accent-color, #00ff41);
+  border-radius: 4px;
+  background: rgba(0, 255, 65, 0.08);
+  color: var(--accent-color, #00ff41);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.jp26-pager-btn:hover,
+.jp26-pager-btn:focus-visible {
+  background: var(--accent-color, #00ff41);
+  color: #05080a;
+  box-shadow: 0 0 16px rgba(0, 255, 65, 0.45);
+}
+
+.jp26-pager-center {
+  font-size: 0.78rem;
+  color: var(--off-fg, #566f56);
+}
+
+/* 6. Hero Banner & 3D Tilt Terminal Card */
+.jp26-hero {
+  position: relative;
+  padding: 1.25rem;
+  background: transparent;
+  border: 1px solid var(--terminal-border, #003b00);
+  border-radius: 4px;
+  overflow: hidden;
+  perspective: 900px;
+}
+
+.jp26-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+@container jp26shell (inline-size > 680px) {
+  .jp26-hero-grid {
+    grid-template-columns: 1.25fr 1fr;
+  }
+}
+
+.jp26-badge-chamfer {
+  display: inline-block;
+  padding: 0.22rem 0.8rem;
+  background: rgba(0, 255, 65, 0.15);
+  border: 1px solid var(--accent-color, #00ff41);
+  color: var(--accent-color, #00ff41);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  margin-bottom: 0.75rem;
+}
+
+.jp26-hero-title {
+  font-size: clamp(1.2rem, 3.2cqi, 1.65rem);
+  color: var(--fg-color, #c0caf5);
+  margin: 0 0 0.6rem 0;
+  line-height: 1.25;
+}
+
+.jp26-3d-frame {
+  border: 1px solid var(--terminal-border, #003b00);
+  border-radius: 6px;
+  padding: 0.45rem;
+  background: rgba(0, 16, 0, 0.6);
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .jp26-3d-frame:hover {
+    transform: rotateY(-5deg) rotateX(3deg) translateZ(6px);
+    box-shadow: 0 14px 32px rgba(0, 255, 65, 0.18);
+  }
+}
+
+.jp26-3d-frame img {
+  margin: 0 !important;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* 7. Interactive Controls & :has() State Styling */
+.jp26-control-deck {
+  container: controls / inline-size;
+  background: var(--jp-surface);
+  border: 1px solid var(--terminal-border, #003b00);
+  border-radius: 8px;
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.jp26-control-deck:has(input[type="search"]:focus-visible) {
+  border-color: var(--jp-cyan);
+  box-shadow: 0 0 16px rgba(125, 207, 255, 0.18);
+}
+
+.jp26-segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.jp26-seg-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--terminal-border, #003b00);
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.4);
+  color: var(--fg-color, #c0caf5);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.jp26-seg-option input {
+  position: absolute;
+  opacity: 0;
+  inline-size: 1px;
+  block-size: 1px;
+}
+
+.jp26-seg-option:has(input:checked) {
+  border-color: var(--accent-color, #00ff41);
+  background: rgba(0, 255, 65, 0.18);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(0, 255, 65, 0.22);
+}
+
+.jp26-seg-option:has(input:focus-visible) {
+  outline: 2px solid var(--jp-cyan);
+  outline-offset: 2px;
+}
+
+.jp26-filter-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.jp26-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.jp26-field label {
+  font-size: 0.74rem;
+  color: var(--accent-color, #00ff41);
+}
+
+.jp26-input,
+.jp26-select {
+  background: #07090f;
+  color: var(--fg-color, #c0caf5);
+  border: 1px solid var(--terminal-border, #003b00);
+  border-radius: 4px;
+  padding: 0.45rem 0.65rem;
+  font-family: inherit;
+  font-size: 0.82rem;
+}
+
+.jp26-input:focus-visible,
+.jp26-select:focus-visible {
+  outline: 2px solid var(--accent-color, #00ff41);
+  outline-offset: 1px;
+}
+
+.jp26-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--accent-color, #00ff41);
+  border-radius: 4px;
+  background: rgba(0, 255, 65, 0.08);
+  color: var(--accent-color, #00ff41);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.jp26-btn:hover,
+.jp26-btn:focus-visible,
+.jp26-btn[aria-pressed="true"],
+.jp26-btn.is-active {
+  background: var(--accent-color, #00ff41);
+  color: #05080a;
+  box-shadow: 0 0 12px rgba(0, 255, 65, 0.35);
+}
+
+.jp26-btn--ghost {
+  border-color: var(--jp-cyan);
+  color: var(--jp-cyan);
+  background: rgba(125, 207, 255, 0.08);
+}
+
+.jp26-btn--ghost:hover,
+.jp26-btn--ghost:focus-visible {
+  background: var(--jp-cyan);
+  color: #05080a;
+}
+
+/* 10. Viewpoints Elevation Chart & Cards */
+.jp26-vp-summary-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  background: rgba(0, 24, 0, 0.45);
+  border: 1px solid var(--terminal-border, #003b00);
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+
+.jp26-legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.jp26-legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.jp26-swatch {
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.jp26-swatch--base { background: rgba(122, 162, 247, 0.55); border: 1px solid var(--jp-blue); }
+.jp26-swatch--agl { background: linear-gradient(90deg, var(--accent-color, #00ff41), var(--jp-cyan)); }
+.jp26-swatch--nn { background: linear-gradient(90deg, var(--jp-amber), #ff6b35); }
+.jp26-swatch--gps { background: var(--jp-purple); }
+
+.jp26-vp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.jp26-vp-item {
+  container: vpcard / inline-size;
+  background: var(--jp-surface);
+  border: 1px solid var(--terminal-border, #003b00);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.jp26-vp-item[hidden] {
+  display: none;
+}
+
+.jp26-vp-item:hover {
+  border-color: var(--accent-color, #00ff41);
+  box-shadow: 0 0 14px rgba(0, 255, 65, 0.12);
+}
+
+.jp26-vp-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+@container vpcard (inline-size > 560px) {
+  .jp26-vp-grid {
+    grid-template-columns: 1.25fr 1.65fr auto;
+  }
+}
+
+.jp26-vp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  font-size: 0.72rem;
+  color: var(--off-fg, #566f56);
+  margin-bottom: 0.25rem;
+}
+
+.jp26-tag {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border-radius: 3px;
+  border: 1px solid var(--terminal-border, #003b00);
+  background: rgba(0, 255, 65, 0.08);
+  color: var(--accent-color, #00ff41);
+  font-size: 0.7rem;
+}
+
+.jp26-tag--type {
+  border-color: rgba(125, 207, 255, 0.45);
+  background: rgba(125, 207, 255, 0.08);
+  color: var(--jp-cyan);
+}
+
+.jp26-vp-title {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #ffffff;
+}
+
+.jp26-vp-city {
+  font-size: 0.78rem;
+  color: var(--fg-color, #c0caf5);
+  opacity: 0.8;
+}
+
+.jp26-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.jp26-bar-line {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.jp26-bar-line[hidden] {
+  display: none;
+}
+
+.jp26-bar-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.jp26-bar-track {
+  position: relative;
+  block-size: 16px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(0, 59, 0, 0.75);
+  overflow: hidden;
+  display: flex;
+}
+
+.jp26-bar-fill {
+  block-size: 100%;
+  transition: inline-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jp26-bar-fill--base {
+  background: rgba(122, 162, 247, 0.5);
+  border-inline-end: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.jp26-bar-fill--agl {
+  background: linear-gradient(90deg, var(--accent-color, #00ff41), var(--jp-cyan));
+}
+
+.jp26-bar-fill--nn {
+  background: linear-gradient(90deg, var(--jp-amber), #ff6b35);
+}
+
+.jp26-gps-marker {
+  font-size: 0.7rem;
+  color: var(--jp-purple);
+}
+
+/* 11. SVG Route Diagram & Stage Explorer */
+.jp26-svg-box {
+  background: #06080d;
+  border: 1px solid var(--terminal-border, #003b00);
+  border-radius: 8px;
+  padding: 0.85rem;
+  overflow-x: auto;
+}
+
+.jp26-route-svg {
+  inline-size: 100%;
+  min-inline-size: 620px;
+  block-size: auto;
+  display: block;
+}
+
+.jp26-svg-node {
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.jp26-svg-node:focus-visible {
+  outline: 2px solid #ffffff;
+}
+
+.jp26-svg-node.is-active circle {
+  stroke: #ffffff;
+  stroke-width: 3;
+}
+
+.jp26-stage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.9rem;
+}
+
+.jp26-stage-card {
+  background: var(--jp-surface);
+  border: 1px solid var(--terminal-border, #003b00);
+  border-radius: 8px;
+  padding: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.jp26-stage-card[hidden] {
+  display: none;
+}
+
+.jp26-stage-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.74rem;
+  color: var(--jp-amber);
+}
+
+.jp26-stage-card__title {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #ffffff;
+}
+
+.jp26-stage-card__title a {
+  color: var(--accent-color, #00ff41);
+  text-decoration: none;
+}
+
+.jp26-stage-card__title a:hover {
+  text-decoration: underline;
+}
+
+.jp26-stage-card__thumb img {
+  margin: 0.25rem 0 0 0 !important;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* 12. Native Accordion (<details>/<summary> + ::details-content) */
+.jp26-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.jp26-accordion details {
+  background: var(--jp-surface);
+  border: 1px solid var(--terminal-border, #003b00);
+  border-radius: 6px;
+  padding: 0.65rem 0.9rem;
+}
+
+.jp26-accordion details[open] {
+  border-color: var(--accent-color, #00ff41);
+}
+
+.jp26-accordion summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--accent-color, #00ff41);
+}
+
+.jp26-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.jp26-accordion summary::before {
+  content: "▸";
+  display: inline-block;
+  color: var(--jp-amber);
+  transition: rotate 0.2s ease;
+}
+
+.jp26-accordion details[open] > summary::before {
+  rotate: 90deg;
+}
+
+.jp26-accordion details::details-content {
+  overflow: clip;
+  contain: layout;
+}
+
+.jp26-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .jp26-accordion details::details-content {
+    transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+  }
+}
+
+.jp26-details-body {
+  padding-top: 0.7rem;
+  font-size: 0.86rem;
+}
+
+/* 13. Native Popover & Modal <dialog> */
+[popover].jp26-popover {
+  background: #0d111a;
+  color: var(--fg-color, #c0caf5);
+  border: 1px solid var(--accent-color, #00ff41);
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+  max-inline-size: min(92vw, 32rem);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.8), 0 0 18px rgba(0, 255, 65, 0.25);
+}
+
+[popover].jp26-popover:is(:popover-open, .\:popover-open) {
+  display: block;
+}
+
+@supports not selector(:popover-open) {
+  [popover].jp26-popover:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+[popover].jp26-popover::backdrop {
+  background: rgba(5, 7, 12, 0.65);
+}
+
+dialog.jp26-dialog {
+  background: #0d111a;
+  color: var(--fg-color, #c0caf5);
+  border: 1px solid var(--accent-color, #00ff41);
+  border-radius: 10px;
+  padding: 0;
+  max-inline-size: min(94vw, 46rem);
+  max-block-size: 88dvh;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.88), 0 0 24px rgba(0, 255, 65, 0.25);
+}
+
+dialog.jp26-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.jp26-dialog::backdrop {
+  background: rgba(5, 7, 12, 0.8);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.jp26-dialog[open] {
+    animation: jp26-dialog-in 0.22s ease-out;
+  }
+}
+
+@keyframes jp26-dialog-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.jp26-dialog__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.15rem;
+  background: #001a00;
+  border-bottom: 1px solid var(--terminal-border, #003b00);
+}
+
+.jp26-dialog__title {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--accent-color, #00ff41);
+}
+
+.jp26-dialog__body {
+  padding: 1.15rem;
+  overflow-y: auto;
+  max-block-size: calc(88dvh - 4rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.jp26-dialog__body img {
+  margin: 0 !important;
+  inline-size: 100%;
+  max-block-size: 320px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.jp26-dialog__metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.65rem;
+}
+
+.jp26-metric-pill {
+  background: rgba(0, 20, 0, 0.5);
+  border: 1px solid var(--terminal-border, #003b00);
+  border-radius: 6px;
+  padding: 0.55rem 0.7rem;
+}
+
+.jp26-metric-pill span {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--off-fg, #566f56);
+}
+
+.jp26-metric-pill strong {
+  font-size: 0.95rem;
+  color: #ffffff;
+}
+
+/* 14. Responsive Comparison Table */
+.jp26-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--terminal-border, #003b00);
+  border-radius: 8px;
+  background: var(--jp-surface);
+}
+
+.jp26-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.jp26-table th,
+.jp26-table td {
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid rgba(0, 59, 0, 0.65);
+  text-align: start;
+  vertical-align: top;
+}
+
+.jp26-table th {
+  background: #001a00;
+  color: var(--accent-color, #00ff41);
+  white-space: nowrap;
+}
+
+.jp26-table tr:hover td {
+  background: rgba(0, 255, 65, 0.05);
+}
+
+/* 15. Gallery Strip */
+.jp26-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.9rem;
+}
+
+.jp26-gallery--2x2 {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 560px) {
+  .jp26-gallery--2x2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.jp26-gallery figure {
+  margin: 0;
+  background: var(--jp-surface);
+  border: 1px solid var(--terminal-border, #003b00);
+  border-radius: 6px;
+  padding: 0.5rem;
+}
+
+.jp26-gallery figure img {
+  margin: 0 !important;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.jp26-gallery figcaption {
+  padding-top: 0.45rem;
+  font-size: 0.74rem;
+  color: var(--fg-color, #c0caf5);
+  opacity: 0.88;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  .jp26-chapter-tab,
+  .jp26-3d-frame,
+  .jp26-bar-fill,
+  .jp26-accordion summary::before {
+    transition: none;
+  }
+}

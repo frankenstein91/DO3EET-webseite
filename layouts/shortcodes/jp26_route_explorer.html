@@ -1,0 +1,123 @@
+{{- $data := hugo.Data.japan2026_summary -}}
+{{- $regions := $data.regions -}}
+{{- $stages := $data.stages -}}
+
+<section class="jp26-shell" id="jp26-route-app" aria-label="Interaktiver Routen- und Etappen-Explorer">
+  <div class="jp26-svg-box">
+    <svg class="jp26-route-svg" viewBox="0 0 860 300" role="img" aria-label="Schematische Reiseroute von Frankfurt über Tokio, Chūbu, Tōhoku und Hokkaidō zurück nach Deutschland">
+      <defs>
+        <linearGradient id="jp26RouteGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#7aa2f7"/>
+          <stop offset="28%" stop-color="#00ff41"/>
+          <stop offset="52%" stop-color="#ffaa00"/>
+          <stop offset="76%" stop-color="#bb9af7"/>
+          <stop offset="100%" stop-color="#7dcfff"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Background grid -->
+      <g stroke="rgba(0,255,65,0.08)" stroke-width="1">
+        <line x1="0" y1="60" x2="860" y2="60"/>
+        <line x1="0" y1="120" x2="860" y2="120"/>
+        <line x1="0" y1="180" x2="860" y2="180"/>
+        <line x1="0" y1="240" x2="860" y2="240"/>
+        <line x1="170" y1="0" x2="170" y2="300"/>
+        <line x1="340" y1="0" x2="340" y2="300"/>
+        <line x1="510" y1="0" x2="510" y2="300"/>
+        <line x1="680" y1="0" x2="680" y2="300"/>
+      </g>
+
+      <!-- Stylized Japan island arc backdrop -->
+      <path d="M 140 245 Q 240 230 330 205 Q 410 185 480 155 Q 545 120 610 95 L 650 85 L 685 65 Q 745 35 795 55 Q 815 80 765 105 Q 705 115 655 110 Q 595 145 530 185 Q 445 225 340 240 Q 230 265 140 245 Z"
+            fill="rgba(0, 255, 65, 0.05)" stroke="rgba(0, 255, 65, 0.25)" stroke-width="1.5"/>
+
+      <!-- Main Route Line -->
+      <path d="M 65 250 C 125 245, 195 225, 255 208 C 325 190, 395 215, 450 175 C 510 130, 560 112, 625 90 C 675 74, 730 58, 785 45"
+            fill="none" stroke="url(#jp26RouteGrad)" stroke-width="3.5" stroke-linecap="round"/>
+
+      <!-- Seikan Tunnel Underwater Marker -->
+      <path d="M 625 90 Q 655 105 685 72" fill="none" stroke="#7dcfff" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="655" y="114" fill="#7dcfff" font-size="9" text-anchor="middle" font-family="monospace">Seikan-Tunnel (-240 m)</text>
+
+      <!-- Return Trip Line -->
+      <path d="M 785 45 Q 825 65 815 115" fill="none" stroke="#f7768e" stroke-width="2.5" stroke-linecap="round"/>
+
+      <!-- Clickable Region Nodes -->
+      <g class="jp26-svg-node" data-region="anreise" tabindex="0" role="button" aria-label="Region Anreise filtern">
+        <circle cx="65" cy="250" r="10" fill="#1a1b26" stroke="#7aa2f7" stroke-width="2.5"/>
+        <text x="65" y="276" fill="#7aa2f7" font-size="11" font-weight="bold" text-anchor="middle" font-family="monospace">LEJ→FRA→HND</text>
+        <text x="65" y="290" fill="#c0caf5" font-size="9" text-anchor="middle" font-family="monospace">08.11.</text>
+      </g>
+
+      <g class="jp26-svg-node" data-region="tokio" tabindex="0" role="button" aria-label="Region Tokio filtern">
+        <circle cx="255" cy="208" r="12" fill="#1a1b26" stroke="#00ff41" stroke-width="2.5"/>
+        <text x="255" y="187" fill="#00ff41" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">Tokio (4 Tage)</text>
+        <text x="255" y="234" fill="#c0caf5" font-size="9" text-anchor="middle" font-family="monospace">09.–12.11.</text>
+      </g>
+
+      <g class="jp26-svg-node" data-region="chubu" tabindex="0" role="button" aria-label="Region Chūbu und Shizuoka filtern">
+        <circle cx="430" cy="182" r="12" fill="#1a1b26" stroke="#ffaa00" stroke-width="2.5"/>
+        <text x="415" y="160" fill="#ffaa00" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">Chūbu &amp; Shizuoka</text>
+        <text x="415" y="208" fill="#c0caf5" font-size="9" text-anchor="middle" font-family="monospace">Shizuoka·Gifu·Takayama·Ōmiya</text>
+      </g>
+
+      <g class="jp26-svg-node" data-region="tohoku" tabindex="0" role="button" aria-label="Region Kantō-Nord und Tōhoku filtern">
+        <circle cx="585" cy="105" r="12" fill="#1a1b26" stroke="#bb9af7" stroke-width="2.5"/>
+        <text x="545" y="84" fill="#bb9af7" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">Kantō-Nord &amp; Tōhoku</text>
+        <text x="565" y="132" fill="#c0caf5" font-size="9" text-anchor="middle" font-family="monospace">Utsunomiya·Aizu·Sendai·Aomori</text>
+      </g>
+
+      <g class="jp26-svg-node" data-region="hokkaido" tabindex="0" role="button" aria-label="Region Hokkaidō filtern">
+        <circle cx="755" cy="52" r="12" fill="#1a1b26" stroke="#7dcfff" stroke-width="2.5"/>
+        <text x="745" y="30" fill="#7dcfff" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">Hokkaidō</text>
+        <text x="735" y="75" fill="#c0caf5" font-size="8.5" text-anchor="middle" font-family="monospace">Hakodate·Noboribetsu·Sapporo</text>
+      </g>
+
+      <g class="jp26-svg-node" data-region="finale" tabindex="0" role="button" aria-label="Rückreise ab New Chitose (CTS) nach Deutschland filtern">
+        <circle cx="815" cy="115" r="10" fill="#1a1b26" stroke="#f7768e" stroke-width="2.5"/>
+        <text x="790" y="140" fill="#f7768e" font-size="10" font-weight="bold" text-anchor="middle" font-family="monospace">CTS → DE</text>
+        <text x="790" y="153" fill="#c0caf5" font-size="8.5" text-anchor="middle" font-family="monospace">06.–07.12.</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="jp26-control-deck">
+    <div class="jp26-segmented" role="group" aria-label="Etappen nach Region filtern">
+      <button type="button" class="jp26-btn jp26-region-btn is-active" data-region="all" aria-pressed="true">Alle Etappen ({{ len $stages }})</button>
+      {{- range $regions }}
+      <button type="button" class="jp26-btn jp26-region-btn" data-region="{{ .id }}" aria-pressed="false">{{ .name }} ({{ .dates }})</button>
+      {{- end }}
+    </div>
+    <div id="jp26-route-status" class="jp26-vp-city" aria-live="polite">Angezeigte Etappen: {{ len $stages }} / {{ len $stages }}</div>
+  </div>
+
+  <div class="jp26-stage-grid">
+    {{- range $stages }}
+    {{- $stageUrl := "" -}}
+    {{- if .slug -}}
+      {{- $stageUrl = relref $.Page (printf "/post/%s" .slug) -}}
+    {{- else -}}
+      {{- $stageUrl = .anchor | default "#sapporo-tag-0512" -}}
+    {{- end -}}
+    <article class="jp26-stage-card" data-region="{{ .region }}">
+      <div class="jp26-stage-card__head">
+        <span>Etappe #{{ .nr }} · {{ .dateLabel }}</span>
+        <span class="jp26-tag">{{ .city }}</span>
+      </div>
+      <h3 class="jp26-stage-card__title">
+        <a href="{{ $stageUrl }}">{{ .title }}</a>
+      </h3>
+      {{- if not .slug }}
+      <div><span class="jp26-tag" style="border-color:var(--jp-cyan); color:var(--jp-cyan);">Direkt in dieser Zusammenfassung (kein Einzelpost)</span></div>
+      {{- end }}
+      <div class="jp26-vp-city"><strong>Transit:</strong> {{ .transport }}</div>
+      <p style="margin:0; font-size:0.82rem;">{{ .highlights }}</p>
+      {{- if .image }}
+      <div class="jp26-stage-card__thumb">
+        <img src="{{ .image }}" alt="{{ .imageAlt }}" width="1200" height="675" loading="lazy">
+      </div>
+      {{- end }}
+    </article>
+    {{- end }}
+  </div>
+</section>
