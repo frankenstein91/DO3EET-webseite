@@ -14,7 +14,7 @@
     <li>
       <a class="jp26-chapter-tab"
          href="{{ .url }}"
-         {{- if eq .id $current }} aria-current="page"{{ end }}>
+         {{- if eq (int .id) $current }} aria-current="page"{{ end }}>
         <span class="jp26-chapter-tab__code">{{ .short }}</span>
         <span class="jp26-chapter-tab__name">{{ .title }}</span>
       </a>
@@ -25,9 +25,12 @@
 {{- else -}}
 {{- $prev := false -}}
 {{- $next := false -}}
+{{- $prevId := int (sub $current 1) -}}
+{{- $nextId := int (add $current 1) -}}
 {{- range $chapters -}}
-  {{- if eq .id (sub $current 1) }}{{ $prev = . }}{{ end -}}
-  {{- if eq .id (add $current 1) }}{{ $next = . }}{{ end -}}
+  {{- $id := int .id -}}
+  {{- if eq $id $prevId }}{{ $prev = . }}{{ end -}}
+  {{- if eq $id $nextId }}{{ $next = . }}{{ end -}}
 {{- end -}}
 <nav class="jp26-pager" aria-label="Vorheriges und nächstes Kapitel">
   {{- if $prev }}
