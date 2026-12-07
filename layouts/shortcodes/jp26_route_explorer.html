@@ -39,8 +39,8 @@
       <path d="M 625 90 Q 655 105 685 72" fill="none" stroke="#7dcfff" stroke-width="2" stroke-dasharray="4 3"/>
       <text x="655" y="114" fill="#7dcfff" font-size="9" text-anchor="middle" font-family="monospace">Seikan-Tunnel (-240 m)</text>
 
-      <!-- Pending Final 2 Days Dashed Extension -->
-      <path d="M 785 45 Q 825 65 815 115" fill="none" stroke="#f7768e" stroke-width="2.5" stroke-dasharray="5 4"/>
+      <!-- Return Trip Line -->
+      <path d="M 785 45 Q 825 65 815 115" fill="none" stroke="#f7768e" stroke-width="2.5" stroke-linecap="round"/>
 
       <!-- Clickable Region Nodes -->
       <g class="jp26-svg-node" data-region="anreise" tabindex="0" role="button" aria-label="Region Anreise filtern">
@@ -73,10 +73,10 @@
         <text x="735" y="75" fill="#c0caf5" font-size="8.5" text-anchor="middle" font-family="monospace">Hakodate·Noboribetsu·Sapporo</text>
       </g>
 
-      <g class="jp26-svg-node" data-region="finale" tabindex="0" role="button" aria-label="Abschluss- und Rückflug-Platzhalter filtern">
-        <circle cx="815" cy="115" r="9" fill="#1a1b26" stroke="#f7768e" stroke-width="2" stroke-dasharray="3 2"/>
-        <text x="790" y="140" fill="#f7768e" font-size="10" font-weight="bold" text-anchor="middle" font-family="monospace">Rückkehr DE</text>
-        <text x="790" y="153" fill="#c0caf5" font-size="8.5" text-anchor="middle" font-family="monospace">[TODO 06.12. + DE]</text>
+      <g class="jp26-svg-node" data-region="finale" tabindex="0" role="button" aria-label="Rückreise ab New Chitose (CTS) nach Deutschland filtern">
+        <circle cx="815" cy="115" r="10" fill="#1a1b26" stroke="#f7768e" stroke-width="2.5"/>
+        <text x="790" y="140" fill="#f7768e" font-size="10" font-weight="bold" text-anchor="middle" font-family="monospace">CTS → DE</text>
+        <text x="790" y="153" fill="#c0caf5" font-size="8.5" text-anchor="middle" font-family="monospace">06.–07.12.</text>
       </g>
     </svg>
   </div>
@@ -116,21 +116,8 @@
       <div class="jp26-stage-card__thumb">
         <img src="{{ .image }}" alt="{{ .imageAlt }}" width="1200" height="675" loading="lazy">
       </div>
-      {{- else if .imageTodo }}
-      <div class="jp26-vp-city" style="color:var(--jp-amber); font-size:0.74rem; margin-top:0.25rem;">📷 {{ .imageTodo }}</div>
       {{- end }}
     </article>
     {{- end }}
-
-    <article class="jp26-stage-card jp26-pending-notice" data-region="finale">
-      <div class="jp26-stage-card__head">
-        <span style="color:#f7768e;">[ENTWURF-TODO] Etappe #25 + Heimflug</span>
-        <span class="jp26-tag" style="border-color:#f7768e; color:#f7768e;">06.12.2026 → DE</span>
-      </div>
-      <h3 class="jp26-stage-card__title" style="color:#f7768e;">Redaktions-Platzhalter: Letzter Reisetag &amp; Rückflug nach Deutschland</h3>
-      <p style="margin:0; font-size:0.82rem;">
-        <strong>[ENTWURF-TODO]:</strong> Nach der Ankunft zurück in Deutschland hier noch den finalen Reisetag (06.12.2026), den Rückflug nach Frankfurt/Leipzig sowie die R2-Bildlinks für Sapporo &amp; Abschluss ergänzen.
-      </p>
-    </article>
   </div>
 </section>

@@ -48,7 +48,7 @@
           <option value="tokio">Tokio (3)</option>
           <option value="chubu">Chūbu &amp; Shizuoka (6)</option>
           <option value="tohoku">Kantō-Nord &amp; Tōhoku (12)</option>
-          <option value="hokkaido">Hokkaidō (6)</option>
+          <option value="hokkaido">Hokkaidō (7)</option>
         </select>
       </div>
 
@@ -127,8 +127,6 @@
              data-agl="{{ $vp.agl }}"
              data-nn-label="{{ $vp.nnLabel }}"
              data-agl-label="{{ $vp.aglLabel }}"
-             data-nn-src="{{ $vp.nnSource }}"
-             data-agl-src="{{ $vp.aglSource }}"
              data-gps="{{ $vp.gps | default 0 }}"
              data-note="{{ $vp.note }}"
              data-img="{{ $vp.image }}"
@@ -143,7 +141,7 @@
           <h3 class="jp26-vp-title">{{ $vp.name }}</h3>
           <div class="jp26-vp-city">{{ $vp.city }}</div>
           {{- if $vp.gps }}
-          <div class="jp26-gps-marker">📡 Smartphone-GPS im Post: ~{{ $vp.gps }} m</div>
+          <div class="jp26-gps-marker">📡 Smartphone-GPS: ~{{ $vp.gps }} m</div>
           {{- end }}
         </div>
 
@@ -162,7 +160,6 @@
           <div class="jp26-bar-line jp26-bar-line--nn">
             <div class="jp26-bar-labels">
               <span>ü. NN: {{ $vp.nnLabel }}</span>
-              <span>[{{ $vp.nnSource }}]</span>
             </div>
             <div class="jp26-bar-track">
               <div class="jp26-bar-fill jp26-bar-fill--nn" style="inline-size: {{ $nnPct }}%;"></div>
@@ -172,7 +169,6 @@
           <div class="jp26-bar-line jp26-bar-line--agl">
             <div class="jp26-bar-labels">
               <span>Bodenlevel: {{ $vp.aglLabel }}</span>
-              <span>[{{ $vp.aglSource }}]</span>
             </div>
             <div class="jp26-bar-track">
               <div class="jp26-bar-fill jp26-bar-fill--agl" style="inline-size: {{ $aglPct }}%;"></div>
@@ -197,8 +193,8 @@
     <div class="jp26-dialog__body">
       <div id="jp26-dlg-meta" class="jp26-vp-city"></div>
       <img id="jp26-dlg-img" alt="" width="1200" height="675" loading="lazy">
-      <div id="jp26-dlg-img-placeholder" class="jp26-pending-notice" hidden style="padding:0.65rem 0.85rem; font-size:0.8rem;">
-        📷 <strong>[ENTWURF-TODO]</strong> Foto existiert lokal (05.12.2026), ist aber noch nicht auf R2 hochgeladen – wird nach R2-Upload verknüpft.
+      <div id="jp26-dlg-img-placeholder" class="jp26-vp-city" hidden style="padding:0.65rem 0.85rem; font-size:0.8rem; border:1px dashed var(--terminal-border); border-radius:6px;">
+        📷 Für diesen Aussichtspunkt ist aktuell kein Foto verknüpft.
       </div>
       <div class="jp26-dialog__metrics">
         <div class="jp26-metric-pill"><span>Höhe über Normalnull</span><strong id="jp26-dlg-nn"></strong></div>

@@ -129,10 +129,10 @@
         dlgImg.alt = '';
         if (dlgImgPlaceholder) dlgImgPlaceholder.hidden = false;
       }
-      dlgNn.textContent = item.getAttribute('data-nn-label') + ' [' + item.getAttribute('data-nn-src') + ']';
-      dlgAgl.textContent = item.getAttribute('data-agl-label') + ' [' + item.getAttribute('data-agl-src') + ']';
+      dlgNn.textContent = item.getAttribute('data-nn-label');
+      dlgAgl.textContent = item.getAttribute('data-agl-label');
       dlgBase.textContent = '~' + base + ' m ü. NN (Geländebasis)';
-      dlgGps.textContent = gps && gps !== '0' ? gps + ' m (ellipsoidisches Smartphone-GPS)' : 'Keine Abweichung im Beitrag';
+      dlgGps.textContent = gps && gps !== '0' ? gps + ' m (ellipsoidisches Smartphone-GPS)' : 'Keine Abweichung protokolliert';
       dlgNote.textContent = item.getAttribute('data-note');
       dlgLink.href = item.getAttribute('data-post-url');
       dlgLink.textContent = slug ? 'Originalen Reisebericht öffnen →' : 'Zur integrierten Etappe in Kapitel 2 →';

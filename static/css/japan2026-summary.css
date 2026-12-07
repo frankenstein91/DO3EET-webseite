@@ -189,13 +189,10 @@
 /* 6. Hero Banner & 3D Tilt Terminal Card */
 .jp26-hero {
   position: relative;
-  padding: 1.4rem;
-  background:
-    radial-gradient(circle at 85% 15%, rgba(125, 207, 255, 0.14), transparent 45%),
-    radial-gradient(circle at 15% 85%, rgba(0, 255, 65, 0.12), transparent 50%),
-    var(--jp-surface);
+  padding: 1.25rem;
+  background: transparent;
   border: 1px solid var(--terminal-border, #003b00);
-  border-radius: 8px;
+  border-radius: 4px;
   overflow: hidden;
   perspective: 900px;
 }
@@ -227,9 +224,8 @@
 }
 
 .jp26-hero-title {
-  font-size: clamp(1.2rem, 3.2cqi, 1.75rem);
-  color: #ffffff;
-  text-shadow: 0 0 10px rgba(0, 255, 65, 0.35);
+  font-size: clamp(1.2rem, 3.2cqi, 1.65rem);
+  color: var(--fg-color, #c0caf5);
   margin: 0 0 0.6rem 0;
   line-height: 1.25;
 }
@@ -259,23 +255,7 @@
   border-radius: 4px;
 }
 
-/* 7. Alert / Pending Days Notice */
-.jp26-pending-notice {
-  border: 1px solid rgba(247, 118, 142, 0.65);
-  border-left: 5px solid var(--jp-rose);
-  background: linear-gradient(90deg, rgba(247, 118, 142, 0.12), rgba(11, 14, 22, 0.9));
-  border-radius: 6px;
-  padding: 1rem 1.15rem;
-}
-
-.jp26-pending-notice__title {
-  color: var(--jp-rose);
-  font-weight: 700;
-  margin: 0 0 0.35rem 0;
-  font-size: 0.95rem;
-}
-
-/* 9. Interactive Controls & :has() State Styling */
+/* 7. Interactive Controls & :has() State Styling */
 .jp26-control-deck {
   container: controls / inline-size;
   background: var(--jp-surface);
@@ -873,6 +853,16 @@ dialog.jp26-dialog::backdrop {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 0.9rem;
+}
+
+.jp26-gallery--2x2 {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 560px) {
+  .jp26-gallery--2x2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .jp26-gallery figure {
