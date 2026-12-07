@@ -34,3 +34,4 @@
        ```bash
        rclone deletefile DO3EET-r3:do3eet-assets/posts/JapanNovember2026-Utsunomiya/PXL_20261123_075050956.mp4 --s3-no-check-bucket
        ```
+

@@ -1,0 +1,47 @@
+{{- $data := hugo.Data.japan2026_summary -}}
+{{- $chapters := $data.chapters -}}
+{{- $current := .Get "chapter" | default (.Page.Params.chapter | default 1) | int -}}
+{{- $position := .Get "position" | default "top" -}}
+
+{{- if eq $position "top" -}}
+<nav class="jp26-chapter-nav" aria-label="Kapitel-Navigation Japan-Zusammenfassung">
+  <div class="jp26-nav-status">
+    <span><strong>japan2026://rueckblick</strong> &middot; Japan Nov/Dez 2026 (08.11.–07.12.2026)</span>
+    <span class="jp26-status-pill">🇯🇵 30 Tage · 28 Aussichten</span>
+  </div>
+  <ol class="jp26-chapter-tabs">
+    {{- range $chapters }}
+    <li>
+      <a class="jp26-chapter-tab"
+         href="{{ .url }}"
+         {{- if eq .id $current }} aria-current="page"{{ end }}>
+        <span class="jp26-chapter-tab__code">{{ .short }}</span>
+        <span class="jp26-chapter-tab__name">{{ .title }}</span>
+      </a>
+    </li>
+    {{- end }}
+  </ol>
+</nav>
+{{- else -}}
+{{- $prev := false -}}
+{{- $next := false -}}
+{{- range $chapters -}}
+  {{- if eq .id (sub $current 1) }}{{ $prev = . }}{{ end -}}
+  {{- if eq .id (add $current 1) }}{{ $next = . }}{{ end -}}
+{{- end -}}
+<nav class="jp26-pager" aria-label="Vorheriges und nächstes Kapitel">
+  {{- if $prev }}
+  <a class="jp26-pager-btn" href="{{ $prev.url }}" rel="prev">← {{ $prev.short }}: {{ $prev.title }}</a>
+  {{- else }}
+  <span class="jp26-pager-center">Startpunkt // Kapitel 1 von {{ len $chapters }}</span>
+  {{- end }}
+
+  <span class="jp26-pager-center">Kapitel {{ $current }} / {{ len $chapters }}</span>
+
+  {{- if $next }}
+  <a class="jp26-pager-btn" href="{{ $next.url }}" rel="next">{{ $next.short }}: {{ $next.title }} →</a>
+  {{- else }}
+  <a class="jp26-pager-btn" href="{{ (index $chapters 0).url }}">↺ Zurück zu Kapitel 1</a>
+  {{- end }}
+</nav>
+{{- end -}}

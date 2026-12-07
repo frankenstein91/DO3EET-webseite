@@ -15,6 +15,12 @@
 <link rel="stylesheet" href="{{ printf "css/palettes/%s.css" (.Site.Params.theme.palette | default "base16-dark") | absURL }}">
 <link rel="stylesheet" href="{{ "css/risotto.css" | absURL }}">
 <link rel="stylesheet" href="{{ "css/custom.css" | absURL }}">
+{{ if .Params.japan2026_summary }}
+<link rel="stylesheet" href="{{ "css/japan2026-summary.css" | absURL }}">
+{{- if or (eq (.Params.chapter | int) 2) (eq (.Params.chapter | int) 3) }}
+<script defer src="{{ "js/japan2026-summary.js" | absURL }}"></script>
+{{- end }}
+{{ end }}
 
 <!-- favicon -->
 {{ if os.FileExists "static/favicon.ico" }}<link rel="icon" href="{{ "favicon.ico" | absURL }}">{{ end }}
