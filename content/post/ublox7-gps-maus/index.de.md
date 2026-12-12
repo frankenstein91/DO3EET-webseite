@@ -23,10 +23,11 @@ Eigentlich hatte ich nur eine schlichte Idee: Ich wollte meine neue **`chrony`-K
 
 Über das virtuelle USB-Serial-Interface (`CDC ACM`) schlagen rund **65–70 ms Laufzeit** plus **±5–10 ms Jitter** zu. Wenn man NTP-Offsets im Sub-Millisekunden-Bereich bewerten will, misst man damit vor allem das USB-Polling – nicht die Atomuhr am Himmel.
 
-Doch statt die GPS-Maus wieder in die Schublade zu werfen, hat mich die Neugier gepackt: **Was steckt eigentlich in diesem wasserdichten IPX6-Gehäuse?** Aufschrauben kam wegen der IPX6-Abdichtung nicht infrage – also habe ich die Hardware rein über Software-Forensik mit `ubxtool` auf den Prüfstand gestellt.
+Doch statt die GPS-Maus wieder in die Schublade zu werfen, hat mich die Neugier gepackt: **Was steckt eigentlich in diesem wasserdichten IPX6-Gehäuse (`DIYMall G-MOUSE`)?** Aufschrauben kam wegen der IPX6-Abdichtung nicht infrage – also habe ich die Hardware rein über Software-Forensik mit `ubxtool` auf den Prüfstand gestellt.
 
-<!-- TODO: Foto Oberseite der IPX6-USB-GPS-Maus hier einfügen (z. B. via imgwebp Shortcode) -->
-<!-- TODO: Foto Unterseite der IPX6-USB-GPS-Maus hier einfügen (z. B. via imgwebp Shortcode) -->
+{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/ublox7-gps-maus/diymall-g-mouse-oberseite.jpg" alt="Oberseite der schwarzen, wasserdicht versiegelten DIYMall G-MOUSE USB-GPS-Maus mit Anschlusskabel" width="1279" height="1280" >}}
+
+{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/ublox7-gps-maus/diymall-g-mouse-unterseite.jpg" alt="Unterseite der DIYMall G-MOUSE USB-GPS-Maus mit Typenschild: Voltage DC3.3V-5.0V, RoHS, IPX6" width="1280" height="1279" >}}
 
 Das Ergebnis hat mich ehrlich überrascht. Unter der unscheinbaren Plastikschale arbeitet ein **u-blox 7 (`UBX-G7020`)** mit Mask-ROM aus dem Jahr **2012** – und der kann weit mehr als dumme NMEA-Zeilen auszuspucken:
 
