@@ -139,8 +139,7 @@ Gegen **16:16 Uhr** verabschiedete sich der Feiertag dann mit einem stimmungsvol
 Als es gegen **16:50 Uhr** schließlich dunkel wurde und die Straßenbeleuchtung sowie die angestrahlten Ginkgobäume an der Kreuzung unterhalb der Präfekturverwaltung leuchteten, fing ich den Abendverkehr von oben noch in einem kurzen Zeitraffer ein:
 
 {{< rawhtml >}}
-<video controls preload="metadata" playsinline style="width: 100%; height: auto; border-radius: 4px;">
-  <source src="https://do3eet-media.dreamofjapan.de/posts/JapanNovember2026-Utsunomiya/PXL_20261123_075050956.mp4" type="video/mp4">
-  Dein Browser unterstützt kein eingebettetes AV1-Video – du kannst es <a href="https://do3eet-media.dreamofjapan.de/posts/JapanNovember2026-Utsunomiya/PXL_20261123_075050956.mp4">hier herunterladen</a>.
-</video>
+<div style="position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden;">
+  <iframe title="Utsunomiya – Nacht-Zeitraffer von oben" width="100%" height="100%" src="https://tube.tchncs.de/videos/embed/c1WB2GPngU8xA15ScKivzA?title=0&amp;warningTitle=0&amp;peertubeLink=0&amp;p2p=0" style="border: 0px; position: absolute; inset: 0px;" allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>
+</div>
 {{< /rawhtml >}}

@@ -126,10 +126,9 @@ Und nur rund 30 Sekunden später entstand dieses zweite Bild. Nein, der große s
 Passend dazu gab es wenige Minuten zuvor auch noch eine kurze Bewegtbild-Aufnahme der abendlichen Kreuzung von oben:
 
 {{< rawhtml >}}
-<video controls preload="metadata" playsinline style="width: 100%; height: auto; border-radius: 4px;">
-  <source src="https://do3eet-media.dreamofjapan.de/posts/JapanNovember2026-KoriyamaAizu/PXL_20261124_084804283.mp4" type="video/mp4">
-  Dein Browser unterstützt kein eingebettetes Video – du kannst es <a href="https://do3eet-media.dreamofjapan.de/posts/JapanNovember2026-KoriyamaAizu/PXL_20261124_084804283.mp4">hier herunterladen</a>.
-</video>
+<div style="position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden;">
+  <iframe title="Kōriyama – Abendverkehr an der Kreuzung" width="100%" height="100%" src="https://tube.tchncs.de/videos/embed/brHQXVnUuCzx9KkFnAnbFU?title=0&amp;warningTitle=0&amp;peertubeLink=0&amp;p2p=0" style="border: 0px; position: absolute; inset: 0px;" allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>
+</div>
 {{< /rawhtml >}}
 
 ---

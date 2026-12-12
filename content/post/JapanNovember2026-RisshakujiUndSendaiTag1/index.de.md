@@ -57,10 +57,9 @@ Oben angekommen wird man bei klarem Novemberhimmel mit einem weiten Blick über 
 Auf dem hölzernen Aussichtsbalkon **Godaidō**, der weit über den Felsrand hinausragt, habe ich mir bewusst eine längere Pause gegönnt, die Ruhe über dem Tal aufgesogen und die vorbeiziehenden Wolken sowie das Treiben tief unten im Ort in einem kurzen **Zeitraffer-Video** festgehalten:
 
 {{< rawhtml >}}
-<video controls preload="metadata" playsinline style="width: 100%; height: auto; border-radius: 4px;">
-  <source src="https://do3eet-media.dreamofjapan.de/posts/JapanNovember2026-RisshakujiUndSendaiTag1/PXL_20261127_025556669.mp4" type="video/mp4">
-  Dein Browser unterstützt kein eingebettetes AV1-Video – du kannst es <a href="https://do3eet-media.dreamofjapan.de/posts/JapanNovember2026-RisshakujiUndSendaiTag1/PXL_20261127_025556669.mp4">hier herunterladen</a>.
-</video>
+<div style="position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden;">
+  <iframe title="Risshaku-ji (Yamadera) – Zeitraffer vom Godaidō" width="100%" height="100%" src="https://tube.tchncs.de/videos/embed/uxy8trJGLAr79NZVYZmdWT?title=0&amp;warningTitle=0&amp;peertubeLink=0&amp;p2p=0" style="border: 0px; position: absolute; inset: 0px;" allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>
+</div>
 {{< /rawhtml >}}
 
 Zwischen den historischen Tempelbauten am Hang sorgt aber vor allem ein Alltagsgegenstand für ein ungläubiges Schmunzeln: Mitten an den Steinstufen steht ein knallroter **Briefkasten der Japan Post** (*日本郵便*). Und das ist keineswegs Dekoration – als ich später beim Abstieg wieder hier vorbeikam, stapfte mir tatsächlich der Postbote den steilen Weg entgegen, um oben die Briefe abzuholen. Ich habe zwar selbst keine Karte eingeworfen, aber allein der Anblick dieser Zustellroute verdient größten Respekt.
