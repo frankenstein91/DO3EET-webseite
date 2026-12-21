@@ -56,33 +56,32 @@ Bevor wir ins Terminal abtauchen, erst einmal der fertige Zielzustand meines `do
 Im Zusammenspiel greifen Boot-Kette, dreistufige Verschlüsselung, Netzwerk-Härtung, Hardware-Lockdown, lokaler Offline-KI-Stack und Amateurfunk wie folgt ineinander:
 
 ```goat
-                .--------------------------------------------.
-                |   UEFI Firmware + Secure Boot (sbctl)      |
-                '---------------------+----------------------'
-                                      |
-                                      v
-                .--------------------------------------------.
-                | Signiertes UKI (Kernel + ucode + initramfs)|
-                | + feste Cmdline (iommu.strict=1, resume)   |
-                '---------------------+----------------------'
-                                      |
-           .--------------------------+--------------------------.
-           v                          v                          v
-.--------------------.    .----------------------.    .----------------------.
-| LUKS2: cryptroot   |--->| LUKS2: cryptdata     |    | systemd-homed        |
-| NVMe -> BTRFS      |    | SATA -> /data        |    | /home/do3eet.home    |
-| @, @home, @swap 20G|    | (Keyfile + nofail)   |    | LUKS2+BTRFS on Login |
-'----------+---------'    '----------------------'    '----------------------'
-           |
-           +-----------------------+-----------------------+
-           v                       v                       v
-.--------------------.  .--------------------.  .----------------------------.
-| NETZWERK & STEALTH |  | HARDWARE-LOCKDOWN  |  | OFFLINE-KI & AMATEURFUNK   |
-| - NM + iwd (MAC)   |  | - USBGuard BLOCK   |  | - YaCy Docker (127.0.0.1)  |
-| - nftables DROP    |  | - Webcam 2x aus    |  | - Glances v5 + MCP         |
-| - DoT (Quad9/DC)   |  | - SD-Reader aus    |  | - Ollama + OpenCode (40c3) |
-| - Chrony + 5x NTS  |  | - Thunderbolt bolt |  | - IC-705 / TH-D75E / E500S |
-'--------------------'  '--------------------'  '----------------------------'
+              .---------------------------------------------.
+              |     UEFI Firmware & Secure Boot (sbctl)     |
+              '----------------------+----------------------'
+                                     |
+                                     v
+              .---------------------------------------------.
+              |  Signiertes UKI (Kernel, ucode, initramfs)  |
+              |   Feste Cmdline: iommu.strict=1 & resume    |
+              '----------------------+----------------------'
+                                     |
+                                     v
+.---------------------.   .---------------------.   .---------------------.
+|  LUKS2: cryptdata   |   |  LUKS2: cryptroot   |   |    systemd-homed    |
+|  SATA SSD (240 GB)  |<--|  NVMe SSD (256 GB)  |-->|  LUKS2+BTRFS Image  |
+|  Keyfile & nofail   |   |  BTRFS & 20G Swap   |   |   Mount ab Login    |
+'---------------------'   '----------+----------'   '---------------------'
+                                     |
+          .--------------------------+--------------------------.
+          |                          |                          |
+          v                          v                          v
+.---------------------.   .---------------------.   .---------------------.
+| NETZWERK & STEALTH  |   |  HARDWARE-LOCKDOWN  |   |  OFFLINE-KI & FUNK  |
+| NM + iwd (MAC-Rand) |   |   USBGuard: BLOCK   |   | YaCy & Glances MCP  |
+|   nftables: DROP    |   |   Webcam & SD aus   |   |  Ollama & OpenCode  |
+|  DoT & Chrony NTS   |   |    IOMMU & bolt     |   |  IC-705 & TH-D75E   |
+'---------------------'   '---------------------'   '---------------------'
 ```
 
 Der Charme an diesem Setup: Man braucht kein 2.500-€-Gerät, um auf dem Congress sicher, flott und produktiv unterwegs zu sein. Ein solider 14-Zöller aus der 10.-Gen-Intel-Ära mit zwei SSDs und 16 GiB RAM stemmt selbst dreifache Verschlüsselung, Docker, VirtualBox, Amateurfunk und lokale 1.7B–4B-Sprachmodelle erstaunlich entspannt.
@@ -126,28 +125,41 @@ Statt träger Geo-Mirrors habe ich in `/etc/pacman.d/mirrorlist` gezielt schnell
 Statt einfach nur „eine Partition mit Passwort“ anzulegen, trennt mein Setup sauber zwischen **System**, **Massendaten** und **Benutzer-Home** – gekoppelt an ein manipulationssicheres Secure-Boot-UKI:
 
 ```goat
-/dev/nvme0n1 (256 GB NVMe)
-  |
-  +---> nvme0n1p1 (1 GiB FAT32, /boot, EFI)
-  |       '-> systemd-boot + signierte UKIs (sbctl)
-  |
-  '---> nvme0n1p2 (237,5 GiB LUKS2: "cryptroot")
-          '-> /dev/mapper/cryptroot (BTRFS: archroot)
-                +---> @           -> /
-                +---> @home       -> /home
-                |       '-> do3eet.home (120 GiB Sparse LUKS2+BTRFS)
-                |             '-> systemd-homed -> /home/do3eet (erst ab Login!)
-                +---> @var_log    -> /var/log
-                +---> @pkg        -> /var/cache/pacman/pkg
-                +---> @snapshots  -> /.snapshots
-                '---> @swap       -> /swap (/swap/swapfile, 20 GiB, NOCOW)
-
-/dev/sda (240 GB SATA SSD)
-  '---> sda1 (223,6 GiB LUKS2: "cryptdata")
-          +---> Keyslot 0: Manuelle Backup-Passphrase
-          +---> Keyslot 1: Auto-Unlock (/etc/cryptsetup-keys.d/cryptdata.key)
-          '---> /dev/mapper/cryptdata (BTRFS: archdata)
-                  '-> @data -> /data (nofail, timeout=15s)
+.-------------------------------------------------------------------------.
+|  SSD 1: NVMe 256 GB (nvme0n1)                                           |
+|                                                                         |
+|  .-----------------------.    .--------------------------------------.  |
+|  | Part 1: EFI (1 GiB)   |    | Part 2: LUKS2 "cryptroot" (237,5 G)  |  |
+|  | FAT32, Mount: /boot   |    | BTRFS "archroot" (zstd:3, discard)   |  |
+|  | systemd-boot & UKIs   |    |                                      |  |
+|  | signiert mit sbctl    |    |   @          : Root-System           |  |
+|  '-----------------------'    |   @var_log   : System-Logs           |  |
+|                               |   @pkg       : Pacman-Cache          |  |
+|                               |   @snapshots : Snapshots             |  |
+|                               |   @swap      : 20G Swapfile (NOCOW)  |  |
+|                               |   @home      : Home-Container        |  |
+|                               '------------------+-------------------'  |
+|                                                  |                      |
+|                                                  v                      |
+|                               .--------------------------------------.  |
+|                               | systemd-homed: do3eet.home (120 GiB) |  |
+|                               | Eigener LUKS2+BTRFS-Container        |  |
+|                               | Entschluesselung erst beim Login!    |  |
+|                               '--------------------------------------'  |
+'-------------------------------------------------------------------------'
+                     |
+                     |  Auto-Unlock Keyfile (Keyslot 1 aus cryptroot)
+                     v
+.-------------------------------------------------------------------------.
+|  SSD 2: SATA 240 GB (sda)                                               |
+|                                                                         |
+|  .-------------------------------------------------------------------.  |
+|  | Part 1: LUKS2 "cryptdata" (223,6 GiB)                             |  |
+|  |   Keyslot 0: Manuelle Backup-Passphrase                           |  |
+|  |   Keyslot 1: Auto-Unlock Keyfile (cryptdata.key)                  |  |
+|  |   BTRFS "archdata": Subvolume @data (Mount: /data, nofail)        |  |
+|  '-------------------------------------------------------------------'  |
+'-------------------------------------------------------------------------'
 ```
 
 > **Hinweis, falls dein Laptop nur eine SSD hat:** Du kannst diesen gesamten Aufbau 1:1 nachbauen – lass einfach den `/dev/sda`/`cryptdata`-Teil weg und lege `@data` stattdessen als zusätzliches BTRFS-Subvolume innerhalb von `cryptroot` an.
@@ -706,30 +718,31 @@ Eines meiner spannendsten Experimente an diesem Laptop war die Frage: **Wie viel
 Das Ergebnis nach vielen Benchmarks und Tuning-Runden: **Erstaunlich viel**, wenn man die Physik von 4 AVX2-Kernen ernst nimmt. So spielen alle Komponenten zusammen:
 
 ```goat
-  .-------------------------.          .-----------------------------------.
-  | Firefox (@yacy Suche)   |--------->| YaCy Docker (172.28.0.0/24)       |
-  | http://127.0.0.1:8090   |          | /data/yacy/DATA, 9 lokale Crawls  |
-  '-------------------------'          '--------+-----------------+--------'
-                                                |                 |
-                             HTTP (127.0.0.1)   |                 | 172.28.0.1:11434
-                                                v                 | (per nftables erlaubt)
-                                      .-------------------.       |
-                                      | yacy-mcp-server   |       |
-                                      | (Python stdio MCP)|       |
-                                      '---------+---------'       |
-                                                |                 |
-  .-----------------------------------.         |                 |
-  | Glances v5 (systemd, 127.0.0.1)   |         |                 |
-  | Web :61208 + HTTP MCP :61208/mcp  |         |                 |
-  '----------------+------------------'         |                 |
-                   |                            |                 |
-                   +------------+---------------+                 |
-                                v                                 v
-                  .---------------------------.      .--------------------------.
-                  | OpenCode (Agent: "40c3")  |----->| Ollama (Host :11434)     |
-                  | & VS Code Continue        |      | qwen3:1.7b / qwen3:4b /  |
-                  '---------------------------'      | qwen2.5-coder:3b         |
-                                                     '--------------------------'
+.-------------------------.         .-----------------------------------.
+|  Firefox (@yacy Suche)  |-------->|  YaCy Docker (Subnetz 172.28.0)   |
+|  Localhost Port 8090    |         |  Daten: /data (9 lokale Crawls)   |
+'-------------------------'         '---------+-----------------+-------'
+                                              |                 |
+                             HTTP :8090       |                 | 172.28.0.1:11434  
+                                              v                 | (nftables OK)     
+                                    .-------------------.       |
+                                    |  yacy-mcp-server  |       |
+                                    | (Python stdio MCP)|       |
+                                    '---------+---------'       |
+                                              |                 |
+.---------------------------------.           |                 |
+|     Glances v5 (systemd)        |           |                 |
+|  Web & HTTP-MCP auf Port 61208  |           |                 |
+'----------------+----------------'           |                 |
+                 |                            |                 |
+                 '-------------+--------------'                 |
+                               |                                |
+                               v                                v
+                  .-------------------------.      .-------------------------.
+                  |  OpenCode (Agent 40c3)  |----->|  Ollama (Host :11434)   |
+                  |  & VS Code Continue     |      |  qwen3:1.7b & qwen3:4b  |
+                  '-------------------------'      |  qwen2.5-coder:3b       |
+                                                   '-------------------------'
 ```
 
 ### Realitätscheck & echte Ollama-Benchmarks auf dem i5-10210U
