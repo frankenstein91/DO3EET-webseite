@@ -157,12 +157,71 @@ Statt einfach nur „eine Partition mit Passwort“ anzulegen, trennt mein Setup
 2. **`cryptdata` (SATA):** Beherbergt große Offline-Daten wie den wachsenden YaCy-Suchindex (`/data/yacy`), Kiwix-ZIM-Dateien (`/data/kiwix`) oder VMs. Über ein zufälliges Keyfile in `/etc/cryptsetup-keys.d/cryptdata.key` (Keyslot 1, liegt selbst verschlüsselt in `cryptroot`) entsperrt sich `/data` automatisch beim Boot – ohne zweite Passwortabfrage. Keyslot 0 hält eine unabhängige Notfall-Passphrase bereit. Dank `nofail,x-systemd.device-timeout=15s` in `/etc/fstab` bootet der Laptop sogar dann noch sauber durch, falls die SATA-SSD je ausfällt.
 3. **`systemd-homed` (`/home/do3eet.home`):** Mein eigentliches Home-Verzeichnis ist ein **eigenständiges 120-GiB-Sparse-LUKS2-Image** mit BTRFS (physisch aktuell nur ~6,6 GiB belegt). Es wird erst beim Benutzer-Login entschlüsselt und gemountet – und beim Abmelden fliegt der Schlüssel sofort wieder aus dem RAM.
 
-### BTRFS-Subvolumes & Mount-Optionen
-Warum ich BTRFS seit Jahren in Subvolumes aufteile, habe ich schon früher in meinem Artikel [BTRFS best practice](/post/btrfsbestpractice/) beschrieben. Alle regulären Subvolumes (`@`, `@home`, `@var_log`, `@pkg`, `@snapshots`, `@data`) mounte ich mit:
+### Partitionierung, Dual-LUKS2, BTRFS-Subvolumes & Auto-Unlock-Keyfile
+Warum ich BTRFS seit Jahren in Subvolumes aufteile, habe ich schon früher in meinem Artikel [BTRFS best practice](/post/btrfsbestpractice/) beschrieben. Alle regulären Subvolumes (`@`, `@home`, `@var_log`, `@pkg`, `@snapshots`, `@data`) mounte ich mit `compress=zstd:3,noatime,discard=async`, während `@swap` ohne Kompression gemountet wird.
 
-```text
-compress=zstd:3,noatime,discard=async
+Aus dem Arch-Live-ISO heraus sieht das vollständige Fundament (Dual-SSD) so aus:
+
+```bash
+# 1. Partitionen anlegen: 1 GiB EFI + LUKS2 auf NVMe, volle LUKS2-Partition auf SATA
+sgdisk --zap-all /dev/nvme0n1
+sgdisk -n 1:0:+1G -t 1:ef00 -c 1:EFI /dev/nvme0n1
+sgdisk -n 2:0:0   -t 2:8309 -c 2:cryptroot /dev/nvme0n1
+
+sgdisk --zap-all /dev/sda
+sgdisk -n 1:0:0   -t 1:8309 -c 1:cryptdata /dev/sda
+
+# 2. EFI & beide LUKS2-Container formatieren und öffnen
+mkfs.fat -F32 -n EFI /dev/nvme0n1p1
+cryptsetup luksFormat --type luks2 /dev/nvme0n1p2
+cryptsetup open --allow-discards /dev/nvme0n1p2 cryptroot
+
+cryptsetup luksFormat --type luks2 /dev/sda1
+cryptsetup open --allow-discards /dev/sda1 cryptdata
+
+# 3. BTRFS & Subvolumes erstellen
+mkfs.btrfs -L archroot /dev/mapper/cryptroot
+mkfs.btrfs -L archdata /dev/mapper/cryptdata
+
+mount /dev/mapper/cryptroot /mnt
+for sv in @ @home @var_log @pkg @snapshots @swap; do
+  btrfs subvolume create /mnt/$sv
+done
+umount /mnt
+
+mount /dev/mapper/cryptdata /mnt
+btrfs subvolume create /mnt/@data
+umount /mnt
+
+# 4. Mounten mit Ziel-Optionen
+OPTS="compress=zstd:3,noatime,discard=async"
+mount -o subvol=@,$OPTS /dev/mapper/cryptroot /mnt
+mkdir -p /mnt/{boot,home,var/log,var/cache/pacman/pkg,.snapshots,swap,data}
+mount -o subvol=@home,$OPTS /dev/mapper/cryptroot /mnt/home
+mount -o subvol=@var_log,$OPTS /dev/mapper/cryptroot /mnt/var/log
+mount -o subvol=@pkg,$OPTS /dev/mapper/cryptroot /mnt/var/cache/pacman/pkg
+mount -o subvol=@snapshots,$OPTS /dev/mapper/cryptroot /mnt/.snapshots
+mount -o subvol=@swap,noatime,discard=async /dev/mapper/cryptroot /mnt/swap
+mount -o subvol=@data,$OPTS /dev/mapper/cryptdata /mnt/data
+mount -o umask=0077 /dev/nvme0n1p1 /mnt/boot
+
+# 5. Zufälliges Keyfile (Keyslot 1) für automatisches Entsperren von /data beim Boot
+mkdir -p /mnt/etc/cryptsetup-keys.d
+chmod 700 /mnt/etc/cryptsetup-keys.d
+dd if=/dev/urandom of=/mnt/etc/cryptsetup-keys.d/cryptdata.key bs=4096 count=1
+chmod 400 /mnt/etc/cryptsetup-keys.d/cryptdata.key
+cryptsetup luksAddKey /dev/sda1 /mnt/etc/cryptsetup-keys.d/cryptdata.key
 ```
+
+Nach `pacstrap` und `genfstab -U /mnt > /mnt/etc/fstab` kommen noch zwei entscheidende Einträge hinzu:
+* In `/mnt/etc/crypttab` (UUID per `blkid -s UUID -o value /dev/sda1` ermitteln):
+  ```text
+  cryptdata UUID=<LUKS-DATA-UUID> /etc/cryptsetup-keys.d/cryptdata.key luks,discard,nofail
+  ```
+* In `/mnt/etc/fstab` ergänze ich beim `/data`-Eintrag `nofail,x-systemd.device-timeout=15s` und füge unten die Swapdatei hinzu:
+  ```text
+  /swap/swapfile none swap defaults 0 0
+  ```
 
 In den LUKS2-Optionen reiche ich `discard` durch (`rd.luks.options=<LUKS-ROOT-UUID>=discard`) – ein bewusster Performance- und SSD-Lebensdauer-Trade-off für ein Alltagsgerät. Durch die getrennten Subvolumes müllen weder Pacman-Caches (`@pkg`) noch Logfiles (`@var_log`) oder die Swapdatei (`@swap`) spätere System-Snapshots von `@` zu.
 
@@ -183,7 +242,7 @@ sudo btrfs inspect-internal map-swapfile -r /swap/swapfile
 Diesen Wert (`<SWAP-OFFSET>`) trägst du in `/etc/kernel/cmdline` ein – weil `/swap/swapfile` innerhalb von `cryptroot` liegt, landet das gesamte RAM-Abbild vollverschlüsselt auf der NVMe.
 
 ### `systemd-homed` + Cinnamon + LightDM sauber verheiraten
-Meinen Benutzer `do3eet` habe ich direkt über `homectl` als verschlüsseltes LUKS2+BTRFS-Home angelegt:
+Wichtig zur Reihenfolge: `homectl create` benötigt einen laufenden `systemd-homed`-Daemon und wird daher **erst nach dem ersten Reboot** im gebooteten System (nicht im `arch-chroot`) ausgeführt:
 
 ```bash
 sudo systemctl enable --now systemd-homed
@@ -193,7 +252,9 @@ sudo homectl create do3eet \
   --member-of=wheel,vboxusers,wireshark,docker,uucp
 ```
 
-> **Wichtige Eigenheit von `systemd-homed`:** Gruppen änderst du später **nicht** mit `usermod`, sondern mit `sudo homectl update do3eet --member-of=...` – und gib dabei immer die **komplette** Gruppenliste an, da `--member-of` die bestehende Liste ersetzt!
+> **Zwei wichtige Eigenheiten von `systemd-homed`:**
+> 1. Gruppen änderst du später **nicht** mit `usermod`, sondern mit `sudo homectl update do3eet --member-of=...` – und gib dabei immer die **komplette** Gruppenliste an, da `--member-of` die bestehende Liste ersetzt!
+> 2. Auf BTRFS reserviert `homectl create --disk-size=...` den angegebenen Speicherplatz vorab (bei kleineren SSDs also `--disk-size` passend zur verfügbaren Root-Kapazität wählen, statt blind `120G` zu kopieren).
 
 Für den grafischen Login mit **LightDM** und Cinnamon ist eine einzige Zeile in `/etc/lightdm/lightdm.conf.d/50-cinnamon-homed.conf` absolut entscheidend:
 
@@ -211,15 +272,37 @@ Ohne `user-authority-in-system-dir=true` will LightDM die `.Xauthority`-Datei im
 ### Unified Kernel Images (UKIs) & Secure Boot mit `sbctl`
 Statt GRUB mit ungeschützten Boot-Konfigurationsdateien nutze ich **`systemd-boot`** mit signierten **Unified Kernel Images** (`/boot/EFI/Linux/arch-linux.efi` und `arch-linux-fallback.efi`). Kernel, `intel-ucode`, `initramfs` (`sd-encrypt` + `resume`) und die komplette Kernel-Kommandozeile stecken zusammen in einer einzigen signierten PE/EFI-Datei.
 
-Meine `/etc/kernel/cmdline` (mit Platzhaltern zum Nachbauen):
+Vor `mkinitcpio -P` müssen vier Dateien im Chroot sitzen:
+
+1. `/etc/vconsole.conf` anlegen (z. B. `KEYMAP=de-latin1`), damit der `sd-vconsole`-Hook sauber ohne Warnung baut.
+2. In `/etc/mkinitcpio.conf` `sd-encrypt` und `resume` in die `HOOKS`-Zeile aufnehmen:
+   ```text
+   HOOKS=(base systemd autodetect microcode modconf kms keyboard sd-vconsole block sd-encrypt filesystems resume fsck)
+   ```
+3. In `/etc/mkinitcpio.d/linux.preset` die UKI-Ausgabe auf `/boot/EFI/Linux/` umstellen – **wichtiger Hinweis für Arch Linux Ende 2026:** Das Standard-Preset zeigt sonst auf `/efi/EFI/Linux/` und lässt `fallback` auskommentiert! Vorher `mkdir -p /boot/EFI/Linux` anlegen:
+   ```bash
+   ALL_kver="/boot/vmlinuz-linux"
+   PRESETS=('default' 'fallback')
+   default_uki="/boot/EFI/Linux/arch-linux.efi"
+   fallback_uki="/boot/EFI/Linux/arch-linux-fallback.efi"
+   fallback_options="-S autodetect"
+   ```
+4. Meine `/etc/kernel/cmdline` (mit Platzhaltern zum Nachbauen):
 
 ```text
 rd.luks.name=<LUKS-ROOT-UUID>=cryptroot rd.luks.options=<LUKS-ROOT-UUID>=discard root=/dev/mapper/cryptroot rootflags=subvol=@,compress=zstd:3,noatime,discard=async rw resume=/dev/mapper/cryptroot resume_offset=<SWAP-OFFSET> loglevel=3 iommu.strict=1
 ```
 
+Anschließend generierst du die UKIs mit `mkinitcpio -P`, entfernst die alten losen `initramfs-linux*.img`-Dateien aus `/boot`, installierst den Bootloader per `bootctl install` (inkl. `editor no` in `/boot/loader/loader.conf`) und legst – falls `bootctl` im Chroot keinen NVRAM-Eintrag schreiben konnte – außerhalb des Chroots per `efibootmgr` den Eintrag an:
+
+```bash
+efibootmgr --create --disk /dev/nvme0n1 --part 1 \
+  --label "Linux Boot Manager" --loader '\EFI\systemd\systemd-bootx64.efi'
+```
+
 Weil diese Cmdline direkt ins UKI gebacken und signiert wird, kann niemand mit physischem Zugriff auf `/boot` heimlich `init=/bin/sh` anhängen – das UEFI würde die manipulierte Signatur sofort abweisen.
 
-Die Einrichtung von Secure Boot mit `sbctl` lief in fünf klaren Schritten:
+Nach dem ersten Boot ins installierte System lief die Einrichtung von Secure Boot mit `sbctl` in vier klaren Schritten (später kommt nach einem `fwupd`-Lauf ggf. noch `fwupdx64.efi` als 6. signierte Datei hinzu):
 
 ```bash
 # 1. Im UEFI Secure Boot in den "Setup Mode" setzen:
@@ -236,12 +319,12 @@ sudo sbctl sign -s /boot/EFI/Linux/arch-linux.efi
 sudo sbctl sign -s /boot/EFI/Linux/arch-linux-fallback.efi
 sudo sbctl sign -s /boot/vmlinuz-linux
 
-# 4. Verifizieren
+# 4. Verifizieren & neu starten
 sudo sbctl verify
 sudo sbctl status
 ```
 
-Dank des mitgelieferten Pacman- und `mkinitcpio`-Hooks werden ab sofort alle künftigen Kernel- und Initramfs-Updates vollautomatisch neu signiert.
+Dank des mitgelieferten Pacman- und `mkinitcpio`-Hooks werden ab sofort alle künftigen Kernel- und Initramfs-Updates vollautomatisch neu signiert. Nach dem nächsten Neustart meldet `sbctl status` sauber `Secure Boot: ✓ Enabled`.
 
 ---
 
@@ -351,20 +434,29 @@ LLMNR=no
 MulticastDNS=no
 ```
 
-Allein reicht diese Datei aber nicht, weil der NetworkManager standardmäßig den lokalen DHCP-DNS mit Vorrang als Per-Link-DNS durchdrückt! Deshalb blockiert `/etc/NetworkManager/conf.d/30-dns-dot.conf` Auto-DNS konsequent:
+Allein reicht diese Datei aber nicht – und hier steckt eine fiese Falle im NetworkManager: Er drückt standardmäßig den lokalen DHCP-DNS mit Vorrang als Per-Link-DNS an `systemd-resolved` durch, und der intuitiv klingende Versuch, `ipv4.ignore-auto-dns=yes` pauschal in `[connection]` einer `NetworkManager.conf`-Drop-in-Datei zu setzen, wird vom NetworkManager ignoriert (`NetworkManager --print-config` warnt dort ausdrücklich mit `unknown key`)!
+
+Die wirklich saubere Lösung in `/etc/NetworkManager/conf.d/30-dns-dot.conf` entkoppelt NetworkManager im Strict-Modus komplett von der DNS-Steuerung, sodass `systemd-resolved` ausschließlich die globalen DoT-Server nutzt:
 
 ```ini
 [main]
-dns=systemd-resolved
-
-[connection]
-ipv4.ignore-auto-dns=yes
-ipv6.ignore-auto-dns=yes
+dns=none
+systemd-resolved=false
 ```
 
-Bonus: Weil Docker DNS aus Containern über `127.0.0.53` auflöst, laufen sogar die Crawl-Anfragen meiner lokalen YaCy-Instanz automatisch verschlüsselt über DoT. Den Erfolg prüfst du mit `resolvectl query events.ccc.de` (`Data was acquired via local or encrypted transport: yes`).
+Nach dem Anlegen einmal den Stub-Resolver verlinken (außerhalb des `arch-chroot` auf `/mnt/etc/resolv.conf` oder nach dem ersten Reboot), beide Dienste neu starten und eventuelle bereits zwischengespeicherte Per-Link-DNS-Einträge zurücksetzen:
 
-**Praxis-Helfer `dns-ctl` (`/usr/local/sbin/dns-ctl`):** Im ICE (`WIFIonICE`) oder im Hotel blockieren Captive Portals manchmal Port 853. Dafür habe ich mir ein kleines Toggle-Skript gebaut, das per Umschalten der Drop-in-Dateien + `nmcli device reapply` ohne Verbindungsabbruch zwischen strengem DoT und temporärem Portal-Modus wechselt:
+```bash
+sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
+sudo systemctl restart NetworkManager systemd-resolved
+sudo resolvectl revert <DEIN-INTERFACE>
+```
+
+*(Falls du ein Firmen-VPN mit eigenem internen DNS über NetworkManager nutzen willst, kannst du statt `dns=none` auch bei `dns=systemd-resolved` bleiben und `ipv4.ignore-auto-dns yes` / `ipv6.ignore-auto-dns yes` gezielt pro WLAN-Profil per `nmcli con mod` setzen.)*
+
+Bonus: Weil Docker DNS aus Containern über `127.0.0.53` auflöst, laufen sogar die Crawl-Anfragen meiner lokalen YaCy-Instanz automatisch verschlüsselt über DoT. Den Erfolg prüfst du mit `resolvectl status` (am Interface steht `Current Scopes: none`) und `resolvectl query events.ccc.de` (`Data was acquired via local or encrypted transport: yes`).
+
+**Praxis-Helfer `dns-ctl` (`/usr/local/sbin/dns-ctl`):** Im ICE (`WIFIonICE`) oder im Hotel blockieren Captive Portals manchmal Port 853. Dafür habe ich mir ein kleines Toggle-Skript gebaut, das per Umschalten der Drop-in-Dateien + `resolvectl revert` bzw. `nmcli device reapply` ohne Verbindungsabbruch zwischen strengem DoT und temporärem Portal-Modus wechselt:
 
 ```bash
 sudo dns-ctl status    # Modus, resolvectl-Status & Live-DoT-Test anzeigen
@@ -405,6 +497,12 @@ Für jede Situation unterwegs sind alle gängigen Tunnel-Protokolle plus Network
 Software-Sicherheit nützt wenig, wenn jemand am Tisch unbemerkt einen BadUSB-Stick oder eine präparierte SD-Karte einsteckt. Deshalb habe ich alle physischen Schnittstellen dichtgemacht – und gleichzeitig dafür gesorgt, dass meine eigene Hardware mit einem Befehl sauber benutzbar bleibt.
 
 ### USBGuard im Default-Block-Modus
+**Wichtig vor dem Aktivieren:** Erzeuge zuerst die Basis-Policy für deine aktuell verbauten internen USB-Root-Hubs (sonst sperrst du dir beim Start sofort interne Hubs oder Tastatur aus!), und ergänze danach deine Block-/Allow-Regeln:
+
+```bash
+sudo usbguard generate-policy > /etc/usbguard/rules.conf
+```
+
 In `/etc/usbguard/usbguard-daemon.conf` gilt striktes Whitelisting:
 
 ```ini
@@ -413,7 +511,7 @@ AuthorizedDefault=none
 IPCAllowedGroups=wheel
 ```
 
-Meine `/etc/usbguard/rules.conf` erlaubt nur das Nötigste:
+Erst danach aktivierst du den Dienst mit `sudo systemctl enable --now usbguard`. Meine `/etc/usbguard/rules.conf` erlaubt nur das Nötigste:
 1. Die vier internen **xHCI-Root-Hubs** (`1d6b:0002` / `1d6b:0003`), ohne die kein USB-Stack funktioniert.
 2. Das fest verlötete interne **Intel-Bluetooth** (`8087:0aaa` am internen Port).
 3. Meine konkreten **Amateurfunk-Geräte** (Details in Kapitel 7) – **ausnahmslos** mit der Sicherheitsklausel `with-interface none-of { 03:01:* 08:*:* }`. Selbst wenn ein Angreifer eine erlaubte Vendor-/Product-ID auf einem BadUSB-Stick fälscht, bleiben Boot-Tastaturen/Mäuse (`03:01:*`) und Massenspeicher (`08:*:*`) rigoros geblockt!
@@ -453,7 +551,12 @@ install rtsx_pci /bin/false
 Wichtiges Detail: Der Realtek-Gigabit-LAN-Chip (`r8169`) ist davon völlig unabhängig und läuft unverändert weiter. Über **`cardreader-ctl`** (`/usr/local/sbin/cardreader-ctl`) lässt sich der Leser bei Bedarf per `status` / `disable` / `enable` umschalten.
 
 ### Thunderbolt-DMA-Schutz & kein Desktop-Automount
-* **Thunderbolt / DMA:** In der signierten `/etc/kernel/cmdline` erzwingt `iommu.strict=1` strikte IOMMU-Speicherisolierung. Zusätzlich läuft `bolt.service`, während `/etc/udev/rules.d/99-thunderbolt-no-autoauth.rules` jede automatische Autorisierung neuer Thunderbolt-Geräte unterbindet.
+* **Thunderbolt / DMA:** In der signierten `/etc/kernel/cmdline` erzwingt `iommu.strict=1` strikte IOMMU-Speicherisolierung. Zusätzlich kümmert sich `bolt` (wird in systemd automatisch statisch über D-Bus/udev gestartet – ein `systemctl enable bolt` ist nicht nötig), während `/etc/udev/rules.d/99-thunderbolt-no-autoauth.rules` jede automatische Autorisierung neuer Thunderbolt-Geräte unterbindet:
+
+```udev
+ACTION=="add", SUBSYSTEM=="thunderbolt", ATTR{authorized}=="0", ENV{BOLT_AUTO_AUTHORIZE}="0"
+```
+
 * **Kein Automount / Autorun:** Selbst wenn ich einen USB-Stick manuell erlaube, soll Cinnamon niemals ungefragt Dateisysteme einhängen oder Anwendungen starten:
 
 ```bash
@@ -465,8 +568,8 @@ gsettings set org.cinnamon.desktop.media-handling autorun-never true
 ### Leichtgewichtiger Malware-Schutz, Lynis-Audit (71 → 76/100) & Firejail
 Einen dauerhaft laufenden Antiviren-Daemon mit 1,4 GiB RAM-Verbrauch braucht auf diesem Linux-System niemand. Stattdessen kombiniere ich Prävention, On-Demand-Scans, Audits und Sandboxing – mit **0 MiB RAM-Bedarf im Leerlauf**:
 
-* **ClamAV On-Demand:** `clamav-daemon` bleibt aus; nur `clamav-freshclam-once.timer` hält die ~3,64 Millionen Signaturen frisch. Mein Wrapper **`scan-malware`** (`/usr/local/bin/scan-malware <pfad>`) scannt gezielt Dateien oder USB-Sticks und ist zusätzlich als systemweite Rechtsklick-Aktion in Nemo (`/usr/share/nemo/actions/clamav-scan.nemo_action`) integriert.
-* **Audits & Rootkit-Checks:** `arch-audit -u` (Arch Security Tracker → 0 offene CVEs), `rkhunter` (Baseline via `--propupd`), `chkrootkit` und `yara`.
+* **ClamAV On-Demand:** `clamav-daemon` bleibt aus; nur `sudo systemctl enable --now clamav-freshclam-once.timer` hält die ~3,64 Millionen Signaturen frisch. Mein Wrapper **`scan-malware`** (`/usr/local/bin/scan-malware <pfad>`) scannt gezielt Dateien oder USB-Sticks und ist zusätzlich als systemweite Rechtsklick-Aktion in Nemo (`/usr/share/nemo/actions/clamav-scan.nemo_action`) integriert.
+* **Audits & Rootkit-Checks:** `arch-audit -u` (Arch Security Tracker → 0 offene CVEs), `rkhunter` (Baseline via `--propupd`), `chkrootkit` (AUR) und `yara`.
 * **Lynis-Feintuning:** Ein voller `lynis audit system` (248 Tests) startete bei **71 / 100**. Mit wenigen risikofreien Härtungen stieg der Score direkt auf **76 / 100** (die verbleibenden Hinweise sind reine Server-Themen wie `auditd` oder Compiler-Sperre):
 
 `/etc/sysctl.d/99-40c3-hardening.conf`:
@@ -508,7 +611,7 @@ Direkt im Anschluss erfolgt der finale **Lockdown**: strikte `/etc/nftables.conf
 Sicherheit hält man im Congress-Alltag nur dann konsequent durch, wenn das Arbeiten am Gerät Spaß macht. Deshalb habe ich Oberfläche, Terminal, Browser und Dev-Umgebung genauso sorgfältig eingerichtet.
 
 ### Cinnamon Dark Mode, Tilix & Zsh-Power-Ups
-* **Durchgängiger Dark Mode:** Cinnamon `6.8.5` mit `adw-gtk3-dark`, `Papirus-Dark`, `color-scheme = prefer-dark` für GTK3/GTK4/Web, plus `qt6ct` mit Farbschema `darker.conf` (`QT_QPA_PLATFORMTHEME=qt6ct` in `/etc/environment`) und meinem 40C3-Wallpaper für Desktop & LightDM.
+* **Durchgängiger Dark Mode:** Cinnamon `6.8.5` mit `adw-gtk3-dark` (Paket `adw-gtk-theme`), `Papirus-Dark` (Paket `papirus-icon-theme`), `color-scheme = prefer-dark` für GTK3/GTK4/Web, plus `qt6ct` mit Farbschema `darker.conf` (`QT_QPA_PLATFORMTHEME=qt6ct` in `/etc/environment`) und meinem 40C3-Wallpaper für Desktop & LightDM.
 * **Tilix + VTE-Fix:** `tilix` aus dem AUR gebaut, auf `Super+T` und `Strg+Alt+T` gelegt. Gegen die klassische VTE-Warnung sourct `~/.zshrc` beim Start unter Tilix `/etc/profile.d/vte.sh`:
 
 ```zsh
@@ -518,7 +621,7 @@ fi
 ```
 
 * **Zsh & CLI-Werkzeuge:** `zsh-autosuggestions`, eigene Wrapper-Funktionen für `cat` → `bat` und `diff` → `git-delta --side-by-side` (auch als Git-Pager), `fzf` (`Strg+R`/`Strg+T`), `zoxide`, `eza`, `dust`, `duf`, `tealdeer` (mit offline gecachtem DE/EN-Index!), `zellij`, `tmux`, `lazygit`, `lazydocker`, `yazi`, `btop`, `hyperfine`, `asciinema` und `fastfetch`.
-* **Netz-, Krypto-, Offline- & Badge-Werkzeuge:** `croc`, `age`, `qrencode` + `zbar`, `nmap`, `trippy`, `iperf3`, `tcpdump`, `bandwhich`, `xh`, `doggo`, `wavemon`, `bluetui`, `mitmproxy`, `socat`, `websocat`, `vlc`, **`kiwix-desktop`** (Offline-ZIM-Bibliothek unter `/data/kiwix/`), sowie für 40C3-Badges und Hardware-Hacking: `tio`, `esptool`, `picotool`, `binwalk`, `imhex`, `pulseview`, `sigrok-cli` und `kicad`.
+* **Netz-, Krypto-, Offline- & Badge-Werkzeuge:** `croc`, `age`, `qrencode` + `zbar`, `nmap`, `trippy`, `iperf3`, `tcpdump`, `bandwhich`, `xh`, `doggo`, `wavemon`, `bluetui`, `mitmproxy`, `socat`, `websocat`, `vlc`, **`kiwix-desktop`** (Offline-ZIM-Bibliothek unter `/data/kiwix/`), sowie für 40C3-Badges und Hardware-Hacking: `esptool`, `binwalk`, `pulseview`, `sigrok-cli`, `kicad` plus `tio`, `picotool` und `imhex` aus dem AUR.
 * **Akku-Aliase:** `yacy-start` und `yacy-stop` zum sekundenschnellen Pausieren des YaCy-Containers im Zug.
 
 ### Gehärteter Firefox via `policies.json`
@@ -566,7 +669,7 @@ Statt mich durch endlose Einstellungsmenüs zu klicken, konfiguriere ich Firefox
 ### Kommunikation, Virtualisierung & Medien
 * **Matrix:** `element-desktop`.
 * **Virtualisierung:** `virtualbox` + `virtualbox-host-dkms` + `linux-headers` + `virtualbox-guest-iso` (Benutzer in Gruppe `vboxusers`).
-* **Medien & Vorträge:** `yt-dlp` samt `deno`, `yt-dlp-ejs`, `curl_cffi`, `mutagen`, `pycryptodomex` und `aria2` – plus **`ffmpeg-full`** aus dem AUR (mit allen Codecs/Filtern).
+* **Medien & Vorträge:** `yt-dlp` samt `deno`, `yt-dlp-ejs`, `python-curl_cffi`, `python-mutagen`, `python-pycryptodomex` und `aria2` – plus **`ffmpeg-full`** aus dem AUR (mit allen Codecs/Filtern).
 
 ### VS Code (Deutsch, offline, ohne Telemetrie) & Dev-Toolchains
 Neben systemweiten Toolchains (`uv`, `ruff`, `shellcheck`, `shfmt`, `clang`, `gdb`, `cmake`, `go`, `rust`, `rust-analyzer`, `nodejs`, `npm`, `typst`, `d2`, `xclip`) läuft `visual-studio-code-bin` komplett ohne Cloud-Sync, mit deaktivierter Telemetrie und aktivem Workspace Trust.
@@ -723,7 +826,8 @@ Beide MCP-Server (`glances` und `yacy`) verbanden sich in OpenCode sofort – do
 2. Qwen3 produziert standardmäßig 300–500 Thinking-Tokens pro Schritt – auf CPU eine komplette Minute Wartezeit pro Tool-Call.
 
 Der Durchbruch kam mit einem eigenen, schlanken Default-Agenten **`40c3`** in `~/.config/opencode/opencode.json` (der volle `build`-Agent bleibt per `Tab` erreichbar):
-* Kurzer deutscher Systemprompt (~150 Tokens) + nur die wirklich benötigten Tools (`yacy_*`, `glances_*`, `shell`, `read`, `edit`, `write`; kein `websearch`, kein `lsp`, kein `todowrite`).
+* Kurzer deutscher Systemprompt (~150 Tokens) + `"*": false` vor der schlanken Tool-Whitelist (`yacy_*`, `glances_*`, `shell`, `read`, `edit`, `write`), damit OpenCode 2.6 nicht stillschweigend alle ~15 übrigen Coding-Tools erlaubt.
+* Unter OpenCode 2.6 gehören MCP-Server zwingend unter `"mcp": { "servers": { ... } }` (nach dem Bearbeiten einmal `opencode reload` ausführen und mit `opencode mcp list` prüfen, ob `✓ glances connected` und `✓ yacy connected` erscheinen!).
 * `"reasoningEffort": "none"` schaltet Qwen3 in den direkten Non-Thinking-Modus (Tool-Call-Latenz sank im API-Test von **12,7 s auf 2,1 s**!).
 * `small_model` ebenfalls auf `ollama/qwen3:1.7b`, damit die Session-Titel-Generierung keinen Modellwechsel im RAM auslöst.
 
@@ -752,8 +856,16 @@ Auszug aus meiner `~/.config/opencode/opencode.json`:
     }
   },
   "mcp": {
-    "glances": { "type": "remote", "url": "http://127.0.0.1:61208/mcp" },
-    "yacy": { "type": "local", "command": ["/usr/local/bin/yacy-mcp-server"] }
+    "servers": {
+      "glances": {
+        "type": "remote",
+        "url": "http://127.0.0.1:61208/mcp"
+      },
+      "yacy": {
+        "type": "local",
+        "command": ["/usr/local/bin/yacy-mcp-server"]
+      }
+    }
   },
   "agent": {
     "40c3": {
@@ -761,17 +873,13 @@ Auszug aus meiner `~/.config/opencode/opencode.json`:
       "description": "Schlanker Offline-Agent fuer den 40C3 (YaCy + Glances)",
       "prompt": "Du bist ein kompakter Offline-Assistent auf einem Arch-Linux-Laptop. Nutze yacy_search fuer lokale Wissensfragen und glances_* fuer CPU/RAM/Temperatur/Container. Antworte kurz und praezise auf Deutsch.",
       "tools": {
+        "*": false,
         "yacy_*": true,
         "glances_*": true,
         "shell": true,
         "read": true,
         "edit": true,
-        "write": true,
-        "websearch": false,
-        "webfetch": false,
-        "lsp": false,
-        "todowrite": false,
-        "question": false
+        "write": true
       }
     }
   }
@@ -876,8 +984,8 @@ Auf dem Papier klingt jedes Linux-Setup glatt. In der Realität habe ich bei die
 8. **`ffmpeg-full`, 2,6 GiB `cuda` & `sudo secure_path`:** `pikaur --noconfirm` lehnte das Ersetzen von `ffmpeg` ab, der FFmpeg-PGP-Key fehlte, `cuda` lud extrem langsam und `sudo` warf `/opt/cuda/bin` aus `PATH` (`nvcc: command not found`). **Lösung:** `cuda`-Paket über lokales Gigabit-LAN aus dem Pacman-Cache meines Haupt-Laptops herüberkopiert (1 min 45 s), PGP-Key `B4322F04D67658D8` importiert, `LC_ALL=C yes | pikaur -S --noedit --nodiff ffmpeg-full` und temporäres `sudoers`-Drop-in (`!secure_path`) mit Cleanup.
 9. **YaCy-Restart-Loop & stündlicher KI-Logreport-CPU-Fresser:** Erst scheiterte der Containerstart an `root`-Rechten auf `/data/yacy/DATA` (`chown -R 100:101` nötig). Danach schickte YaCys Default `ai.logreport.enabled=true` stündlich 22.700 Logzeilen an Ollama und legte alle 4 CPU-Kerne minutenlang lahm. **Lösung:** `ai.logreport.enabled=false`, `ai.logreport.daily_compression.enabled=false` und `"logreport": false` in `yacy.conf`.
 10. **`python-mcp` v2.4.0 Breaking Change:** Mein neuer YaCy-MCP-Server warf `ModuleNotFoundError: No module named 'mcp.server.fastmcp'`. **Lösung:** Seit `python-mcp 2.4.0` lautet der Import `from mcp.server.mcpserver import MCPServer`.
-11. **Kleine CPU-LLMs (`qwen3:1.7b`) in OpenCode – Prompt-Bloat, Thinking-Loops & Stdin-Falle:** Der Standard-Agent `build` (~5.850 Tokens + ~20 Tools) überfordert 1.7B-Modelle und lässt 4B-Modelle 5 Minuten kalt starten; Thinking-Tokens kosten Minuten auf CPU; und nicht-interaktives `opencode run` braucht `</dev/null`, um nicht auf Stdin zu hängen. **Lösung:** Schlanker Default-Agent `40c3` (~2.166 Tokens, nur lokale Tools) + `"reasoningEffort": "none"`.
-12. **NetworkManager überschreibt globales `systemd-resolved`-DoT mit DHCP-DNS:** Trotz `DNSOverTLS=yes` nutzte das System weiter den lokalen Router-DNS per Link-Vorrang. **Lösung:** `ipv4.ignore-auto-dns=yes` und `ipv6.ignore-auto-dns=yes` in `/etc/NetworkManager/conf.d/30-dns-dot.conf` (plus `nmcli device reapply` in `dns-ctl`).
+11. **Kleine CPU-LLMs (`qwen3:1.7b`) in OpenCode 2.6 – Prompt-Bloat, `mcp.servers`, Thinking-Loops & Stdin-Falle:** Der Standard-Agent `build` (~5.850 Tokens + ~20 Tools) überfordert 1.7B-Modelle und lässt 4B-Modelle 5 Minuten kalt starten; Thinking-Tokens kosten Minuten auf CPU; unter OpenCode 2.6 meldet `opencode mcp list` ohne den Wrapper `"mcp": { "servers": { ... } }` + `opencode reload` schlicht `No MCP servers configured`, und ohne `"*": false` bleiben alle Standard-Tools erlaubt; zudem braucht nicht-interaktives `opencode run` `</dev/null`, um nicht auf Stdin zu hängen. **Lösung:** Schlanker Default-Agent `40c3` mit `"*": false` + Whitelist (~2.166 Tokens), `mcp.servers` + `opencode reload` und `"reasoningEffort": "none"`.
+12. **NetworkManager überschreibt globales `systemd-resolved`-DoT mit DHCP-DNS (und ignoriert `ignore-auto-dns` in `NetworkManager.conf`!):** Trotz `DNSOverTLS=yes` drückte NetworkManager den lokalen Router-DNS per Link-Vorrang hinein – und der verbreitete Versuch, `ipv4.ignore-auto-dns=yes` pauschal in `[connection]` von `NetworkManager.conf` zu setzen, wird stillschweigend verworfen (`NetworkManager --print-config` meldet `unknown key`). **Lösung:** `dns=none` und `systemd-resolved=false` in `/etc/NetworkManager/conf.d/30-dns-dot.conf` plus einmalig `sudo resolvectl revert <INTERFACE>` (alternativ `nmcli con mod` pro Profil).
 
 ---
 
