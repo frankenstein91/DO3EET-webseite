@@ -922,7 +922,7 @@ Analog dazu ist **VS Code Continue** in `~/.continue/config.yaml` komplett lokal
 
 ## 7. Amateurfunk auf dem 40C3 (DO3EET): Icom IC-705, Kenwood TH-D75E & SHARP PC-E500S
 
-Als Funkamateur (`DO3EET`) nehme ich natürlich auch Funktechnik mit nach Hamburg – konkret meinen **Icom IC-705** (All-Mode QRP-Transceiver), mein **Kenwood TH-D75E** (2m/70cm/1,25m mit USB-C `COM + AF/IF` & KISS-TNC) sowie mein Retro-Portabel-Logbuch auf dem **SHARP PC-E500S**. Die Herausforderung: Das alles musste sauber mit **USBGuard**, **`systemd-homed`** und der **`nftables`-Firewall** zusammenspielen.
+Als Funkamateur (`DO3EET`) nehme ich natürlich auch Funktechnik mit nach Hamburg – konkret meinen **Icom IC-705** (All-Mode QRP-Transceiver), mein **Kenwood TH-D75E** (2m/70cm/1,25m mit USB-C `COM + AF/IF` & KISS-TNC) sowie mein [SHARP PC-E500S Retro-Portabel-Logbuch](/post/sharp-pce500s-projektstart/). Die Herausforderung: Das alles musste sauber mit **USBGuard**, **`systemd-homed`** und der **`nftables`-Firewall** zusammenspielen.
 
 ### Installierte Amateurfunk-Software
 
@@ -1053,4 +1053,56 @@ arch-audit -u
   2. IC-705, TH-D75E und das FTDI-Kabel für den SHARP PC-E500S einmal anstecken und `sudo ham-usb-ctl status` prüfen.
   3. Unter `http://127.0.0.1:8090` kontrollieren, dass 40C3-Hub, Fahrplan, `help.ccc.de`, Eventphone, Chaoswelle, `do3eet.pages.dev` sowie Python-/`uv`-Doku frisch im lokalen YaCy-Index liegen.
 
-Damit steht mein `do3eet-40c3`: ein unscheinbares, geliehenes 14-Zoll-Schul-Notebook, das verschlüsselt, stealth im Netz, physisch dicht, 100 % offline-fähig und funkbereit ist – ganz ohne Cloud-Zwang. Wenn du Teile davon nachbaust oder selbst noch clevere Congress-Härtungstipps hast, schreib sie gern unten in die Kommentare – vielleicht sieht man sich ja auf dem 40C3 in Hamburg! 73 de DO3EET.
+---
+
+## 9. Nach dem 40C3: Rückbau, Crypto-Shredding & sauberer Reset
+
+Weil der Laptop nur geliehen ist (und man ein Congress-Gerät nach dem Event ohnehin wieder spurlos zurücksetzen möchte), gehört zu einer guten Nachbauanleitung auch der **saubere Rückbau**. Dank dreifacher Vollverschlüsselung dauert das komplette, kryptografisch sichere Löschen keine zwei Minuten – einen wichtigen Punkt vergessen aber viele bei eigenen Secure-Boot-Schlüsseln:
+
+### 1. Eigene 40C3-Daten sichern (optional)
+Vor dem Löschen ziehe ich mir ausschließlich das herunter, was ich behalten möchte – z. B. Amateurfunk-Logs (`WSJT-X`, `QSSTV`, `SHARP PC-E500S` ADIF/CSV), Notizen, heruntergeladene Vorträge (`yt-dlp`) oder eigene Skript-Anpassungen.
+
+### 2. Eigene Secure-Boot-Keys & NVRAM-Eintrag entfernen (extrem wichtig bei Leihgeräten!)
+Wenn ich den Laptop einfach lösche und mit meinen eigenen `sbctl`-Schlüsseln im UEFI zurückgebe, verweigert die Firmware beim nächsten Windows- oder Linux-Installer den Boot! Deshalb setze ich Secure Boot **noch vor dem Löschen** wieder sauber zurück:
+
+```bash
+# 1. Eigene sbctl-Schlüssel aus dem UEFI entfernen (versetzt UEFI in den Setup Mode)
+sudo sbctl reset
+
+# 2. Eigenen "Linux Boot Manager"-NVRAM-Eintrag aufräumen
+efibootmgr
+sudo efibootmgr -b <BOOTNUM> -B
+```
+
+Anschließend gehe ich einmal kurz ins UEFI-Menü (`systemctl reboot --firmware-setup`) und wähle unter *Security → Secure Boot* **`Restore Factory Keys`** (bzw. *Install Default Secure Boot Keys*). Damit ist das UEFI wieder exakt im Werkszustand und bootet jedes Standard-Betriebssystem anstandslos.
+
+### 3. Crypto-Shredding beider SSDs aus einem Live-ISO
+Statt stundenlang mit Nullen oder Zufallsdaten auf den SSDs herumzuschreiben, nutze ich den größten Vorteil unserer LUKS2-Vollverschlüsselung: Durch das unwiderrufliche Vernichten der LUKS2-Keyslots (`cryptsetup erase`) werden System, verschlüsseltes Hibernate-Swapfile, `systemd-homed`-Container und `/data` in Sekundenbruchteilen kryptografisch unlesbar. Danach fliegen auch die unverschlüsselte EFI-Partition (`/boot`) sowie die Partitionstabellen weg, und ein abschließendes `blkdiscard` gibt sämtliche Flash-Blöcke frei:
+
+```bash
+# Aus einem gebooteten Live-ISO (z. B. Arch Linux):
+
+# 1. Alle LUKS2-Keyslots beider SSDs sofort vernichten (Crypto-Shredding)
+cryptsetup erase /dev/nvme0n1p2
+cryptsetup erase /dev/sda1
+
+# 2. Dateisystem-Signaturen inkl. EFI (/boot mit UKIs) und GPT komplett entfernen
+wipefs -a /dev/nvme0n1p1 /dev/nvme0n1p2 /dev/nvme0n1
+wipefs -a /dev/sda1 /dev/sda
+sgdisk --zap-all /dev/nvme0n1
+sgdisk --zap-all /dev/sda
+
+# 3. Alle SSD-Blöcke per TRIM/Discard sauber freigeben (optional zusätzlich nvme format --ses=1)
+blkdiscard /dev/nvme0n1
+blkdiscard /dev/sda
+```
+
+*(Falls du ein Gerät mit nur einer SSD hast, führst du die Schritte einfach ohne `/dev/sda` aus.)*
+
+### 4. Rückgabe-Check
+* Falls vereinbart, ein frisches Standard-OS aufspielen – oder das Gerät komplett blank übergeben.
+* Kurz physisch prüfen: Keine vergessenen USB-Dongles oder SD-Karten im Gehäuse, Netzteil eingepackt – und weil die Webcam sauber per Software statt mit Klebeband gesperrt war, gibt es nicht einmal Klebereste am Displayrahmen.
+
+---
+
+Damit steht mein `do3eet-40c3`: ein unscheinbares, geliehenes 14-Zoll-Schul-Notebook, das verschlüsselt, stealth im Netz, physisch dicht, 100 % offline-fähig, funkbereit und nach dem Congress in zwei Minuten wieder spurlos im Werkszustand ist – ganz ohne Cloud-Zwang. Wenn du Teile davon nachbaust oder selbst noch clevere Congress-Härtungstipps hast, schreib sie gern unten in die Kommentare – vielleicht sieht man sich ja auf dem 40C3 in Hamburg! 73 de DO3EET.
