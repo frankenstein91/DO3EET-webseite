@@ -19,8 +19,8 @@
 {{ end }}
 
 {{define "aside" }}
-    {{ if .Params.description }}<p>{{ .Params.description }}</p>{{ end }}
-    {{ if or (.Params.author) (.Params.date) }}
+    {{ if .Description }}<p>{{ .Description }}</p>{{ end }}
+    {{ if or (.Params.author) (not .Date.IsZero) }}
         <p>
             {{ if .Params.author }}{{ T "published_by" | default "By" }} {{ .Params.author }}{{ if .Date }}, {{ end }}{{ end }}
             {{ if .Date }}<time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006-01-02" }}</time>{{ end }}
