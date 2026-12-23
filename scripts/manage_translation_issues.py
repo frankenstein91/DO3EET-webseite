@@ -19,8 +19,13 @@ import tomllib
 
 
 CONTENT_DIR = Path("content")
+IGNORED_PREFIXES = ("content/tags/",)
 TRANSLATION_LABEL = "translation"
 DE_PATH_RE = re.compile(r"`([^`]+\.de\.md)`")
+
+
+def is_ignored_path(de_path: str) -> bool:
+    return any(de_path.startswith(prefix) for prefix in IGNORED_PREFIXES)
 
 
 def extract_title(de_file: Path) -> str:
@@ -155,7 +160,11 @@ def fetch_open_translation_issues(repo: str, issues_json: list[str] | None) -> l
 def find_german_files() -> list[str]:
     if not CONTENT_DIR.exists():
         return []
-    return sorted(p.as_posix() for p in CONTENT_DIR.rglob("*.de.md"))
+    return sorted(
+        p.as_posix()
+        for p in CONTENT_DIR.rglob("*.de.md")
+        if not is_ignored_path(p.as_posix())
+    )
 
 
 def main() -> int:
@@ -218,6 +227,24 @@ def main() -> int:
                 dry_run=args.dry_run,
             )
             closed_translated += 1
+            if not args.dry_run and args.delay > 0:
+                time.sleep(args.delay)
+        elif is_ignored_path(de_path):
+            print(f"Closing #{number}: path is excluded from translation tracking ({de_path}).")
+            run_gh(
+                [
+                    "issue",
+                    "close",
+                    str(number),
+                    "--reason",
+                    "not planned",
+                    "--comment",
+                    f"ℹ️ `./{de_path}` ist eine sprachspezifische Taxonomie-/Tag-Seite "
+                    "(keine 1:1-Übersetzung erforderlich). Dieses Issue wird automatisch geschlossen.",
+                ],
+                dry_run=args.dry_run,
+            )
+            closed_obsolete += 1
             if not args.dry_run and args.delay > 0:
                 time.sleep(args.delay)
         elif not Path(de_path).is_file():
@@ -295,7 +322,25 @@ def main() -> int:
     created = 0
     for de_path in find_german_files():
         en_path = to_en_path(de_path)
-        if Path(en_path).is_file():
+        if is_ignored_path(de_path):
+            print(f"Closing #{number}: path is excluded from translation tracking ({de_path}).")
+            run_gh(
+                [
+                    "issue",
+                    "close",
+                    str(number),
+                    "--reason",
+                    "not planned",
+                    "--comment",
+                    f"ℹ️ `{de_path}` ist eine sprachspezifische Taxonomie-/Tag-Seite "
+                    "(keine 1:1-Übersetzung erforderlich). Dieses Issue wird automatisch geschlossen.",
+                ],
+                dry_run=args.dry_run,
+            )
+            closed_obsolete += 1
+            if not args.dry_run and args.delay > 0:
+                time.sleep(args.delay)
+        elif Path(en_path).is_file():
             continue
         if de_path in kept_by_path:
             continue
