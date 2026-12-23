@@ -5,7 +5,7 @@ name: 'Manage Translation Issues'
 on:
   push:
     branches:
-      - main
+      - master
   workflow_dispatch:
 
 jobs:
