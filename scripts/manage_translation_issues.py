@@ -20,12 +20,17 @@ import tomllib
 
 CONTENT_DIR = Path("content")
 IGNORED_PREFIXES = ("content/tags/",)
+IGNORED_PATHS = {
+    "content/post/first.de.md",
+}
 TRANSLATION_LABEL = "translation"
 DE_PATH_RE = re.compile(r"`([^`]+\.de\.md)`")
 
 
 def is_ignored_path(de_path: str) -> bool:
-    return any(de_path.startswith(prefix) for prefix in IGNORED_PREFIXES)
+    return de_path in IGNORED_PATHS or any(
+        de_path.startswith(prefix) for prefix in IGNORED_PREFIXES
+    )
 
 
 def extract_title(de_file: Path) -> str:
@@ -239,8 +244,8 @@ def main() -> int:
                     "--reason",
                     "not planned",
                     "--comment",
-                    f"ℹ️ `./{de_path}` ist eine sprachspezifische Taxonomie-/Tag-Seite "
-                    "(keine 1:1-Übersetzung erforderlich). Dieses Issue wird automatisch geschlossen.",
+                    f"ℹ️ `./{de_path}` ist vom Übersetzungs-Tracking ausgeschlossen. "
+                    "Dieses Issue wird automatisch geschlossen.",
                 ],
                 dry_run=args.dry_run,
             )
