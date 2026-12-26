@@ -1,6 +1,7 @@
 +++
 title = 'My Big PC'
 date = 2023-11-19T15:19:53+01:00
+lastmod = "2026-12-26T17:12:00+01:00"
 draft = false
 author = "Frank Tornack"
 tags = [

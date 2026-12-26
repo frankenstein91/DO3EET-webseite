@@ -1,6 +1,7 @@
 +++
 title = 'Doppelpreispolitik in Japan: Kompatibilität mit dem Deutsch-Japanischen Freundschaftsvertrag'
 date = 2025-03-28T22:13:41+01:00
+lastmod = "2026-12-26T17:12:00+01:00"
 draft = false
 author = "Frank Tornack"
 tags = [

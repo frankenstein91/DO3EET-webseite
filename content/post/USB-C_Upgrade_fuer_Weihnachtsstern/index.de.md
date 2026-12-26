@@ -1,6 +1,7 @@
 +++
 title = 'USB-C Upgrade für Weihnachtsstern'
 date = 2024-12-24T09:49:11+01:00
+lastmod = "2026-12-26T17:12:00+01:00"
 draft = false
 author = "Frank Tornack"
 tags = [

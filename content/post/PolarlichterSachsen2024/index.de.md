@@ -1,6 +1,7 @@
 +++
 title = 'Polarlichter über Sachsen'
 date = 2024-05-10T23:15:13+02:00
+lastmod = "2026-12-26T17:12:00+01:00"
 draft = false
 author = "Frank Tornack"
 tags = [
@@ -28,7 +29,7 @@ Die ersten Fotos habe ich schon fertig und schreibe nun einen kurzen Beitrag.
 {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/PolarlichterSachsen2024/FRA_3056.jpg" alt="Polarlichter" width="1024" height="1024" >}}
 
 {{< rawhtml >}}
-<iframe title="Polarlichter über Sachsen" width="560" height="315" src="https://tube.tchncs.de/videos/embed/5100a398-587c-4da3-9474-48aa16062d2c?warningTitle=0&amp;p2p=0" frameborder="0" allowfullscreen="" sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>
+<iframe loading="lazy" title="Polarlichter über Sachsen" width="560" height="315" src="https://tube.tchncs.de/videos/embed/5100a398-587c-4da3-9474-48aa16062d2c?warningTitle=0&amp;p2p=0" frameborder="0" allowfullscreen="" sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>
 {{< /rawhtml >}}
 
 Die Nikon D5600 hatte ich auf ISO 1600 und 2 Sekunden bei offener Blende belichtet.

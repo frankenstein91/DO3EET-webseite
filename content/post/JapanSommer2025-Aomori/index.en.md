@@ -1,6 +1,7 @@
 +++
 title = 'Aomori in Summer 2025: An Adventure Between Tuna, a Thousand Apples, and a Loyal Burger Buddy'
 date = 2025-08-28T20:20:53+09:00
+lastmod = "2026-12-26T17:12:00+01:00"
 draft = false
 author = "Frank Tornack"
 tags = [

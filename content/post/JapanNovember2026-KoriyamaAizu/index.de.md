@@ -1,6 +1,7 @@
 +++
 title = 'Von Kōriyama nach Aizu-Wakamatsu: Strahlungsmessung mit 23 CPM, ein Google-Pixel-Kamera-Bug, 15 Samurai-Hausregeln und eine Coca-Cola-Kamera'
 date = "2026-11-25T18:00:00+09:00"
+lastmod = "2026-12-26T17:12:00+01:00"
 draft = false
 author = "Frank Tornack"
 summary = "Zwei Tage in Fukushima: Per Shinkansen nach Kōriyama mit 23 CPM am eigenen Geigerzähler, Pixel-Kamera-Bug vom Big-i und weiter ins nasskalte Aizu-Wakamatsu mit Burg Tsuruga-jō, interaktiven Samurai-Hausregeln und Classic Camera Museum."
@@ -127,7 +128,7 @@ Passend dazu gab es wenige Minuten zuvor auch noch eine kurze Bewegtbild-Aufnahm
 
 {{< rawhtml >}}
 <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden;">
-  <iframe title="Kōriyama – Abendverkehr an der Kreuzung" width="100%" height="100%" src="https://tube.tchncs.de/videos/embed/brHQXVnUuCzx9KkFnAnbFU?title=0&amp;warningTitle=0&amp;peertubeLink=0&amp;p2p=0" style="border: 0px; position: absolute; inset: 0px;" allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>
+  <iframe loading="lazy" title="Kōriyama – Abendverkehr an der Kreuzung" width="100%" height="100%" src="https://tube.tchncs.de/videos/embed/brHQXVnUuCzx9KkFnAnbFU?title=0&amp;warningTitle=0&amp;peertubeLink=0&amp;p2p=0" style="border: 0px; position: absolute; inset: 0px;" allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>
 </div>
 {{< /rawhtml >}}
 

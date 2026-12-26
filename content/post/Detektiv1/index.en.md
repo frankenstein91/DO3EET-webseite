@@ -1,6 +1,7 @@
 +++
 title = "The Impossible Theft of Otaru"
 date = 2025-12-26T21:55:04+09:00
+lastmod = "2026-12-26T17:12:00+01:00"
 draft = false
 author = "Frank Tornack"
 tags = [

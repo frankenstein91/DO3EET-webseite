@@ -1,6 +1,7 @@
 +++
 title = 'Christmas in the Far North: Otaru, Sapporo, and Gazing into the Abyss'
 date = 2025-12-30T15:04:01+09:00
+lastmod = "2026-12-26T17:12:00+01:00"
 draft = false
 tags = [
     "Japan",

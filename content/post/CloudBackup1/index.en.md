@@ -1,6 +1,7 @@
 +++
 title = 'Backing Up Data to the Cloud'
 date = 2024-05-20T16:40:35+02:00
+lastmod = "2026-12-26T17:12:00+01:00"
 draft = false
 author = "Frank Tornack"
 tags = [

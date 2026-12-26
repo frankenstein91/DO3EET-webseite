@@ -1,6 +1,7 @@
 +++
 title = 'Dachbodenfund alte Webcam'
 date = 2024-06-15T19:36:38+02:00
+lastmod = "2026-12-26T17:12:00+01:00"
 draft = false
 author = "Frank Tornack"
 tags = [

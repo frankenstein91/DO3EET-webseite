@@ -1,6 +1,7 @@
 +++
 title = 'Grimma Station Quarter: When Planning Completely Misses Commuters'
 date = "2026-11-01T18:08:17+01:00"
+lastmod = "2026-12-26T17:12:00+01:00"
 draft = false
 author = "Frank Tornack"
 tags = [

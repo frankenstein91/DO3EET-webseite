@@ -1,6 +1,7 @@
 +++
 title = 'Ein RAM-Riegel zu viel: Wochenende, IPMI und 24 DIMM-Slots'
 date = "2026-10-31T22:10:05+01:00"
+lastmod = "2026-12-26T17:12:00+01:00"
 draft = false
 author = "Frank Tornack"
 tags = [

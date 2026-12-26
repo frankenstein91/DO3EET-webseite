@@ -8,13 +8,23 @@
 <!-- FontAwesome <https://fontawesome.com/> -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-<!-- Academicons <https://jpswalsh.github.io/academicons/> -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css" integrity="sha512-IW0nhlW5MgNydsXJO40En2EoCkTTjZhI3yuODrZIc8cQ4h1XcF53PsqDHa09NqnkXuIe0Oiyyj171BqZFwISBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-<!-- risotto theme -->
-<link rel="stylesheet" href="{{ printf "css/palettes/%s.css" (.Site.Params.theme.palette | default "base16-dark") | absURL }}">
-<link rel="stylesheet" href="{{ "css/risotto.css" | absURL }}">
-<link rel="stylesheet" href="{{ "css/custom.css" | absURL }}">
+<!-- risotto theme + custom CSS bundled & fingerprinted via Hugo Pipes -->
+{{- $palette := printf "risotto-css/palettes/%s.css" (.Site.Params.theme.palette | default "base16-dark") -}}
+{{- $cssBundle := slice
+  (resources.Get $palette)
+  (resources.Get "risotto-css/colours.css")
+  (resources.Get "risotto-css/typography.css")
+  (resources.Get "risotto-css/layout.css")
+  (resources.Get "risotto-css/header.css")
+  (resources.Get "risotto-css/logo.css")
+  (resources.Get "risotto-css/about.css")
+  (resources.Get "risotto-css/footer.css")
+  (resources.Get "css/custom.css")
+  | resources.Concat "assets/css/main.css"
+  | minify
+  | fingerprint
+-}}
+<link rel="stylesheet" href="{{ $cssBundle.Permalink }}" integrity="{{ $cssBundle.Data.Integrity }}" crossorigin="anonymous">
 {{ if .Params.japan2026_summary }}
 <link rel="stylesheet" href="{{ "css/japan2026-summary.css" | absURL }}">
 {{- if or (eq (.Params.chapter | int) 2) (eq (.Params.chapter | int) 3) }}
@@ -43,9 +53,10 @@
 <meta name="openpgp4fpr" content="83C577D642DFD5422B142EB253481A1D51D844C2FBC24D06760B69BA8CFA577C">
 <link rel="me" href="https://mastodon.hams.social/@DO3EET">
 
-  {{ if .Param "math" }}
+  {{- $noop := .WordCount -}}
+  {{- if or (.Params.math) (.Page.Store.Get "hasMath") }}
     {{ partialCached "math.html" . }}
-  {{ end }}
+  {{- end }}
 
 <script>
 document.addEventListener("DOMContentLoaded", function() {

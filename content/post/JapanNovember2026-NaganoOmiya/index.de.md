@@ -1,6 +1,7 @@
 +++
 title = 'Von Matsumoto über Nagano nach Ōmiya: Railway Museum, Weihnachtsmarkt, Hikawa-Schrein, Japan Mint und das Geheimnis hinter 高速 im Aufzug'
 date = "2026-11-22T20:00:00+09:00"
+lastmod = "2026-12-26T17:12:00+01:00"
 draft = false
 author = "Frank Tornack"
 tags = [

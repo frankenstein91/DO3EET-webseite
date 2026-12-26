@@ -1,6 +1,7 @@
 +++
 title = 'Warum Chatten in der EU bald wie Verschlüssung mit NULL Cipher sein könnte'
 date = 2024-06-05T12:37:54+02:00
+lastmod = "2026-12-26T17:12:00+01:00"
 draft = false
 author = "Frank Tornack"
 tags = [

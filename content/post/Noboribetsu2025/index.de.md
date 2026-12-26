@@ -1,6 +1,7 @@
 +++
 title = 'Weihnachten in der Hölle: Mein Trip nach Noboribetsu'
 date = 2025-12-24T12:31:47+01:00
+lastmod = "2026-12-26T17:12:00+01:00"
 draft = false
 author = "Frank Tornack"
 tags = [

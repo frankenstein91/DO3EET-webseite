@@ -1,6 +1,7 @@
 +++
 title = 'Rückblick: Chemnitzer Linux-Tage 2026'
 date = 2026-03-31T21:00:00+02:00
+lastmod = "2026-12-26T17:12:00+01:00"
 draft = false
 author = "Frank Tornack"
 tags = [
@@ -21,7 +22,7 @@ In diesem Beitrag möchte ich meine Erlebnisse und Eindrücke Revue passieren la
 Meine Reise zu den diesjährigen <span class="linux-egg">Linux</span>-Tagen begann am Freitagnachmittag. Pünktlich um 15:00 Uhr ging es in Grimma los. Die Fahrt führte mich über die Landstraßen via Colditz, Geithain und Narsdorf, bevor ich schließlich auf die A72 Richtung Chemnitz auffuhr.
 
 {{< rawhtml >}}
-<iframe title="Road to CLT2026" width="560" height="315" src="https://tube.tchncs.de/videos/embed/beCGFiCtbdQ9xU5v8zqWjE?loop=1&autoplay=1&muted=1&title=0&warningTitle=0&peertubeLink=0&p2p=0" style="border: 0px;" allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>
+<iframe loading="lazy" title="Road to CLT2026" width="560" height="315" src="https://tube.tchncs.de/videos/embed/beCGFiCtbdQ9xU5v8zqWjE?loop=1&autoplay=1&muted=1&title=0&warningTitle=0&peertubeLink=0&p2p=0" style="border: 0px;" allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>
 {{< /rawhtml >}}
 
 Mein erster Weg in Chemnitz führte mich direkt zum Hörsaalgebäude der TU. Dort angekommen, holte ich mir als erstes meinen Event-Ausweis ab – das offizielle Startsignal für ein langes und ereignisreiches Wochenende als Helfer und Aussteller.

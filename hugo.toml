@@ -26,7 +26,7 @@ mainSections = ["post"]
 [params]
 noindex = false
 defaultFallbackLanguage = "de"
-math = true
+math = false
 
 [params.theme]
 palette = "tokyo-night-dark"
@@ -71,6 +71,9 @@ series = "series"
 
 
 [services]
+
+  [services.rss]
+    limit = 25
 
   [services.instagram]
     disableInlineCSS = true
@@ -122,6 +125,33 @@ lang = "de"
 loading = "lazy"
 
 [module]
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "data"
+    target = "data"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "i18n"
+    target = "i18n"
+  [[module.mounts]]
+    source = "archetypes"
+    target = "archetypes"
+  [[module.mounts]]
+    source = "static/css"
+    target = "assets/css"
+  [[module.mounts]]
+    source = "themes/risotto/static/css"
+    target = "assets/risotto-css"
 
 [[module.imports]]
 

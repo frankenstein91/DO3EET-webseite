@@ -1,6 +1,7 @@
 +++
 title = 'Realtek Lite Modes'
 date = 2025-02-15T18:23:43+01:00
+lastmod = "2026-12-26T17:12:00+01:00"
 draft = false
 author = "Frank Tornack"
 tags = [

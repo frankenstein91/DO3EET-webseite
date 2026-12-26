@@ -1,6 +1,7 @@
 +++
 title = 'Hiroshima2024'
 date = 2024-11-19T14:00:52+01:00
+lastmod = "2026-12-26T17:12:00+01:00"
 draft = false
 author = "Frank Tornack"
 tags = [

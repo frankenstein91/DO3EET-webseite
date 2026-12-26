@@ -1,6 +1,7 @@
 +++
 title = 'Japan im Sommer 2025 die ersten Tage'
 date = 2025-08-21T20:00:24+09:00
+lastmod = "2026-12-26T17:12:00+01:00"
 draft = false
 tags = [
     "Japan",

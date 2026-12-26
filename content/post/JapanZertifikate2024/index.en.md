@@ -1,6 +1,7 @@
 +++
 title = 'Japan Certificates'
 date = 2024-12-14T17:17:17+01:00
+lastmod = "2026-12-26T17:12:00+01:00"
 draft = false
 author = "Frank Tornack"
 tags = [

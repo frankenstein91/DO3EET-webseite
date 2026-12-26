@@ -1,6 +1,7 @@
 +++
 title = 'MSI MS-7673 BIOS-Update auf v6.20 mit FreeDOS: Fallstricke und Lösung'
 date = "2026-10-31T20:08:58+01:00"
+lastmod = "2026-12-26T17:12:00+01:00"
 draft = false
 author = "Frank Tornack"
 tags = [

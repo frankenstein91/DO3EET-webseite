@@ -1,6 +1,7 @@
 +++
 title = 'Lichtspuren am Nachthimmel: Wie man Satelliten, Sternschnuppen und Flugzeuge von Startrails unterscheidet'
 date = "2026-09-21T17:19:11+02:00"
+lastmod = "2026-12-26T17:12:00+01:00"
 draft = false
 author = "Frank Tornack"
 tags = [
@@ -88,7 +89,7 @@ Um dieses stetige Wachsen der Sternbahnen erlebbar zu machen, habe ich aus den 8
 
 {{< rawhtml >}}
 <div style="max-width: 540px; margin: 2rem auto; position: relative; padding-top: 100%; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,0.6);">
-  <iframe title="Startrails 2026.09.20" width="100%" height="100%" src="https://tube.tchncs.de/videos/embed/3hf3ARy6vJFtaAcLbdZPiw?loop=1&muted=1&title=0&peertubeLink=0" style="border: 0px; position: absolute; inset: 0px;" allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>
+  <iframe loading="lazy" title="Startrails 2026.09.20" width="100%" height="100%" src="https://tube.tchncs.de/videos/embed/3hf3ARy6vJFtaAcLbdZPiw?loop=1&muted=1&title=0&peertubeLink=0" style="border: 0px; position: absolute; inset: 0px;" allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>
 </div>
 {{< /rawhtml >}}
 

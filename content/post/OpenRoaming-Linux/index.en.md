@@ -1,6 +1,7 @@
 +++
 title = 'Toyako: Between Volcanic Craters, Linux Terminals, and Free Wi-Fi'
 date = 2025-12-21T16:15:00+09:00
+lastmod = "2026-12-26T17:12:00+01:00"
 draft = false
 author = "Frank Tornack"
 tags = [

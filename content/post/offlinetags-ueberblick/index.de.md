@@ -1,6 +1,7 @@
 +++
 title = 'Offlinetags: Die 6 Privacy-Signale im Überblick'
 date = 2026-03-23T20:27:00+01:00
+lastmod = "2026-12-26T17:12:00+01:00"
 draft = false
 author = "Frank Tornack"
 tags = [

@@ -1,6 +1,7 @@
 +++
 title = 'BTRFS best practice'
 date = 2024-03-28T13:04:18+01:00
+lastmod = "2026-12-26T17:12:00+01:00"
 draft = false
 author = "Frank Tornack"
 tags = [

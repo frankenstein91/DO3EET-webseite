@@ -1,6 +1,7 @@
 +++
 title = 'Utsunomiya: Between Gyoza, Thunderstorms, and the Ghosts of History'
 date = 2025-09-06T11:56:04+09:00
+lastmod = "2026-12-26T17:12:00+01:00"
 draft = false
 tags = [
     "Japan",

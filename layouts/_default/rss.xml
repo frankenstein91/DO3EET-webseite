@@ -11,7 +11,12 @@
     {{ with .OutputFormats.Get "RSS" }}
     <atom:link href="{{ .Permalink }}" rel="self" type="application/rss+xml" />
     {{ end }}
-    {{ range where .Site.RegularPages "Section" "post" }}
+    {{- $pages := where .Site.RegularPages "Section" "post" -}}
+    {{- $limit := .Site.Config.Services.RSS.Limit -}}
+    {{- if ge $limit 1 -}}
+      {{- $pages = $pages | first $limit -}}
+    {{- end -}}
+    {{- range $pages }}
     <item>
       <title>{{ .Title }}</title>
       <link>{{ .Permalink }}</link>

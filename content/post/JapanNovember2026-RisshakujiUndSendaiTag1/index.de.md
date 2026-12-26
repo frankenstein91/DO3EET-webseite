@@ -1,6 +1,7 @@
 +++
 title = 'Über 1.015 Steinstufen zum Risshaku-ji und abends hoch über Sendai: Glasflaschen-Cola im Ginkgo-Laub, Postbote am Berg, Rinnō-ji, AER und SS30'
 date = "2026-11-27T21:00:00+09:00"
+lastmod = "2026-12-26T17:12:00+01:00"
 draft = false
 author = "Frank Tornack"
 summary = "Von Tendō über den Bergtempel Risshaku-ji (Yamadera) nach Sendai: 桂馬-Shōgi-Gebäck am Morgen, Retro-Glasflaschen-Automat, 1.015 Steinstufen, Zeitraffer über dem Tal, Postbote und Entchen am Hang, ruhiger Nachmittag am Rinnō-ji sowie abendlicher Ausblick von AER und SS30."
@@ -58,7 +59,7 @@ Auf dem hölzernen Aussichtsbalkon **Godaidō**, der weit über den Felsrand hin
 
 {{< rawhtml >}}
 <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden;">
-  <iframe title="Risshaku-ji (Yamadera) – Zeitraffer vom Godaidō" width="100%" height="100%" src="https://tube.tchncs.de/videos/embed/uxy8trJGLAr79NZVYZmdWT?title=0&amp;warningTitle=0&amp;peertubeLink=0&amp;p2p=0" style="border: 0px; position: absolute; inset: 0px;" allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>
+  <iframe loading="lazy" title="Risshaku-ji (Yamadera) – Zeitraffer vom Godaidō" width="100%" height="100%" src="https://tube.tchncs.de/videos/embed/uxy8trJGLAr79NZVYZmdWT?title=0&amp;warningTitle=0&amp;peertubeLink=0&amp;p2p=0" style="border: 0px; position: absolute; inset: 0px;" allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>
 </div>
 {{< /rawhtml >}}
 

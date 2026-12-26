@@ -1,6 +1,7 @@
 +++
 title = 'Mit Yacy auf den CLT2025'
 date = 2025-02-14T16:14:27+01:00
+lastmod = "2026-12-26T17:12:00+01:00"
 draft = false
 author = "Frank Tornack"
 tags = [

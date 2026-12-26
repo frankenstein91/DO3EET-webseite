@@ -1,6 +1,7 @@
 +++
 title = 'Graphical Desktop with Hyprland'
 date = 2024-03-30T15:07:44+01:00
+lastmod = "2026-12-26T17:12:00+01:00"
 draft = false
 author = "Frank Tornack"
 tags = [
