@@ -1,7 +1,7 @@
 {{/* layouts/shortcodes/wifi_list.html */}}
 
-<!-- Externe Bibliothek für QR Codes laden -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<!-- Lokale Bibliothek für QR Codes laden -->
+<script src="{{ "js/qrcode.min.js" | absURL }}" defer></script>
 
 <style>
     /* Container & Header */
@@ -145,7 +145,7 @@
 <div class="wifi-header">
     <span><strong>{{ len hugo.Data.wifi_hotspots.hotspots }}</strong> Netzwerke in der Datenbank</span>
     {{ with .Page.OutputFormats.Get "WIFI_RSS" }}
-    <a href="{{ .Permalink }}" class="rss-btn" target="_blank">
+    <a href="{{ .Permalink }}" class="rss-btn" target="_blank" rel="noopener noreferrer">
         <i class="fa-solid fa-rss"></i> Feed abonnieren
     </a>
     {{ end }}
@@ -180,7 +180,7 @@
                     <strong>{{ .description }}</strong><br>
                     {{ if and .latitude .longitude }}
                     <small>
-                        <a href="https://www.openstreetmap.org/?mlat={{.latitude}}&mlon={{.longitude}}#map=18/{{.latitude}}/{{.longitude}}" target="_blank" style="color:#00ff41">
+                        <a href="https://www.openstreetmap.org/?mlat={{.latitude}}&mlon={{.longitude}}#map=18/{{.latitude}}/{{.longitude}}" target="_blank" rel="noopener noreferrer" style="color:#00ff41">
                             <i class="fa-solid fa-map-location-dot"></i> Karte
                         </a>
                     </small>

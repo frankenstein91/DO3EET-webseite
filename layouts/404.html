@@ -1,0 +1,19 @@
+{{ define "main" }}
+    <header class="content__header">
+        <h1>
+            <span class="sr-only">{{ T "heading_start" (dict "Level" 1) }}</span>
+            <span class="heading-hashtag" aria-hidden="true">#</span>
+            404 &ndash; {{ T "error_404_title" | default "Page not found" }}
+            <span class="sr-only">{{ T "heading_end" }}</span>
+        </h1>
+    </header>
+    <div class="content__body">
+        <pre><code>$ cat {{ .RelPermalink }}
+cat: {{ .RelPermalink }}: No such file or directory (HTTP 404)</code></pre>
+        <p>{{ T "error_404_message" | default "Die angeforderte Seite wurde leider nicht gefunden oder verschoben." }}</p>
+        <ul>
+            <li><a href="{{ "/" | relLangURL }}">cd / &ndash; {{ T "error_404_home" | default "Zur Startseite" }}</a></li>
+            <li><a href="{{ "/post/" | relLangURL }}">ls /post/ &ndash; {{ T "error_404_posts" | default "Alle Beiträge" }}</a></li>
+        </ul>
+    </div>
+{{ end }}

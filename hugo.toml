@@ -1,4 +1,5 @@
 baseURL = 'https://do3eet.pages.dev'
+enableRobotsTXT = true
 locale = 'de-DE'
 defaultContentLanguage = 'de'
 i18nDir = 'i18n'

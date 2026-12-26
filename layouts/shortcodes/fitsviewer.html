@@ -35,9 +35,12 @@
 {{ end }}
 
 {{ if $isValid }}
-  <!-- Load FITS Viewer styling and script -->
+  <!-- Load FITS Viewer styling and script once per page -->
+  {{- if not (.Page.Store.Get "fitsViewerLoaded") }}
+    {{- .Page.Store.Set "fitsViewerLoaded" true }}
   <link rel="stylesheet" href="{{ "css/fitsviewer.css" | absURL }}">
   <script src="{{ "js/fitsviewer.js" | absURL }}" defer></script>
+  {{- end }}
 
   <div class="fits-viewer-wrapper{{ if eq $layout "bottom" }} layout-bottom{{ end }}" data-fits-url="{{ $url }}" data-watermark="{{ $watermark }}">
       <!-- Retro-Terminal Header -->
@@ -66,14 +69,14 @@
                   </div>
                   
                   <!-- Visible Canvas -->
-                  <canvas id="fits-canvas"></canvas>
+                  <canvas data-fits-el="fits-canvas"></canvas>
                   
                   <!-- Canvas controls overlay (Zoom and Fullscreen) -->
                   <div class="fits-canvas-controls">
-                      <button id="btn-zoom-in" class="fits-canvas-btn" title="Zoom In"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
-                      <button id="btn-zoom-out" class="fits-canvas-btn" title="Zoom Out"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
-                      <button id="btn-zoom-reset" class="fits-canvas-btn" title="Reset View"><i class="fa-solid fa-arrows-to-eye"></i></button>
-                      <button id="btn-fullscreen" class="fits-canvas-btn" title="Toggle Fullscreen"><i class="fa-solid fa-expand"></i></button>
+                      <button type="button" data-fits-el="btn-zoom-in" class="fits-canvas-btn" title="Zoom In"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                      <button type="button" data-fits-el="btn-zoom-out" class="fits-canvas-btn" title="Zoom Out"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+                      <button type="button" data-fits-el="btn-zoom-reset" class="fits-canvas-btn" title="Reset View"><i class="fa-solid fa-arrows-to-eye"></i></button>
+                      <button type="button" data-fits-el="btn-fullscreen" class="fits-canvas-btn" title="Toggle Fullscreen"><i class="fa-solid fa-expand"></i></button>
                   </div>
               </div>
               
@@ -92,40 +95,40 @@
               <div class="fits-astro-card">
                   <h3 class="fits-astro-title">
                       <span><i class="fa-solid fa-circle-info" style="color: var(--accent-color); margin-right: 0.5rem;"></i>ASTRONOMISCHES OBJEKT</span>
-                      <span id="astro-object" style="color: var(--accent-color); font-weight: bold;">Loading...</span>
+                      <span data-fits-el="astro-object" style="color: var(--accent-color); font-weight: bold;">Loading...</span>
                   </h3>
                   <div class="fits-astro-grid">
                       <div class="fits-astro-item">
                           <span class="fits-astro-label">Teleskop</span>
-                          <span id="astro-telescope" class="fits-astro-value">-</span>
+                          <span data-fits-el="astro-telescope" class="fits-astro-value">-</span>
                       </div>
                       <div class="fits-astro-item">
                           <span class="fits-astro-label">Filter</span>
-                          <span id="astro-filter" class="fits-astro-value">-</span>
+                          <span data-fits-el="astro-filter" class="fits-astro-value">-</span>
                       </div>
                       <div class="fits-astro-item">
                           <span class="fits-astro-label">Belichtungszeit</span>
-                          <span id="astro-exposure" class="fits-astro-value">-</span>
+                          <span data-fits-el="astro-exposure" class="fits-astro-value">-</span>
                       </div>
                       <div class="fits-astro-item">
                           <span class="fits-astro-label">Gestackte Bilder</span>
-                          <span id="astro-stack" class="fits-astro-value">-</span>
+                          <span data-fits-el="astro-stack" class="fits-astro-value">-</span>
                       </div>
                       <div class="fits-astro-item">
                           <span class="fits-astro-label">Gain</span>
-                          <span id="astro-gain" class="fits-astro-value">-</span>
+                          <span data-fits-el="astro-gain" class="fits-astro-value">-</span>
                       </div>
                       <div class="fits-astro-item">
                           <span class="fits-astro-label">Kameratemp.</span>
-                          <span id="astro-temp" class="fits-astro-value">-</span>
+                          <span data-fits-el="astro-temp" class="fits-astro-value">-</span>
                       </div>
                       <div class="fits-astro-item" style="grid-column: span 2;">
                           <span class="fits-astro-label">Aufnahmezeit (UTC)</span>
-                          <span id="astro-date" class="fits-astro-value">-</span>
+                          <span data-fits-el="astro-date" class="fits-astro-value">-</span>
                       </div>
                       <div class="fits-astro-item" style="grid-column: span 2;">
                           <span class="fits-astro-label">Rektaszension / Deklination (WCS)</span>
-                          <span id="astro-coords" class="fits-astro-value" style="color: #e0af68;">-</span>
+                          <span data-fits-el="astro-coords" class="fits-astro-value" style="color: #e0af68;">-</span>
                       </div>
                   </div>
                   
@@ -138,34 +141,34 @@
               <!-- Rendering & Stretching controls -->
               <div class="fits-controls-group">
                   <div class="fits-btn-row">
-                      <button id="btn-stretch-auto" class="fits-btn active">Auto-Stretch</button>
-                      <button id="btn-stretch-linear" class="fits-btn">Linear</button>
-                      <button id="btn-stretch-log" class="fits-btn">Logarithmisch</button>
+                      <button type="button" data-fits-el="btn-stretch-auto" class="fits-btn active">Auto-Stretch</button>
+                      <button type="button" data-fits-el="btn-stretch-linear" class="fits-btn">Linear</button>
+                      <button type="button" data-fits-el="btn-stretch-log" class="fits-btn">Logarithmisch</button>
                   </div>
                   
                   <!-- Sliders -->
                   <div class="fits-control-item">
                       <div class="fits-control-label-row">
                           <span>Brightness (Helligkeit)</span>
-                          <span id="val-brightness" class="fits-control-value">1.0</span>
+                          <span data-fits-el="val-brightness" class="fits-control-value">1.0</span>
                       </div>
-                      <input type="range" id="slider-brightness" class="fits-slider" min="0.1" max="3.0" step="0.1" value="1.0">
+                      <input type="range" data-fits-el="slider-brightness" class="fits-slider" min="0.1" max="3.0" step="0.1" value="1.0" aria-label="Brightness (Helligkeit)">
                   </div>
                   
                   <div class="fits-control-item">
                       <div class="fits-control-label-row">
                           <span>Contrast (Schwarzpunkt)</span>
-                          <span id="val-contrast" class="fits-control-value">0.0</span>
+                          <span data-fits-el="val-contrast" class="fits-control-value">0.0</span>
                       </div>
-                      <input type="range" id="slider-contrast" class="fits-slider" min="-0.9" max="0.9" step="0.05" value="0.0">
+                      <input type="range" data-fits-el="slider-contrast" class="fits-slider" min="-0.9" max="0.9" step="0.05" value="0.0" aria-label="Contrast (Schwarzpunkt)">
                   </div>
                   
                   <div class="fits-control-item">
                       <div class="fits-control-label-row">
                           <span>Gamma / Midtones</span>
-                          <span id="val-gamma" class="fits-control-value">1.00</span>
+                          <span data-fits-el="val-gamma" class="fits-control-value">1.00</span>
                       </div>
-                      <input type="range" id="slider-gamma" class="fits-slider" min="0.1" max="3.0" step="0.05" value="1.0">
+                      <input type="range" data-fits-el="slider-gamma" class="fits-slider" min="0.1" max="3.0" step="0.05" value="1.0" aria-label="Gamma / Midtones">
                   </div>
               </div>
 
@@ -173,7 +176,7 @@
               <div class="fits-metadata-panel">
                   <div class="fits-metadata-search-row">
                       <div class="fits-metadata-search-prompt">grep -i</div>
-                      <input type="text" id="fits-search" class="fits-metadata-input" placeholder="Header durchsuchen (z.B. date, site, pixel)..." autocomplete="off">
+                      <input type="text" data-fits-el="fits-search" class="fits-metadata-input" placeholder="Header durchsuchen (z.B. date, site, pixel)..." autocomplete="off" aria-label="FITS-Header durchsuchen">
                   </div>
                   <div class="fits-metadata-table-container">
                       <table class="fits-metadata-table">
@@ -184,7 +187,7 @@
                                   <th>Comment</th>
                               </tr>
                           </thead>
-                          <tbody id="fits-metadata-rows">
+                          <tbody data-fits-el="fits-metadata-rows">
                               <tr>
                                   <td colspan="3" style="text-align: center; color: var(--off-fg); padding: 1.5rem;">
                                       Parsing FITS header blocks...

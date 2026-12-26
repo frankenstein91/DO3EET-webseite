@@ -24,4 +24,12 @@
   translation: "Übersicht aller {{ .Title }} – {{ .SiteTitle }}."
 - id: seo_section_description
   translation: "Alle Beiträge im Bereich „{{ .Title }}“ – {{ .SiteTitle }}."
+- id: error_404_title
+  translation: "Seite nicht gefunden"
+- id: error_404_message
+  translation: "Die angeforderte Seite existiert leider nicht oder wurde verschoben."
+- id: error_404_home
+  translation: "Zur Startseite"
+- id: error_404_posts
+  translation: "Alle Beiträge"
 

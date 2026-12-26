@@ -24,4 +24,12 @@
   translation: "Overview of all {{ .Title }} on {{ .SiteTitle }}."
 - id: seo_section_description
   translation: "All posts in “{{ .Title }}” on {{ .SiteTitle }}."
+- id: error_404_title
+  translation: "Page not found"
+- id: error_404_message
+  translation: "The requested page could not be found or has been moved."
+- id: error_404_home
+  translation: "Back to home"
+- id: error_404_posts
+  translation: "All posts"
 

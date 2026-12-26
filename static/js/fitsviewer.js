@@ -1,11 +1,14 @@
 // Pure JavaScript FITS Parser and Interactive Viewer
 // Designed for Tokyo Night / Matrix Terminal styling on DO3EET.de
 
+(() => {
+if (window.FitsViewer) return;
+
 class FitsViewer {
     constructor(element) {
         this.wrapper = element;
         this.canvasContainer = element.querySelector('.fits-canvas-container');
-        this.canvas = element.querySelector('#fits-canvas');
+        this.canvas = element.querySelector('[data-fits-el="fits-canvas"]');
         this.ctx = this.canvas.getContext('2d');
         
         this.fitsUrl = this.wrapper.getAttribute('data-fits-url');
@@ -48,13 +51,13 @@ class FitsViewer {
     
     setupEventListeners() {
         // Sliders
-        const brightnessSlider = this.wrapper.querySelector('#slider-brightness');
-        const contrastSlider = this.wrapper.querySelector('#slider-contrast');
-        const gammaSlider = this.wrapper.querySelector('#slider-gamma');
+        const brightnessSlider = this.wrapper.querySelector('[data-fits-el="slider-brightness"]');
+        const contrastSlider = this.wrapper.querySelector('[data-fits-el="slider-contrast"]');
+        const gammaSlider = this.wrapper.querySelector('[data-fits-el="slider-gamma"]');
         
-        const brightnessVal = this.wrapper.querySelector('#val-brightness');
-        const contrastVal = this.wrapper.querySelector('#val-contrast');
-        const gammaVal = this.wrapper.querySelector('#val-gamma');
+        const brightnessVal = this.wrapper.querySelector('[data-fits-el="val-brightness"]');
+        const contrastVal = this.wrapper.querySelector('[data-fits-el="val-contrast"]');
+        const gammaVal = this.wrapper.querySelector('[data-fits-el="val-gamma"]');
         
         brightnessSlider.addEventListener('input', (e) => {
             this.brightness = parseFloat(e.target.value);
@@ -75,9 +78,9 @@ class FitsViewer {
         });
         
         // Stretch Buttons
-        const btnAuto = this.wrapper.querySelector('#btn-stretch-auto');
-        const btnLinear = this.wrapper.querySelector('#btn-stretch-linear');
-        const btnLog = this.wrapper.querySelector('#btn-stretch-log');
+        const btnAuto = this.wrapper.querySelector('[data-fits-el="btn-stretch-auto"]');
+        const btnLinear = this.wrapper.querySelector('[data-fits-el="btn-stretch-linear"]');
+        const btnLog = this.wrapper.querySelector('[data-fits-el="btn-stretch-log"]');
         
         const setStretchMode = (mode) => {
             this.stretchMode = mode;
@@ -104,10 +107,10 @@ class FitsViewer {
         });
         
         // Zoom and Reset controls
-        const btnZoomIn = this.wrapper.querySelector('#btn-zoom-in');
-        const btnZoomOut = this.wrapper.querySelector('#btn-zoom-out');
-        const btnZoomReset = this.wrapper.querySelector('#btn-zoom-reset');
-        const btnFullscreen = this.wrapper.querySelector('#btn-fullscreen');
+        const btnZoomIn = this.wrapper.querySelector('[data-fits-el="btn-zoom-in"]');
+        const btnZoomOut = this.wrapper.querySelector('[data-fits-el="btn-zoom-out"]');
+        const btnZoomReset = this.wrapper.querySelector('[data-fits-el="btn-zoom-reset"]');
+        const btnFullscreen = this.wrapper.querySelector('[data-fits-el="btn-fullscreen"]');
         
         btnZoomIn.addEventListener('click', () => this.adjustZoom(1.2));
         btnZoomOut.addEventListener('click', () => this.adjustZoom(0.8));
@@ -158,7 +161,7 @@ class FitsViewer {
         }, { passive: false });
         
         // Metadata Search
-        const searchInput = this.wrapper.querySelector('#fits-search');
+        const searchInput = this.wrapper.querySelector('[data-fits-el="fits-search"]');
         searchInput.addEventListener('input', (e) => {
             this.filterMetadata(e.target.value);
         });
@@ -743,8 +746,8 @@ class FitsViewer {
         }
     }
     
-    setValue(id, value) {
-        const el = this.wrapper.querySelector(`#${id}`);
+    setValue(role, value) {
+        const el = this.wrapper.querySelector(`[data-fits-el="${role}"]`);
         if (el) el.textContent = value;
     }
     
@@ -760,7 +763,7 @@ class FitsViewer {
     }
     
     populateMetadataTable() {
-        const tableBody = this.wrapper.querySelector('#fits-metadata-rows');
+        const tableBody = this.wrapper.querySelector('[data-fits-el="fits-metadata-rows"]');
         tableBody.innerHTML = ''; // Clear loading placeholder
         
         this.headerCards.forEach(card => {
@@ -787,7 +790,7 @@ class FitsViewer {
     }
     
     filterMetadata(query) {
-        const rows = this.wrapper.querySelectorAll('#fits-metadata-rows tr');
+        const rows = this.wrapper.querySelectorAll('[data-fits-el="fits-metadata-rows"] tr');
         const lowerQuery = query.toLowerCase().trim();
         
         rows.forEach(row => {
@@ -804,10 +807,21 @@ class FitsViewer {
     }
 }
 
+window.FitsViewer = FitsViewer;
+
 // Initialize all viewers on the page once DOM is fully loaded
-document.addEventListener('DOMContentLoaded', () => {
+const initFitsViewers = () => {
     const viewers = document.querySelectorAll('.fits-viewer-wrapper');
     viewers.forEach(el => {
+        if (el.dataset.fitsInitialized === 'true') return;
+        el.dataset.fitsInitialized = 'true';
         new FitsViewer(el);
     });
-});
+};
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initFitsViewers);
+} else {
+    initFitsViewers();
+}
+})();

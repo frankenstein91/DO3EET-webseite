@@ -1,9 +1,9 @@
 /*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Referrer-Policy: strict-origin-when-cross-origin
-  X-XSS-Protection: 1; mode=block
-  Content-Security-Policy: script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://ipfs.io https://giscus.app; worker-src 'self' blob:; object-src 'none'; font-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://ipfs.io https://giscus.app; style-src-attr 'self' 'unsafe-inline'; upgrade-insecure-requests;
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://giscus.app; worker-src 'self' blob:; object-src 'none'; font-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://giscus.app; style-src-attr 'self' 'unsafe-inline'; img-src 'self' data: blob: https://do3eet-media.dreamofjapan.de https://ipfs.io https://files.mastodon.social https://waldvogel.family; media-src 'self' https://do3eet-media.dreamofjapan.de https://ipfs.io; frame-src https://giscus.app https://tube.tchncs.de https://www.youtube-nocookie.com; connect-src 'self' https://do3eet-media.dreamofjapan.de https://giscus.app https://cdn.jsdelivr.net; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;
   X-Content-Type-Options: nosniff
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin

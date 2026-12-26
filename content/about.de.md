@@ -30,14 +30,19 @@ Auf manchen Seiten (z. B. Beiträgen über mein ZWO Seestar Smart-Teleskop) komm
 - Es findet **keinerlei Datenübertragung** von Bildinhalten, Metadaten oder persönlichen Einstellungen an mich oder Dritte statt. Sämtliche Anpassungen (Helligkeit, Kontrast, Farbkanäle) geschehen lokal.
 - Der Button zur Weiterleitung an **Stellarium Web** ist ein normaler ausgehender Link. Dem Link werden lediglich die im FITS-Header enthaltenen Metadaten (Objektname, Aufnahmezeitpunkt sowie die GPS-Koordinaten des Aufnahmeorts) als URL-Parameter übergeben, damit Stellarium die korrekte Sternenkonstellation für diesen Moment und Ort simulieren kann.
 
-# Interaktive Blog-Widgets & Umgebungslichtsensor
-In einzelnen Beiträgen (z. B. zur Japanreise) kommen kleine interaktive HTML-/JavaScript-Widgets wie eine animierte Aufzugsanzeige oder eine digitale Steinlaterne zum Einsatz. Auch diese laufen **ausschließlich lokal** in Ihrem Webbrowser:
+# Interaktive Blog-Widgets, WiFi-Datenbank & Umgebungslichtsensor
+In einzelnen Beiträgen (z. B. zur Japanreise) sowie auf der `/wifi/`-Seite kommen kleine interaktive HTML-/JavaScript-Widgets wie eine animierte Aufzugsanzeige, eine digitale Steinlaterne oder der QR-Code- und Konfigurations-Generator für WLAN-Profile zum Einsatz. Auch diese laufen **ausschließlich lokal** in Ihrem Webbrowser:
 - Das Steinlaternen-Widget versucht – sofern Ihr Browser die `AmbientLightSensor`-API unterstützt und Sie dies freigegeben haben – die Umgebungshelligkeit auszulesen, um bei Dunkelheit (unter 50 Lux) die Flamme automatisch einzuschalten.
 - Ist kein Lichtsensor verfügbar oder blockiert, greift das Widget stattdessen lokal auf die Systemuhrzeit Ihres Browsers zurück (Flamme zwischen 20:00 und 07:00 Uhr aktiv).
-- Es werden **keinerlei** Sensorwerte, Helligkeitsdaten oder Uhrzeiten gespeichert, protokolliert oder an mich bzw. Dritte übertragen.
+- Auf der `/wifi/`-Seite werden WLAN-QR-Codes (über eine lokal gehostete `qrcode.min.js`-Bibliothek ohne externes CDN) sowie Linux- (`.nmconnection`) und Apple-Profile (`.mobileconfig`) vollständig lokal im Browser erzeugt.
+- Es werden **keinerlei** Sensorwerte, Helligkeitsdaten, Uhrzeiten oder generierte Profile gespeichert, protokolliert oder an mich bzw. Dritte übertragen.
 
 # HTTP Header
-Zusammenfassend lässt sich sagen, dass diese Header zusammenarbeiten, um ein sichereres Browsing-Erlebnis zu schaffen, indem sie Clickjacking-Angriffe verhindern, die Zugriffsrechte für Geräte kontrollieren, vor XSS-Angriffen schützen und einschränken, von wo die Website Ressourcen laden kann.
+Zusammenfassend lässt sich sagen, dass diese Header zusammenarbeiten, um ein sichereres Browsing-Erlebnis zu schaffen, indem sie verschlüsselte Verbindungen erzwingen, Clickjacking-Angriffe verhindern, die Zugriffsrechte für Geräte kontrollieren, vor XSS-Angriffen schützen und genau einschränken, von wo die Website Ressourcen laden darf.
+
+## Strict-Transport-Security: max-age=31536000; includeSubDomains
+Dieser Header (HSTS – HTTP Strict Transport Security) weist den Browser an, diese Website und ihre Subdomains für ein Jahr (31.536.000 Sekunden) ausschließlich über eine verschlüsselte HTTPS-Verbindung aufzurufen. Selbst wenn ein Link per `http://` angeklickt wird, wechselt der Browser automatisch auf `https://`, bevor überhaupt eine unverschlüsselte Anfrage gesendet wird.
+
 ## X-Frame-Options: DENY
 Diese Kopfzeile teilt dem Browser mit, dass diese Website nicht innerhalb eines Frames auf einer anderen Website geladen werden soll. Dies hilft, Clickjacking-Angriffe zu verhindern, bei denen eine böswillige Website Sie dazu verleitet, auf etwas zu klicken, indem sie die legitime Website in ihren Frame einbietet. Sollten Sie meine Website trotzdem in einem Frame sehen, würde ich mich über eine Meldung freuen. Ausgenommen von dieser Meldebitte ist [Archive.org](https://web.archive.org/).
 
@@ -47,14 +52,18 @@ Dieser Header gibt die Berechtigungsrichtlinie des Browsers für den Zugriff auf
 ## Referrer-Policy: strict-origin-when-cross-origin
 Diese Kopfzeile steuert, wie die von Ihnen besuchte Website auf die Referrer-Informationen zugreifen kann. Die Referrer-Informationen teilen der Website mit, woher Sie kommen (die zuvor besuchte Website). Mit dieser Einstellung wird sichergestellt, dass die Referrer-Informationen nur dann an den Server zurückgesendet werden, wenn Sie die Website vom selben Ursprung aus besuchen. Dies trägt zum Schutz der Privatsphäre der Nutzer bei, indem die Menge der Informationen, die Websites über Ihren Browserverlauf verfolgen können, begrenzt wird. Die Origin, also die Domain bleibt sichtbar.
 
-## X-XSS-Protection: 1; mode=block
-Diese Kopfzeile bezieht sich auf Cross-Site-Scripting (XSS)-Angriffe, bei denen bösartige Skripte in eine Website eingeschleust werden. Mit dieser Einstellung wird der Browser angewiesen, den XSS-Schutz im „Block“-Modus zu aktivieren. Das bedeutet, dass der Browser **versuchen wird**, potenzielle XSS-Angriffe zu erkennen und zu blockieren.
-
 ## Content-Security-Policy
-Dies ist der komplexeste Header und definiert eine Content Security Policy (CSP). Eine CSP schränkt ein, woher der Browser Ressourcen (wie Schriftarten, Stylesheets, Skripte) laden kann. Für das Terminal-Design dieser Seite werden Inline-Skripte (`unsafe-inline`) explizit erlaubt. Zudem sind externe Ressourcen von vertrauenswürdigen Quellen wie `cdnjs.cloudflare.com` (Schriftarten/Icons) und `cdn.jsdelivr.net` (für Skripte und Schriftarten von MathJax) sowie die Nutzung von Web-Workern (`blob:`) erlaubt. Auch Inline-Styles sind für die korrekte Darstellung komplexer Inhalte wie mathematischer Formeln freigegeben. Sämtliche Design-Elemente und Easter-Eggs wurden so optimiert, dass sie reibungslos funktionieren.
+Dies ist der komplexeste Header und definiert eine Content Security Policy (CSP). Eine CSP schränkt genau ein, von welchen Quellen der Browser Ressourcen (wie Skripte, Stylesheets, Schriftarten, Bilder, Medien oder Frames) laden darf. Der veraltete Header `X-XSS-Protection` wird bewusst **nicht** mehr gesendet, da moderne Browser den alten XSS-Auditor entfernt haben und OWASP sowie MDN stattdessen ausdrücklich auf eine restriktive CSP verweisen.
+
+Im Einzelnen gelten folgende Regeln:
+- **Standard & Schutz vor Missbrauch (`default-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'`, `upgrade-insecure-requests`):** Standardmäßig sind nur Ressourcen vom eigenen Ursprung erlaubt; Plugins/Objekte sowie das Einbetten der Seite in fremde Frames sind untersagt, `<base>`-Tags und Formulare sind auf die eigene Domain beschränkt, und unsichere HTTP-Anfragen werden automatisch auf HTTPS aufgewertet.
+- **Skripte & Worker (`script-src`, `worker-src`):** Eigene lokal gehostete Skripte (u. a. FITS-Viewer und der QR-Code-Generator auf `/wifi/`), notwendige Inline-Skripte (`'unsafe-inline'`) für das Terminal-Design und lokale Widgets, `cdn.jsdelivr.net` für MathJax (in exakt gepinnter Version mit Subresource Integrity / SRI-Prüfsumme), `giscus.app` für die Kommentarfunktion sowie Web-Worker über `'self'`/`blob:`.
+- **Styles & Schriftarten (`style-src`, `font-src`):** Eigene Styles/Fonts, Inline-Styles (u. a. für mathematische Formeln), `cdnjs.cloudflare.com` (Icons/Schriftarten), `cdn.jsdelivr.net` (MathJax-Schriftarten) und `giscus.app`.
+- **Bilder & Medien (`img-src`, `media-src`):** Eigene Dateien, `do3eet-media.dreamofjapan.de` (Cloudflare R2 für Fotos/Audio), `https://ipfs.io` (bewusst ausschließlich als Ausweichspeicher für Bilder und Medien freigegeben – ausdrücklich **nicht** für Skripte oder Stylesheets), Profilbilder aus eingebetteten Mastodon-Beiträgen (`files.mastodon.social`, `waldvogel.family`) sowie `data:`/`blob:` für lokal erzeugte QR-Codes und Canvas-Grafiken.
+- **Einbettungen & Verbindungen (`frame-src`, `connect-src`):** Frames sind ausschließlich für `giscus.app` (Kommentare), `tube.tchncs.de` (PeerTube) und `www.youtube-nocookie.com` (YouTube im erweiterten Datenschutzmodus) erlaubt. Datenabrufe (`connect-src`) sind auf `'self'`, `do3eet-media.dreamofjapan.de` (Laden von FITS-Dateien im Browser), `giscus.app` und `cdn.jsdelivr.net` beschränkt.
 
 ### Hinweis zur IP-Übertragung
-Beim Laden von Ressourcen von externen CDNs wie `cdnjs.cloudflare.com` (Fonts/Icons), `cdn.jsdelivr.net` (MathJax) oder `giscus.app` (Kommentare) wird Ihre IP-Adresse an die jeweiligen Anbieter übertragen. Für Nutzer, die dies unterbinden möchten, empfehle ich Browser-Erweiterungen wie **Decentraleyes** oder **LocalCDN**. Diese laden gängige Web-Bibliotheken lokal in den Browser, anstatt sie von externen Servern anzufragen.
+Beim Laden von Ressourcen von externen Diensten wie `cdnjs.cloudflare.com` (Fonts/Icons), `cdn.jsdelivr.net` (MathJax), `giscus.app` (Kommentare) oder – falls Medien darüber bereitgestellt werden – `ipfs.io` wird Ihre IP-Adresse an die jeweiligen Anbieter übertragen. Die QR-Code-Bibliothek auf `/wifi/` wird hingegen lokal von dieser Website ausgeliefert und erzeugt keine Verbindung zu externen CDNs. Für Nutzer, die externe CDN-Aufrufe weiter minimieren möchten, empfehle ich Browser-Erweiterungen wie **Decentraleyes** oder **LocalCDN**, die gängige Web-Bibliotheken lokal im Browser bereitstellen.
 
 ## X-Content-Type-Options: nosniff
 Der HTTP-Header `X-Content-Type-Options: nosniff` ist eine Sicherheitsmaßnahme, die Webserver einsetzen können, um Browser anzuweisen, den deklarierten Content-Type einer Ressource nicht zu "erraten" oder zu ändern.
