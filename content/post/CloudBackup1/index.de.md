@@ -13,7 +13,7 @@ tags = [
 
 Für mein Beispiel nutze ich eine neue frische ArchLinux VM. Mein Ziel ist es eine gute Startanleitung für ein sicheres Backup in die Cloud anzubieten. Natürlich nur nach bestem Wissen und Gewissen und ohne Garantie auf Richtigkeit. 
 <!--more-->
-# Zugriff auf das AUR
+## Zugriff auf das AUR
 Auch wenn der Zugriff auf das AUR[^1] auch ohne zusätliche Programme möglich ist, machen es Hilfsprogramme doch sehr leicht. Ich nutze gern [pikaur](https://github.com/actionless/pikaur), welches in Python geschrieben ist. Die Installation ist sehr leicht und geht mit wenigen Zeilen auf der Komandozeile.
 ```bash
 sudo pacman -Sy --needed base-devel git pyalpm
@@ -28,7 +28,7 @@ cd ..
 rm -rf pikaur
 ```
 
-# Google Drive Zugriff
+## Google Drive Zugriff
 Für de Zugriff auf die Cloud-Umgebung habe ich mich für das Projekt [rclone](https://rclone.org/) entschieden. Eigentlich wollte ich [google-drive-ocamlfuse](https://astrada.github.io/google-drive-ocamlfuse/) nutzen, bin aber bei der Installation immer wieder gescheitert.
 Bei der Installation kommt pikaur gleich das erste Mal richtig zum Einsatz... 
 ```bash
@@ -60,7 +60,7 @@ Where=/home/funker/.backups/googlemount
 Options=rw,_netdev,args2env,vfs-cache-mode=writes,config=/home/funker/.config/rclone/rclone.conf,cache-dir=/home/funker/.backups/.cache-dir/googlemount
 ```
 
-# Dateien verschlüsseln auf Google
+## Dateien verschlüsseln auf Google
 Sensible Daten sollten auf einer Cloud nicht unverschlüsselt abgelgt werden, auch wenn es sich um eine vertrauenswürdige Cloud handelt. Dafür bieten sich Systeme wie gocryptfs, cryfs und Tomb an. Unter ArchLinux ist gocryptfs leicht mit `gocryptfs` instaliert.
 Die Arbeit geht weiter im Ordner `/home/funker/.backups`. Hier legen wir uns noch einen `.config` Ordner an.
 Da wir das Mounting automatesieren wollen, erzeugen wir uns gleich ein Passwortfile und erzeugen den Verschlüsslungscontainer.
@@ -88,10 +88,10 @@ Options=passfile=/home/funker/.backups/.config/fs1.passwd,config=/home/funker/.b
 
 Ab hier kann man sein Backup für den ersten Test mit `systemctl --user start home-funker-.backups-googledecry.mount` anbinden und mit `systemctl --user stop home-funker-.backups-googledecry.mount` wieder trennen.
 
-# Fazit bis hier
+## Fazit bis hier
 Mit diesen Zeilen hat man ein verschlüsseltes Backup auf dem Cloud-Provider Google. Solange der Account nicht gehackt, gelöscht oder beschädigt wird, ist nur die Gefahr das Google Drive auf dem [Google Friedhof](https://gcemetery.co/) landet oder Google den Betrieb ganz einstellt. Beide Probleme sind zwar extremst unwahrscheinlich, aber ich hätte es auch nicht bei Google Cloud Print vermutet.
 
-# zweite Cloud als Spiegel
+## zweite Cloud als Spiegel
 Um auch diese Gefahr zu bannen, lohnt es sich eine zweite Cloud anzubinden. Es würde sich auch eine NAS oder ähnliches lohnen. Im Beispiel machen wir mit einem S3-Speicher weiter. Dafür starte ich mir fix einen MinIO-Server in Docker:
 ```bash
 docker run -p 9000:9000 -p 9001:9001 --name minio -e "MINIO_ROOT_USER=admin" -e "MINIO_ROOT_PASSWORD=toortoor123" quay.io/minio/minio server /data --console-address ":9001"
@@ -122,7 +122,7 @@ Options=rw,_netdev,args2env,vfs-cache-mode=writes,config=/home/funker/.config/rc
 ```
 Damit sollte der Zugriff auf den S3-Bucket kein Problem mehr sein und wir können hier auch mit Sicherheit weiter machen.
 
-# Dateien verschlüsseln auf der zweiten Seite
+## Dateien verschlüsseln auf der zweiten Seite
 Auch hier müssen wir ein Container für die Verschlüsslung einrichten.
 ```bash
 systemctl --user start home-funker-.backups-s3mount.mount
@@ -141,10 +141,10 @@ Where=/home/funker/.backups/s3decry
 Options=passfile=/home/funker/.backups/.config/fs2.passwd,config=/home/funker/.backups/.config/fs2.conf
 ```
 
-# Weiteres Zwischenfazit
+## Weiteres Zwischenfazit
 Mit dieser Umsetzung hat man zwei verschlüsselte Orte für sein Backup. Die Verschlüsslung erfolgt mit unterschiedlichen Passwörtern zu unterschiedlichen Anbietern. Im aktuellen Status, muss man sich aber noch selbst darum kümmern die Daten gleich zu halten.
 
-# Spiegel mit union
+## Spiegel mit union
 Für diesen Schritt erweitern wir die `/home/funker/.config/rclone/rclone.conf` von Hand:
 ```
 [spiegel]
@@ -171,7 +171,7 @@ Options=rw,_netdev,args2env,config=/home/funker/.config/rclone/rclone.conf
 ```
 Den Spiegel kann man jetzt mit `systemctl --user start home-funker-OnlineBackup.mount` nutzen und mit `systemctl --user stop home-funker-OnlineBackup.mount` wieder trennen. Beim Trennen bleiben die autoamtisch gestarteten Mountpunte aktiv, was zwar nicht optimal ist... aber villeicht beim Debug hilft.
 
-# Backup Path
+## Backup Path
 
 ```goat
                    .--------------.
@@ -193,7 +193,7 @@ Den Spiegel kann man jetzt mit `systemctl --user start home-funker-OnlineBackup.
 '------------------'            '----------------------'
 ```
 
-# Schluss
+## Schluss
 Wie immer sind Fragen gern gesehen...
 
 [^1]: Arch User Repository

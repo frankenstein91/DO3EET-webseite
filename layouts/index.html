@@ -1,0 +1,11 @@
+{{ define "main" }}
+    <header class="content__header">
+        <h1>
+            <span class="heading-hashtag" aria-hidden="true">#</span>
+            {{ .Site.Title }}
+        </h1>
+    </header>
+    <div class="content__body">
+        {{ .Content }}
+    </div>
+{{ end }}

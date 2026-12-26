@@ -97,15 +97,23 @@
     }
     .contact-links {
         margin-top: 8px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
     }
-    .contact-links a {
-        font-size: 0.8em;
-        color: #aaa;
+    .contact-links a,
+    .wifi-map-link {
+        font-size: 0.85em;
+        color: #bbb;
         text-decoration: none;
-        margin-right: 12px;
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        min-height: 24px;
+        padding: 2px 4px;
     }
-    .contact-links a:hover { color: #fff; text-decoration: underline; }
+    .contact-links a:hover,
+    .wifi-map-link:hover { color: #fff; text-decoration: underline; }
 
     /* Action Buttons */
     .wifi-actions {
@@ -180,13 +188,13 @@
                     <strong>{{ .description }}</strong><br>
                     {{ if and .latitude .longitude }}
                     <small>
-                        <a href="https://www.openstreetmap.org/?mlat={{.latitude}}&mlon={{.longitude}}#map=18/{{.latitude}}/{{.longitude}}" target="_blank" rel="noopener noreferrer" style="color:#00ff41">
-                            <i class="fa-solid fa-map-location-dot"></i> Karte
+                        <a class="wifi-map-link" href="https://www.openstreetmap.org/?mlat={{.latitude}}&mlon={{.longitude}}#map=18/{{.latitude}}/{{.longitude}}" target="_blank" rel="noopener noreferrer" style="color:#00ff41">
+                            <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Karte
                         </a>
                     </small>
                     <br>
                     {{ end }}
-                    <small style="color: #777;">Added: {{ .created_at | time.Format "02.01.2006" }}</small>
+                    <small style="color: #999;">Added: {{ .created_at | time.Format "02.01.2006" }}</small>
                 </td>
                 <td>
                     <code>{{ .ssid }}</code>
@@ -239,7 +247,7 @@
 <!-- QR Code Modal -->
 <div id="qrModal" class="qr-modal" onclick="this.style.display='none'">
     <div class="qr-content" onclick="event.stopPropagation()">
-        <h3 id="qrTitle" style="margin-top:0; color:#333;">WLAN Scan</h3>
+        <h2 id="qrTitle" style="margin-top:0; color:#333;">WLAN Scan</h2>
         <div id="qrcode" style="display:flex; justify-content:center; margin: 15px 0;"></div>
         <p style="color:#666; font-size:0.9em; margin-bottom:15px;">Scanne dies mit der Kamera-App.</p>
         <button onclick="document.getElementById('qrModal').style.display='none'" style="padding:8px 20px; border:none; background:#333; color:white; border-radius:4px; cursor:pointer;">Schließen</button>

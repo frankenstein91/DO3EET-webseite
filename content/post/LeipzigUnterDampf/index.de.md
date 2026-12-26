@@ -10,7 +10,7 @@ tags = [
 +++
 
 Heute begab ich mich auf eine faszinierende Zeitreise am Leipziger Hauptbahnhof, wo ich die Gelegenheit hatte, nicht nur den Puls der modernen Eisenbahnwelt zu spüren, sondern auch in die Geschichte der Schienenfahrzeuge einzutauchen. Mein Fokus lag dabei auf zwei beeindruckenden historischen Dampflokomotiven und einer E-Lok, die mich mit ihrer majestätischen Präsenz in ihren Bann zogen. Das die erste Dampflok des Tages für den Weihnachtsmann das Reisemittel war, lockte Kinder und Familien aus ganz Sachsen an.
-{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/LeipzigUnterDampf/PXL_20231202_093338657.jpg" alt="" width="800" height="600" >}}
+{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/LeipzigUnterDampf/PXL_20231202_093338657.jpg" alt="Historische Dampflokomotive am Leipziger Hauptbahnhof" width="800" height="600" >}}
 {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/LeipzigUnterDampf/PXL_20231202_100047067_exported_61255.jpg" alt="Dampflok mit Weihnachtsmann" width="800" height="600" >}}
 
 Die beiden Dampfloks, die ich vor die Linse bekam, waren mehr als nur technische Meisterwerke. Sie repräsentieren eine Ära, in der Dampfkraft die Schienen beherrschte und Reisen zu einer romantischen und zugleich abenteuerlichen Erfahrung machte. 

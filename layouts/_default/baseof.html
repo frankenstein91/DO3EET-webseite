@@ -17,11 +17,11 @@
                 {{- partial "header.html" . -}}
             </header>
 
-            <section class="page__body" id="main-content">
+            <main class="page__body" id="main-content">
                 {{- block "main" . }}{{- end }}
-            </section>
+            </main>
 
-            <section class="page__aside">
+            <aside class="page__aside">
                 <div class="aside__about">
                     {{- partial "about.html" . -}}
                 </div>
@@ -29,7 +29,7 @@
                 <div class="aside__content">
                     {{- block "aside" . }}{{- end }}
                 </div>
-            </section>
+            </aside>
 
             <footer class="page__footer">
                 {{- partial "footer.html" . -}}

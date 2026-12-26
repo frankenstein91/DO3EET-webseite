@@ -3,7 +3,7 @@
 <div class="aside__about">
     {{ with .logo }}<span class="about__logo" role="img">{{ . }}</span>&nbsp;{{ end }}
     {{ with .logo_image }}<img class="about__logo" src="{{ . | absURL }}" alt="Logo">{{ end }}
-    <h1 class="about__title"><span class="terminal-prompt" aria-hidden="true"><span class="prompt-user">whoami</span></span></h1>
+    <p class="about__title" aria-hidden="true"><span class="terminal-prompt"><span class="prompt-user">whoami</span></span></p>
     {{ with .description }}<p class="about__description">{{ . | markdownify }}</p>{{ end }}
 </div>
 {{ end }}

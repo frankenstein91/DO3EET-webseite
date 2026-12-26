@@ -1,3 +1,5 @@
+- id: main_menu
+  translation: "Main navigation"
 - id: menu_start
   translation: "Start of main menu:"
 - id: menu_end

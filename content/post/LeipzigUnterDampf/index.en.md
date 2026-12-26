@@ -10,7 +10,7 @@ tags = [
 +++
 
 Today I embarked on a fascinating journey back in time at Leipzig Central Station, where I got to feel not only the pulse of modern rail travel, but also dive straight into railway history. My focus was on two impressive vintage steam locomotives and a classic electric locomotive that captivated me with their majestic presence. The fact that the first steam train of the day happened to be Santa's chosen mode of transport drew children and families from all across Saxony.
-{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/LeipzigUnterDampf/PXL_20231202_093338657.jpg" alt="" width="800" height="600" >}}
+{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/LeipzigUnterDampf/PXL_20231202_093338657.jpg" alt="Historic steam locomotive at Leipzig Central Station" width="800" height="600" >}}
 {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/LeipzigUnterDampf/PXL_20231202_100047067_exported_61255.jpg" alt="Steam locomotive with Santa Claus" width="800" height="600" >}}
 
 The two steam locomotives I caught on camera were far more than technical masterpieces. They represent an era when steam ruled the rails and travel was both romantic and adventurous.

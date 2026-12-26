@@ -1,3 +1,5 @@
+- id: main_menu
+  translation: "Hauptmenü"
 - id: menu_start
   translation: "Hauptmenü der Website start:"
 - id: menu_end

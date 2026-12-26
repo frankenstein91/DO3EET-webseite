@@ -17,7 +17,7 @@ In this guide, I'll walk through a few best practices for using BTRFS. As usual 
 - Compression
 - Troubleshooting, maintenance, backups, and recovery
 
-# LinuxFilesystemHierarchyBasics
+## LinuxFilesystemHierarchyBasics
 The Filesystem Hierarchy Standard (FHS) defines a directory layout for Linux filesystems. It ensures that important files and directories can be found in predictable places, making system administration and day-to-day use much easier. Most developers stick to this convention so they can rely on things being where they expect them.
 
 The VFS[^2] is structured as a tree and doesn't use drive letters like Windows does. Everything starts at the root directory (`/`), from which all other directories branch off.
@@ -27,7 +27,7 @@ The VFS[^2] is structured as a tree and doesn't use drive letters like Windows d
 - **Extensibility:** The FHS can be extended with additional directories and files.
 - **Recommendation:** You don't *have* to follow the hierarchy, though you should expect trouble if you don't.
 
-## Key Directories in the FHS
+### Key Directories in the FHS
 
 * `/bin`: Contains executable binaries available to all users.
 * `/boot`: Contains the system's boot files, and on modern systems EFI stubs as well. Usually formatted as FAT32.
@@ -47,7 +47,7 @@ The VFS[^2] is structured as a tree and doesn't use drive letters like Windows d
 * `/usr`: Contains most program files and libraries.
 * `/var`: Contains variable data, such as log files and databases.
 
-# Partitioned vs. Partitionless
+## Partitioned vs. Partitionless
 One feature of BTRFS I find particularly interesting is running it in partitionless mode. Here, the block device isn't carved up into partitions at all; instead, the filesystem is written straight onto the raw device. That means no GPT and no MBR.
 You do trade away compatibility with some older systems and software, but in return you get more efficient space usage and greater flexibility. Especially in virtualized environments where a virtual disk can easily be grown, you don't have to shuffle partitions around just to expand a volume.
 
@@ -65,7 +65,7 @@ mkfs.btrfs --csum xxhash /dev/sdx
 ```
 So you can save yourself a few lines whenever you want to use the whole disk and don't need a small separate partition for booting.
 
-# Subvolume Layout
+## Subvolume Layout
 Another feature I rely on heavily across my systems is subvolumes. They let you split a single BTRFS filesystem into many logical units that still share the same pool of storage. To users and applications, subvolumes look just like regular folders or mount points (you can mount individual subvolumes at different locations in the VFS).
 
 Just like with the Linux filesystem hierarchy, there are only conventions here for how to organize your BTRFS layout. As far as I know, aside from pure "chaos," two main camps have emerged: on one side the `@` naming convention, and on the other (my camp) the `__` (double underscore) layout. So here's how I structure my BTRFS drive, along with the commands to get there.
@@ -104,7 +104,7 @@ In the end, a layout like this might look something like:
 ```
 Since snapshots are no substitute for backups... on to the next point...
 
-# Troubleshooting & Maintenance
+## Troubleshooting & Maintenance
 Because BTRFS also stores checksums in its metadata, you can spot hardware errors quickly, easily, and still too late (unless you're using BTRFS's RAID features). Notice in my examples I switched the checksum from 32-bit CRC32C to 64-bit xxhash, which drastically lowers the odds of hash collisions.
 
 Our filesystem of choice exposes error counters for monitoring via `btrfs device stats /run/btrfs-sdx/`. Like in my example below, these should all be 0—otherwise you've got trouble.
@@ -137,7 +137,7 @@ Rate:             2.36GiB/s
 Error summary:    no errors found
 ```
 
-## RAID
+### RAID
 BTRFS splits data into 3 containers:
 1. Data
 2. Metadata
@@ -164,7 +164,7 @@ btrfs balance start -dconvert=raid1 -mconvert=raid1 /run/btrfs-sdx/
 
 Still, RAID won't protect you against ransomware...
 
-## BTRFS Backup
+### BTRFS Backup
 For backups the BTRFS way, make sure both your source system and your backup target use BTRFS filesystems—otherwise it simply won't work.
 
 It's also crucial to create a snapshot first before backing up, ensuring you're copying a consistent state. Once the backup finishes successfully, you can delete that snapshot.

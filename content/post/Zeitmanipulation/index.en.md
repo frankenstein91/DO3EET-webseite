@@ -21,33 +21,33 @@ Time is also relevant to me on vacation. On the one hand, to avoid missing the t
 
 And in my professional life, NTP time is important for server administration. Here, it is a constant requirement that the servers are in sync with a central time server, ensuring that their times are consistent.
 
-# Why is NTP so important?
+## Why is NTP so important?
 Well, servers perform countless tasks: they log every step in log files, save data in databases, and communicate with each other. If the time on these systems doesn't match, it creates utter chaos. Timestamps in log files become inconsistent, which turns troubleshooting into a guessing game. Imagine an error occurs, and you're trying to figure out what happened from the logs. Conflicting timestamps make it impossible to trace the sequence of events.  
 Accurate time is also crucial for the smooth operation of your applications. Many processes, such as database replication or file synchronization, rely on a consistent time base. Time discrepancies here can lead to data loss or malfunctions. When it comes to security, accurate time is even more critical. The analysis of security incidents, the validity of certificates, and the synchronization of security tokens—all of these depend on precise timekeeping.
 
-# Why is accurate time important for GPS?
+## Why is accurate time important for GPS?
 We use GPS (Global Positioning System) almost daily—whether in our cars, on our smartphones, or on our smartwatches. At its core, GPS is based on a simple physical principle: `Distance = Speed × Time`. The GPS system consists of a network of satellites orbiting the Earth. Each of these satellites continuously transmits signals. These signals contain information about the satellite's position and, crucially, the **exact** time at which the signal was sent.  
 Your GPS receiver reads these signals from multiple satellites simultaneously. It compares the transmission time encoded in the signal with the time it receives the signal. From this difference, it can calculate how long the signal was traveling. Since we are talking about the speed of light, these time differences are minuscule.
 
 Precise positioning with GPS is therefore inextricably linked with extremely accurate time measurement. It is the ability to measure and process time intervals in the nanosecond range that allows us to determine our location so precisely.
 
-# What Kinds of Attacks Are There?
-## GPS
+## What Kinds of Attacks Are There?
+### GPS
 Precisely because accurate time is so fundamental to GPS, it's also an attractive target for attackers. The disruption or manipulation of these time signals can have significant consequences.
 
 Jamming... This is the simplest and probably most common form of interference. An attacker uses a transmitter to broadcast strong noise or disruptive signals on GPS frequencies. The receiver loses satellite contact and can no longer determine its position or the accurate time. This constitutes a Denial of Service (DoS) attack.
 
 GPS Spoofing, however, is particularly nasty... This is a much more sophisticated method of attack on the GPS signal. Instead of just blocking the signals, the attacker broadcasts counterfeit GPS signals. These signals imitate real satellite signals but contain false information—specifically, an incorrect time and/or incorrect satellite positions. The receiver then calculates a wrong position and/or an incorrect time without realizing it. The system believes it is somewhere else or that it is a different time. This can cause ships and aircraft to go off course, lead to drones being misdirected into incorrect areas, or disrupt time-critical systems.
 
-## NTP
+### NTP
 As with any IT system, Denial of Service attacks are commonplace for NTP servers and are nothing new. Therefore, systems usually use multiple servers or even entire server pools to determine the current time. What's particularly insidious about NTP servers is that, if misconfigured, they can also be exploited for DDoS amplification attacks.
 
 But just as with GPS, there are also attackers who intercept NTP packets and alter the timestamps within them. The client then calculates an incorrect time based on this manipulated data.
 
-# My Attempt to Detect Attacks...
+## My Attempt to Detect Attacks...
 My idea is to detect a potential attack on one of these signals by monitoring its drift relative to the other signal. Of course, this requires a lot of data to differentiate the normal drift fluctuations for a specific location and internet connection from an actual attack. But I've already made a start, and I don't want to hide it.
 
-## GUI
+### GUI
 {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/Zeitmanipulation/1.jpg" alt="Die GUI" width="1024" height="1024" >}}
 At the very top, the current time is displayed, sourced directly from a GPS receiver. Below that, the tool lists the times it has received from various NTP (Network Time Protocol) servers. Further down, the difference between the GPS time and the time from each individual NTP server is calculated and displayed in milliseconds (ms). A small amount of drift is normal and is caused by network latency and system processing speeds.
 ```html
@@ -173,7 +173,7 @@ At the very top, the current time is displayed, sourced directly from a GPS rece
 ```
 This code talks to the flask backend.
 
-## Backend
+### Backend
 My backend is written in Python. It's my favorite for just about everything, though I can imagine there might be better languages for this specific project. Normally, I would have used Python's `argparse` module to handle configuration. For this blog post, however, I decided against it for the sake of clarity and to make the code easier to follow. This is also my first script using `asyncio`.
 
 ```python
@@ -457,7 +457,7 @@ if __name__ == "__main__":
     # Starte die Flask-App
     app.run(debug=True, host="0.0.0.0")
 ```
-### Reading GPS Data
+#### Reading GPS Data
 The `get_gps_time` function reads data from a serial port, extracts time information from a GPS data sentence in NMEA format, and converts it into a `datetime` object. It is designed to work with GPS modules that transmit data via serial communication. The function uses global variables like `latest_gps_time` and `gps_serial` to manage the most recently captured timestamp and the serial connection.
 
 Initially, the function checks if the serial connection (`gps_serial`) is already initialized. If not, it attempts to establish a connection using the parameters defined in the `serial_port`, `baud_rate`, and `timeout` variables. If an error occurs during initialization, an error message is logged, and the function returns `None`.
@@ -468,13 +468,13 @@ If an error occurs during processing, such as an invalid time format (`ValueErro
 
 Also very important: this function will not work if `gpsd` is running. This tool changes the output of the GPS receiver to a different format, which this script is not designed to parse.
 
-### Fetching NTP Time
+#### Fetching NTP Time
 The `get_ntp_time` function is built to communicate with NTP servers using the appropriate Python libraries. For my tool, I didn't want to rely on the system time and system configuration; I hope that wasn't a mistake. Since ready-made libraries for NTP already exist, this section of the code is naturally much shorter than the GPS section.
 
-### Database
+#### Database
 TinyFlux is an open-source database library designed specifically for storing and querying time-series data in Python. You can think of it as a greatly simplified, file-based alternative to larger time-series databases like InfluxDB. Instead of a complex server, TinyFlux stores its data in a single file, typically in JSON format. This significantly simplifies setup and management, especially for smaller projects or local applications.
 
-## Future Ideas...
+### Future Ideas...
 I would like to network this script... By that, I mean creating a central database for the time drift. Perhaps it would also be possible in the future to integrate this tool into the honeypot from Deutsche Telekom Security GmbH. This attack monitoring solution is already openly available on [GitHub](https://github.com/telekom-security/tpotce).
 
 Another idea for such a solution would be a distributed database, similar to the Yacy search engine or other P2P services.

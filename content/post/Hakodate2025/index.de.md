@@ -14,7 +14,7 @@ Bekannt ist Hakodate in Reiseführern vor allem für seinen spektakulären Nacht
 
 Wer mich und meine bisherigen Reiseberichte kennt, weiß, dass ich Bussen eher abgeneigt bin – sei es wegen der oft unübersichtlichen Fahrpläne oder des engen Fahrkomforts. Umso erfrischender ist es, dass hier die historische Straßenbahn ("Shiden") nicht nur als Touristenattraktion dient, sondern das Rückgrat des städtischen Nahverkehrs bildet. Das Rattern der Räder auf den Schienen, die solide Mechanik der teils sehr alten Wagen und die klare Linienführung machen die Fortbewegung hier zum reinen Vergnügen. Man steigt ein, genießt die Fahrt durch die Hafenstadt und kommt entspannt an fast allen relevanten Zielen an.
 
-# Die Festung Goryōkaku
+## Die Festung Goryōkaku
 
 Erreichbar ist diese beeindruckende Anlage ganz entspannt mit der besagten Tram. Schon beim Aussteigen und dem kurzen Fußweg zum Park merkt man die historische Bedeutung und die schiere Dimension des Ortes. Es handelt sich um Japans erste im westlichen Stil erbaute Festung, angelegt in einer perfekten, fünfzackigen Sternform. Für jemanden, der Symmetrie und durchdachte Ingenieurskunst zu schätzen weiß, ist dieser Ort faszinierend.
 
@@ -29,7 +29,7 @@ Dass man in Japan auch an historischen Orten den Blick für das Wesentliche – 
 
 {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/Hakodate2025/PXL_20251218_013741693.jpg" alt="Toilette in der Burg" width="1400" height="1400" >}}
 
-# Motomachi und die Hänge
+## Motomachi und die Hänge
 
 Ein weiteres Ziel, das sich hervorragend zu Fuß erschließen lässt, ist das Motomachi-Viertel am Fuße des Berges Hakodate. Dieser Stadtteil ist berühmt für seine Topografie. Charakteristisch sind hier die steilen, schnurgeraden Straßen ("Zaka"), die vom Berg direkt hinunter zum Hafenbecken führen. Der Aufstieg ist durchaus sportlich und ersetzt problemlos das Beintraining im Fitnessstudio, wird aber mit jedem Höhenmeter durch tollere Ausblicke auf die Bucht und die vor Anker liegenden Schiffe belohnt.
 
@@ -42,7 +42,7 @@ Hier findet man einen architektonisch extrem spannenden Mix, der die Geschichte 
 {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/Hakodate2025/PXL_20251219_030706759.jpg" alt="Russisch-orthodoxe Kirche" width="1400" height="1400" >}}
 
 
-# Mount Hakodate
+## Mount Hakodate
 
 Natürlich darf der klassische Aussichtspunkt einer jeden Hakodate-Reise nicht fehlen. Doch statt sich in einen vollen, schwankenden Touristenbus zu quetschen und die Serpentinen hochzuquälen, führt eine technisch weitaus elegantere Seilbahn (Ropeway) direkt zum Gipfel. Die Fahrt selbst bietet schon einen Vorgeschmack auf das Panorama.
 
@@ -64,7 +64,7 @@ Kulinarisch kam ich in Hakodate übrigens voll auf meine Kosten, was in Japan ni
 
 Wer steckt eigentlich hinter diesem Namen? Carl Raymon (eigentlich Karl Weidel Raymon) war ein Fleischermeister aus dem damaligen Böhmen, den es auf seinen Wanderjahren nach Hakodate verschlug. Er gilt als der Vater der authentischen Wurst- und Schinkenherstellung in Hokkaido. Trotz widriger Umstände während der Kriegsjahre blieb er – der Liebe zu seiner japanischen Frau wegen – im Land und perfektionierte sein Handwerk. Dass man hier am anderen Ende der Welt in ein knackiges Würstchen beißt, das nach deutscher Reinheitstradition gefertigt wurde, ist schon ein surrealer, aber großartiger Moment.
 
-# QSL?
+## QSL?
 
 Jetzt seid ihr dran: Seid ihr auch "Team Schiene" und bevorzugt alles, was auf Gleisen fährt, oder stört euch das Busfahren weniger als mich? Habt ihr vielleicht noch Geheimtipps für andere Ecken in Japan, die man komplett ohne Bus erkunden kann? Und: Wurdet ihr im Urlaub auch schon mal im denkbar ungünstigsten Moment von Technik-Updates oder leeren Akkus "überrascht"?
 

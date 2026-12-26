@@ -21,11 +21,11 @@ SSTV steht für "Slow Scan Television" und ist eine Betriebsart im Amateurfunk, 
 Und genau bei zwei solchen kosmischen Foto-Sessions war ich live dabei – quasi als Paparazzo für interstellare Schnappschüsse! Man sitzt also mit gespitzten Ohren (und Antennen) da und lauscht dem Äther, während über einem in 400 km Höhe ein tonnenschweres High-Tech-Labor mit Astronauten an Bord vorbeirauscht und... nun ja... Bildchen sendet. Klingt erstmal unspektakulär? Von wegen!  
 Stellt euch vor: Da kommt dieses charakteristische Piepsen und Fiepen aus dem Lautsprecher – die geheime Sprache der Bilder aus dem All. Man hofft, dass der eigene Empfänger und die Software mitspielen und nicht gerade dann der Nachbar den Rasenmäher anwirft oder eine kosmische Kuh die Übertragung stört. Jeder erfolgreich dekodierte Pixel ist ein kleiner Sieg!
 
-# Ein Hoch auf die Raumfahrtpioniere
+## Ein Hoch auf die Raumfahrtpioniere
 Das erste Diplom, das ich mir auf diese Weise "geangelt" habe, kam anlässlich des **Internationalen Tags der menschlichen Raumfahrt**. Und wer könnte da passender sein als der erste Mensch im All, Juri Gagarin? Sein Konterfei, zusammen mit seiner Wostok-1-Kapsel, prangt nun auf diesem Diplom. Die übertragenen Bilder zeigten verschiedene Meilensteine der bemannten Raumfahrt.
 {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/ISS_SSTV/PD120_20250415_094901.png" alt="SSTV: Internationale Tag der menschlichen Raumfahrt" width="800" height="800" >}}
 
-# Friedensbotschaft aus dem Orbit
+## Friedensbotschaft aus dem Orbit
 Kurz darauf, oder besser gesagt, beim nächsten großen Anlass, gab es dann das zweite Diplom. Dieses Mal ging es um ein ernsteres, aber umso wichtigeres Thema: den **80. Jahrestag des Endes des Zweiten Weltkriegs**. Die ISS selbst, ein Symbol für internationale Zusammenarbeit und Freundschaft, zierte dieses spezielle Diplom. Ein starkes Zeichen, das da von oben gesendet wurde und das man hier unten mit etwas Geduld und Technik einfangen konnte. Da wird einem schon bewusst, dass Amateurfunk mehr ist als nur "*Hallo hier, hallo da*".
 {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/ISS_SSTV/PD120_20250511_201722.png" alt="SSTV: 80. Jahrestag des Endes des Zweiten Weltkriegs" width="800" height="800" >}}
 

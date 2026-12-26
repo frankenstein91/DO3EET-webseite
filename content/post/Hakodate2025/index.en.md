@@ -14,7 +14,7 @@ In travel guides, Hakodate is mostly famous for its spectacular night view and w
 
 Anyone who knows me and my previous trip reports knows that I'm not exactly a fan of buses—whether it's the often confusing timetables or the cramped ride. Which made it all the more refreshing that here, the historic streetcar ("Shiden") isn't just a tourist gimmick, but the actual backbone of local public transit. The clatter of the wheels on the rails, the solid mechanics of the sometimes very old cars, and the clear route layout turn getting around into pure joy. You hop on, enjoy the ride through the port city, and arrive relaxed at almost every spot that matters.
 
-# Fort Goryōkaku
+## Fort Goryōkaku
 
 Getting to this impressive site is a breeze on said tram. Even as you step off and take the short walk into the park, you immediately feel the historical weight and sheer scale of the place. It is Japan's first Western-style fort, laid out in a perfect five-pointed star. For anyone who appreciates symmetry and well-thought-out engineering, this place is fascinating.
 
@@ -29,7 +29,7 @@ That Japan never loses sight of the essentials—or the quirky details—even in
 
 {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/Hakodate2025/PXL_20251218_013741693.jpg" alt="Restroom at the fort" width="1400" height="1400" >}}
 
-# Motomachi and the Slopes
+## Motomachi and the Slopes
 
 Another area that's fantastic to explore on foot is the Motomachi district at the foot of Mount Hakodate. This neighborhood is famous for its topography. Its signature feature are the steep, arrow-straight streets ("zaka") running straight down from the mountain to the harbor basin. The climb is quite the workout and easily replaces leg day at the gym, but every meter of elevation rewards you with even better views of the bay and the ships anchored below.
 
@@ -42,7 +42,7 @@ Here you'll find an architecturally fascinating mash-up that reflects Hakodate's
 {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/Hakodate2025/PXL_20251219_030706759.jpg" alt="Russian Orthodox church" width="1400" height="1400" >}}
 
 
-# Mount Hakodate
+## Mount Hakodate
 
 Of course, no trip to Hakodate is complete without its classic lookout point. Instead of squeezing into a packed, swaying tour bus to suffer up the switchbacks, though, a far more technically elegant ropeway carries you straight to the summit. The ride itself already gives you a taste of the panorama to come.
 
@@ -64,7 +64,7 @@ Food-wise, by the way, Hakodate was an absolute win—which isn't always a given
 
 Who's actually behind that name? Carl Raymon (born Karl Weidel Raymon) was a master butcher from what was then Bohemia, whose journeyman years brought him all the way to Hakodate. He is regarded as the father of authentic sausage and ham making in Hokkaido. Despite tough times during the war years, he stayed in the country—for love of his Japanese wife—and perfected his craft. Biting into a snappy sausage made according to German purity traditions on the opposite side of the globe is a surreal, yet wonderful moment.
 
-# QSL?
+## QSL?
 
 Now over to you: are you also "Team Rail" and prefer anything that runs on tracks, or do buses bother you less than they bother me? Maybe you even have insider tips for other corners of Japan you can explore completely bus-free? And have you ever been "surprised" on vacation by a tech update or a dead battery at the worst possible moment?
 

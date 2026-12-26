@@ -20,7 +20,7 @@ Rund um den Oberen Bahnhof in Grimma soll sich Großes tun: Unter dem Titel „E
 Doch während farbenfrohe Schaubilder eine heile Welt aus Grünzügen, Flanierbereichen und modernen Gebäuden versprechen, fällt ein Detail sofort ins Auge: Die Stadt Grimma hat für diesen Beitrag die Kommentarfunktion auf Facebook vollständig abgeschaltet. Ein bezeichnender Schritt, der wenig Interesse an Bürgerbeteiligung und konstruktiver Diskussion erkennen lässt. Wer die Pläne genauer analysiert, versteht schnell, warum man kritische Nachfragen lieber im Keim ersticken wollte: Hinter der hübschen Fassade verbirgt sich eine verkehrspolitische Fehlplanung, die an den realen Bedürfnissen der Menschen in und um Grimma meilenweit vorbeigeht.
 <!--more-->
 
-### Die Realität im ländlichen Raum: Ohne P+R stirbt der Umstieg auf die Schiene
+## Die Realität im ländlichen Raum: Ohne P+R stirbt der Umstieg auf die Schiene
 
 Der gravierendste Kritikpunkt an den veröffentlichten Entwürfen betrifft das Thema Parken und Pendeln: Betrachtet man die städtische Gesamtübersicht des Planungsgebiets, stellt man fest, dass die ohnehin knappen Parkflächen am Oberen Bahnhof Grimma künftig durch Baukörper, Grünflächen und Platzgestaltungen überbaut oder verdrängt werden sollen. 
 
@@ -32,13 +32,13 @@ Wenn diese Park-and-Ride-Möglichkeiten (P+R) am Bahnhof ersatzlos verschwinden,
 1. **Verkehrsverlagerung in Wohngebiete und auf Kundenparkplätze:** Pendler werden gezwungen, auf die umliegenden Anwohnerstraßen auszuweichen und dort die Wohnviertel zuzuparken. Bereits heute zeigt sich die Problematik darin, dass die Parkplätze nahegelegener Supermärkte zweckentfremdet werden – ein Konflikt, der sich drastisch verschärfen wird.
 2. **Rückkehr auf die Straße:** Wer morgens erst 20 Minuten vergeblich nach einer Parkmöglichkeit suchen muss, lässt den Zug künftig ganz links liegen. Anstatt die Verkehrswende zu fördern, vertreibt dieses Konzept Umsteigewillige direkt zurück ins Auto für die gesamte Pendelstrecke über die A14 oder B107 nach Leipzig.
 
-### Bahnanschluss mit Vorgeschichte: Wenn Gleise in der Planung zur Straße werden
+## Bahnanschluss mit Vorgeschichte: Wenn Gleise in der Planung zur Straße werden
 
 Auch ein Blick auf die Verkehrsanbindung auf der Schiene zeigt die Diskrepanz zwischen politischer Selbstdarstellung und tatsächlichem Fahrgastnutzen. Schon die Einbindung der Strecke nach Leipzig in das dortige S-Bahn-Netz unter dem ehemaligen Oberbürgermeister Matthias Berger stieß seinerzeit bei vielen regelmäßigen Pendlern auf berechtigte Skepsis: Statt einer schnellen, direkten Verbindung zum Leipziger Hauptbahnhof bedeutete die Führung durch den City-Tunnel eine Haltestellenflut mit spürbar längeren Fahrzeiten. Gleichzeitig geriet die Verbindung in Richtung Döbeln ins Hintertreffen – Grimma wurde verkehrlich zum Anhängsel und Endpunkt eines Vorortnetzes degradiert, statt als leistungsfähiger Bahnknoten im ländlichen Raum gestärkt zu werden.
 
 Dass die Wertschätzung für die Schiene in den Planungsstuben offenbar gering ist, spiegelt sich bezeichnenderweise auch in den offiziellen Übersichtsplänen der Stadt wider: Dort, wo eigentlich die Gleistrasse am Oberen Bahnhof entlangführt, wirkt die Verkehrsachse in der Darstellung wie eine asphaltierte Straße. Ob dies nun schlichter planerischer Nachlässigkeit geschuldet ist oder symbolisch für die Prioritätensetzung steht: Ein Bahnhofsquartier zu entwickeln und dabei ausgerechnet die Schienenanbindung optisch wegzubügeln, entbehrt nicht einer gewissen Ironie.
 
-### Persönlicher Erfahrungsbericht: Vom Pendlerfrust zum eGolf
+## Persönlicher Erfahrungsbericht: Vom Pendlerfrust zum eGolf
 
 Dass Fahrgäste der Schiene den Rücken kehren, ist kein theoretisches Gedankenspiel, sondern gelebte Praxis. Ich selbst bin seit 2019 kaum noch mit dem Zug auf dieser Strecke gefahren – schlichtweg deshalb, weil die dauerhafte Unzuverlässigkeit und die mangelhafte Servicequalität der Mitteldeutschen Regiobahn (MRB) Pendeln zum täglichen Glücksspiel machten. Die logische Konsequenz war damals die Anschaffung eines VW eGolf, um wieder verlässlich an mein Ziel zu kommen.
 
@@ -50,13 +50,13 @@ Warum ich diesen Beitrag dennoch schreibe? Weil es hier nicht um mein individuel
 
 Mein Weg illustriert genau die schleichende Entfremdung, die droht: Wenn das Bahnangebot schwächelt und die Verbindung unattraktiv ist, weichen die Menschen gezwungenermaßen aufs Auto aus. Wenn die Stadtverwaltung ihnen nun im Rahmen ihrer Quartiersplanung auch noch die Parkmöglichkeiten am Oberen Bahnhof nimmt, kappt sie mutwillig das letzte Bindeglied für einen intermodalen Verkehr. Wer sein Fahrzeug nicht einmal mehr abstellen kann, um die Bahn zu erreichen, wird dauerhaft auf Bundesstraße und Autobahn zementiert.
 
-### Wilbers-Gelände und Vorplatz: Schöne Worte ersetzen keine Infrastruktur
+## Wilbers-Gelände und Vorplatz: Schöne Worte ersetzen keine Infrastruktur
 
 Dass das Umfeld des Bahnhofs Aufwertung verdient, steht außer Frage. Auch die Verlegung und Neuordnung des Busverkehrs auf dem ehemaligen Wilbers-Gelände ist im Ansatz ein sinnvoller Schritt, um Bus- und Bahnverkehr räumlich besser zu verknüpfen. Doch ein moderner Mobilitätsknotenpunkt („Intermodaler Knoten“) funktioniert nur als Gesamtsystem. Ein neuer Busbahnhof nützt den Bewohnern der umliegenden Dörfer wenig, wenn die Busse schlicht nicht in der Frequenz fahren, die für Berufspendler nötig wäre. Wer den Busverkehr stärken will, darf nicht zeitgleich den Zubringerverkehr per Pkw kappen.
 
 Wenn Stadtverwaltung und die planende STEG Stadtentwicklung GmbH Millionen an Fördergeldern in die Hand nehmen, muss am Ende ein echter Mehrwert für die Bürgerschaft und die Pendler herauskommen – und nicht bloß eine architektonische Kulisse, die im Alltag praktische Hürden schafft.
 
-### Vor der nächsten Megabaustelle: Erst die alten Hausaufgaben erledigen
+## Vor der nächsten Megabaustelle: Erst die alten Hausaufgaben erledigen
 
 Dass man im Grimmaer Rathaus dazu neigt, Großprojekte mit glanzvollen Versprechungen zu starten, sich dann aber jahrelang in der Realität zu verheddern, ist leider kein Einzelfall. Man muss nur auf das noch immer unvollendete Großprojekt der Stadt blicken: den [städtischen Glasfaserausbau](https://www.grimma.de/portal/seiten/glasfaserausbau-900000204-27290.html). 
 
@@ -64,7 +64,7 @@ Als eigenständiges Betreibermodell mit viel Getöse und Millionen an Fördermit
 
 Bevor die Stadt nun die nächste gigantische Baustelle am Bahnhofsquartier aufreißt und Millionen in Prestigeprojekte pumpt, sollte man erst einmal beweisen, dass man laufende Infrastrukturvorhaben sauber und verlässlich ins Ziel bringen kann. Grimma braucht keine neuen Dauerbaustellen und hübschen Luftschlösser, während grundlegende Infrastrukturprojekte der Daseinsvorsorge seit Jahren hinter den Zeitplänen herhinken.
 
-### Fazit: Wir sehen genau hin
+## Fazit: Wir sehen genau hin
 
 Das Abschalten der Kommentarfunktion auf den städtischen Social-Media-Kanälen mag für die Verantwortlichen im Rathaus bequem sein, um sich unbequemen Fragen nicht stellen zu müssen. Ein zukunftsfähiges Stadtentwicklungskonzept schafft man so jedoch nicht.
 

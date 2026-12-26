@@ -19,7 +19,7 @@ Heute habe ich es geschafft! Nach 3 Versuchen habe ich heute mit meinem Kenwood 
 
 Gern möchte ich meine Einstellungen für eine erfolgreiche Verbindung mit euch teilen. Für den Up- und Downlink nutzt die Uluslararası Uzay İstasyonu 145.825MHz. Ich habe die Frequenz im Kanal B meines Handfunkgerätes genutzt, da es mir fähiger vorkommt als Kanal A. Wie üblich für APRS auf FM gesetzt und 1200 Baud, Kenwood nennt es APRS12. Der APRS-Path ist für die ISS (und auch andere Satelliten) ARISS. Den Status Text kann man frei wählen. Und dann habe ich mir noch einen freien Platz in der Natur gesucht und zur reinen Sicherheit mein Handy in den Flugmodus versetzt, was bei den unterschiedlichen Frequenzen sicher nicht nötig wäre... aber gab es gutes Gefühl.
 
-{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/APRSKontaktZurISS1/PANO.jpg" alt="" width="1400" height="1400" >}}
+{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/APRSKontaktZurISS1/PANO.jpg" alt="Panorama des freien Standorts in der Natur für den ISS-APRS-Kontakt" width="1400" height="1400" >}}
 
 Mit diesen Einstellungen habe ich nun ca. 10 Minuten auf die 国际空间站 gewartet. Und dann kamen schon die ersten APRS Pakete aus dem Weltall auf meinen Bildschrim... Das war auch für mich das Zeichen zu senden, um Kollisionen bestmöglich zu vermeiden mit DCD Sense auf Detect Data. Damit wartet das Gerät nach dem Drücken der BCN-Taste, bis es keine Datenpakete sieht und drückt dann das Paket raus. So hatte ich schon schnell mein Erfolgserlebnis. Ich habe die Weiterleitung meines Paketes durch den Repeater auf der Estación Espacial Internacional in meinem Display gesehen.
 

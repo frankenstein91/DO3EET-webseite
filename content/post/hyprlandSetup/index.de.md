@@ -11,24 +11,24 @@ tags = [
 Seit vielen Jahren nutzt Linux den X11-Server für die grafische Ausgabe, seit einiger Zeit gibt es aber Wayland als Alternative.
 Wayland ist moderner geschrieben und bietet mit einigen Applikationen vorteile, nur leider gab es bis jetzt keine Desktop Environments die mir auf Wayland gefallen haben. Mein Favorit Cinnamon baut seit einigen Wochen an einer Wayland-Version, doch leider ist diese ziemlich unnutzbar. Bei Cinnamon-Wayland kann man zum Beispiel das Keyboardlayout noch nicht anpassen und es ist auf ENG-US festeingestellt. Nun habe ich aber Hyprland gefunden und will es auf meinem Framework-Notebook installieren. Diesen Artikel schreibe ich in Parallelität zur Installation. Ich hoffe er wird Zukunftsfrank helfen diese Installation erneut durchzuführen und auch anderen Lesern einen Einblick geben
 
-# Installation
+## Installation
 Wie immer gehe ich von meinem default System aus. Dabei nutze ich ArchLinux und pikaur. Wer pikaur nicht kennt, es ist ein Paketmanager für das ArchLinux AUR.
 ```bash
 pikaur -Sy hyprland xdg-desktop-portal-hyprland qt5-wayland qt6-wayland swaync nwg-panel nwg-menu nwg-shell-config swww
 ```
 Damit sollte Hyprland und alle Abhänigkeiten installiert werden.
 
-# Konfig
-## Monitor
+## Konfig
+### Monitor
 ```
 monitor=eDP-1,preferred,auto,1.333
 monitor=,preferred,auto,auto
 ```
-## Keyboard
+### Keyboard
 Die Konfig läuft in der Datei `~/.config/hypr/hyprland.conf`.
 Wichtig das Keyboardlayout zu `kb_layout = de` ändern.
 
-### Keybinds
+#### Keybinds
 ```
 bind = $mainMod, T, exec, $terminal
 bind = $mainMod ALT, 1, focusworkspaceoncurrentmonitor, 1
@@ -43,7 +43,7 @@ bind = $mainMod ALT, 9, focusworkspaceoncurrentmonitor, 9
 bind = $mainMod ALT, 0, focusworkspaceoncurrentmonitor, 10
 ```
 
-## Anwendungen
+### Anwendungen
 ```
 $terminal = tilix
 $fileManager = nemo
@@ -59,7 +59,7 @@ exec-once=nm-applet
 exec-once=blueberry-tray
 ```
 
-# Waydroid
+## Waydroid
 ```bash
 pikaur -S binder_linux-dkms waydroid
 ```
@@ -79,7 +79,7 @@ waydroid session start
 ```
 and `waydroid app install F-Droid.apk`.
 
-# offene Punkte
+## offene Punkte
 - Notebookdeckel Aktion
 - blueberry-tray wird nicht angezeigt
 - Wenn das Display die Auflösung ändert, bleibt es schwarz

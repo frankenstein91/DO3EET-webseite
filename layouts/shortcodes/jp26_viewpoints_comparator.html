@@ -138,7 +138,7 @@
             <span class="jp26-tag">{{ $vp.regionLabel }}</span>
             <span class="jp26-tag jp26-tag--type">{{ $vp.typeLabel }}</span>
           </div>
-          <h3 class="jp26-vp-title">{{ $vp.name }}</h3>
+          <h2 class="jp26-vp-title">{{ $vp.name }}</h2>
           <div class="jp26-vp-city">{{ $vp.city }}</div>
           {{- if $vp.gps }}
           <div class="jp26-gps-marker">📡 Smartphone-GPS: ~{{ $vp.gps }} m</div>
@@ -248,7 +248,7 @@
           </table>
         </div>
 
-        <h3 style="margin-top:1.1rem;">Nicht bestiegene / geschlossene Landmarken</h3>
+        <h2 style="margin-top:1.1rem;">Nicht bestiegene / geschlossene Landmarken</h2>
         <ul>
           {{- range $excluded }}
           <li><strong>{{ .name }}</strong> ({{ .height }}): {{ .reason }}</li>

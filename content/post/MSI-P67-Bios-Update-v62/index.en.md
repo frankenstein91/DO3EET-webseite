@@ -20,7 +20,7 @@ Because newer Linux kernels and modern graphics cards run significantly better w
 
 ---
 
-# MSI Support and the Fateful Question
+## MSI Support and the Fateful Question
 
 When looking up BIOS updates for MSI's 6-series boards (P67/H67/Z68), jumping from version 2.x to 6.x doesn't offer a standard `.rom` or `.bin` file for the built-in M-Flash utility. Instead, MSI only provides a Windows executable: `E7673v62.exe`. The technical reason behind this: starting with version 6.x, MSI upgraded from Intel Management Engine 7 (ME7, 1.5/5 MB) to Intel Management Engine 8 (ME8, 8 MB) to support 22nm Ivy Bridge processors. This transition requires repartitioning the SPI flash chip in two separate stages.
 
@@ -43,7 +43,7 @@ Armed with this apparent green light, I got to work.
 
 ---
 
-# Preparing the USB Drive
+## Preparing the USB Drive
 
 I grabbed a trusty old USB stick (128 MB is more than enough for DOS) and downloaded the official **FreeDOS 1.4 Lite USB image** (`FD14LITE.img`). The image was written to the drive using `dd`.
 
@@ -54,7 +54,7 @@ Because MSI's flasher needs to unpack temporary files during execution, I did so
 
 ---
 
-# The First Attempt & The 30-Minute Panic
+## The First Attempt & The 30-Minute Panic
 
 I plugged the stick into a rear USB 2.0 port on the MSI motherboard, pressed `F11` at boot, and FreeDOS appeared on screen in a fraction of a second at `C:\>`.
 
@@ -104,7 +104,7 @@ Anyone who has ever flashed a BIOS knows that sinking feeling in the pit of your
 
 ---
 
-# Root Cause Analysis: Why "Yes, it is" Was a Trap
+## Root Cause Analysis: Why "Yes, it is" Was a Trap
 
 Before frantically pulling the power cord, it was time to analyze what had actually happened.
 
@@ -127,7 +127,7 @@ On top of that, MSI's wrapper was attempting to change directories via `system("
 
 ---
 
-# The Solution: Clean Real-Mode DOS
+## The Solution: Clean Real-Mode DOS
 
 After powering the PC off and confirming that it rebooted unharmed into BIOS 2.70, I reconfigured the USB drive for a true **clean boot**:
 
@@ -177,7 +177,7 @@ AFUDOS.EXE E7673IMS.620 /p /b /n /k /x
 
 ---
 
-# Second Attempt: A Textbook Flash
+## Second Attempt: A Textbook Flash
 
 USB drive plugged back in, machine booted—and the new clean prompt greeted me immediately.
 
@@ -217,7 +217,7 @@ The Intel ME 8 firmware was finalized directly from the SPI chip. Following anot
 
 ---
 
-# Linux Post-Mortem: Retiring an Old Workaround
+## Linux Post-Mortem: Retiring an Old Workaround
 
 With the firmware update out of the way, it was time to boot back into Linux. There was an old relic lingering in `/etc/default/grub`:
 ```text
@@ -229,7 +229,7 @@ With BIOS 6.20 and native UEFI boot enabled, this workaround has become obsolete
 
 ---
 
-# Key Takeaways & Lessons Learned
+## Key Takeaways & Lessons Learned
 
 1. **Don't blindly trust a casual "Yes, it is":** FreeDOS is fantastic, but low-level flashing tools from the 2011–2013 era expect an extremely primitive DOS environment.
 2. **`HIMEMX` is AFUDOS's arch-nemesis:** When a DOS BIOS update freezes instantly upon execution, active XMS/EMS memory managers are almost always to blame. Always boot with `DOS=LOW` and no memory drivers.

@@ -21,7 +21,7 @@ The Federal Ministry of Finance hopes to make working extra hours more attractiv
 ## Where the Idea Falls Short
 Most employees are already motivated and do good work—sure, there are always exceptions. This proposal probably owes a lot to the media noise made by certain hustle-culture influencers, yet in practice it casts doubt on the work ethic of everyone already pulling their weight.
 
-# My Counterproposal
+## My Counterproposal
 Instead, policymakers should look at the eye-watering costs of professional training and upskilling, which are barely affordable for individual workers even on above-average salaries. A course on hardening Active Directory, for instance, easily costs €2,500—yet it's practically mandatory if you want to run that software in compliance with GDPR. More often than not, employers have to foot the bill, or attending as an individual is simply out of reach. On top of that, tax-free overtime would severely undermine instruments like lifetime working-time accounts (*Lebensarbeitszeitkonto*). Publicly subsidizing individual continuing education would, in my view, be far more effective at helping people handle their workload within regular working hours. And if even a team of highly motivated employees can't keep up with the load, then maybe the employer should consider hiring additional staff. That approach wouldn't just boost morale—it would actually do the labor market as a whole some good.
 
 ## What is a Lifetime Working-Time Account?

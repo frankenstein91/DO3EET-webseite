@@ -24,20 +24,20 @@ Nachdem ich die Brücke besichtigt hatte, ging ich in die Innenstadt von Rendsbu
 {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/NOC1/PXL_20231122_182703840.jpg" alt="Fish&Chips" width="800" height="600" >}}
 
 Zeit für ein paar kreative Versuche der Fotografie hatte ich auch...
-{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/NOC1/PXL_20231123_142544406.jpg" alt="" width="800" height="600" >}}
+{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/NOC1/PXL_20231123_142544406.jpg" alt="Kreativer Fotoversuch während des Ausflugs nach Rendsburg" width="800" height="600" >}}
 
 Am nächsten Tag habe ich mich entschlossen, noch ein paar der Schiffe auf dem Kanal fotografisch festzuhalten und nun mit euch zu teilen.
 {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/NOC1/PXL_20231123_093325556.ACTION_PAN-01.COVER.jpg" alt="Schiff" width="800" height="600" >}}
 {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/NOC1/PXL_20231123_194823939.NIGHT.jpg" alt="Schiff" width="800" height="600" >}}
 
 Leider hatte ich auch einen kleinen Rückschlag. Ich hatte versucht, per APRS zu funken, aber leider wurde mein Signal von niemandem empfangen. Das war ein bisschen enttäuschend, aber ich werde es nächstes Mal einfach noch mal versuchen. Aber es hatte schon jemand Warnschilder in der City aufgestellt...
-{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/NOC1/PXL_20231123_134812926.jpg" alt="" width="800" height="600" >}}
+{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/NOC1/PXL_20231123_134812926.jpg" alt="Warnschild in der Innenstadt von Rendsburg" width="800" height="600" >}}
 
 Dann ging es für mich noch in die Stadt Neumünster. Dies ist nur ein kurzer Zugtripp mit einem RE.
 
 Neumünster ist geprägt von alten Kirchen und Gebäuden. 
-{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/NOC1/PXL_20231124_130102645.jpg" alt="" width="800" height="600" >}}
-{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/NOC1/PXL_20231124_130136808.jpg" alt="" width="800" height="600" >}}
-{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/NOC1/PXL_20231125_095728546.jpg" alt="" width="800" height="600" >}}
-{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/NOC1/PXL_20231125_100742901.PHOTOSPHERE.jpg" alt="" width="800" height="600" >}}
-{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/NOC1/PXL_20231125_100847667.jpg" alt="" width="800" height="600" >}}
+{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/NOC1/PXL_20231124_130102645.jpg" alt="Historische Architektur in Neumünster (Aufnahme 1)" width="800" height="600" >}}
+{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/NOC1/PXL_20231124_130136808.jpg" alt="Historische Architektur in Neumünster (Aufnahme 2)" width="800" height="600" >}}
+{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/NOC1/PXL_20231125_095728546.jpg" alt="Historisches Gebäude in Neumünster (Aufnahme 3)" width="800" height="600" >}}
+{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/NOC1/PXL_20231125_100742901.PHOTOSPHERE.jpg" alt="360-Grad-Aufnahme in Neumünster" width="800" height="600" >}}
+{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/NOC1/PXL_20231125_100847667.jpg" alt="Stadtansicht mit alten Gebäuden in Neumünster" width="800" height="600" >}}

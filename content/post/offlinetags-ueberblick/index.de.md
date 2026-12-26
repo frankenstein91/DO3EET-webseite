@@ -44,7 +44,7 @@ Genau hier setzen die **Offlinetags** an. Sie sind ein soziales Signal an Mensch
   .ot-content {
     flex: 1;
   }
-  .ot-content h3 {
+  .ot-content h2 {
     margin-top: 0 !important;
   }
   @media (max-width: 40rem) {
@@ -64,7 +64,7 @@ Genau hier setzen die **Offlinetags** an. Sie sind ein soziales Signal an Mensch
     <img src="https://do3eet-media.dreamofjapan.de/posts/offlinetags-ueberblick/TagMe.svg" alt="Tag Me">
   </div>
   <div class="ot-content">
-    <h3>1. Tag Me (Grün)</h3>
+    <h2>1. Tag Me (Grün)</h2>
     <p><i>Das „Rundum-Sorglos-Paket“ für die digitale Verwertung.</i></p>
     <ul>
       <li><strong>Darf:</strong> Fotografieren, veröffentlichen, taggen und Gesichtserkennungsverfahren anwenden.</li>
@@ -79,7 +79,7 @@ Genau hier setzen die **Offlinetags** an. Sie sind ein soziales Signal an Mensch
     <img src="https://do3eet-media.dreamofjapan.de/posts/offlinetags-ueberblick/UploadMe.svg" alt="Upload Me">
   </div>
   <div class="ot-content">
-    <h3>2. Upload Me (Gelb)</h3>
+    <h2>2. Upload Me (Gelb)</h2>
     <p><i>Veröffentlichung ja, Tracking nein.</i></p>
     <ul>
       <li><strong>Darf:</strong> Das Foto machen und es öffentlich ins Netz stellen.</li>
@@ -94,7 +94,7 @@ Genau hier setzen die **Offlinetags** an. Sie sind ein soziales Signal an Mensch
     <img src="https://do3eet-media.dreamofjapan.de/posts/offlinetags-ueberblick/BlurMe.svg" alt="Blur Me">
   </div>
   <div class="ot-content">
-    <h3>3. Blur Me (Blau)</h3>
+    <h2>3. Blur Me (Blau)</h2>
     <p><i>Präsenz ja, Identität nein.</i></p>
     <ul>
       <li><strong>Darf:</strong> Die Person fotografieren, <strong>sofern</strong> sie vor der Veröffentlichung unkenntlich gemacht wird.</li>
@@ -109,7 +109,7 @@ Genau hier setzen die **Offlinetags** an. Sie sind ein soziales Signal an Mensch
     <img src="https://do3eet-media.dreamofjapan.de/posts/offlinetags-ueberblick/NoPhotos.svg" alt="No Photos">
   </div>
   <div class="ot-content">
-    <h3>4. No Photos (Rot)</h3>
+    <h2>4. No Photos (Rot)</h2>
     <p><i>Die klare Grenze.</i></p>
     <ul>
       <li><strong>Darf:</strong> Die Kamera in eine andere Richtung schwenken.</li>
@@ -128,7 +128,7 @@ Genau hier setzen die **Offlinetags** an. Sie sind ein soziales Signal an Mensch
     <img src="https://do3eet-media.dreamofjapan.de/posts/offlinetags-ueberblick/NameMe.svg" alt="Name Me">
   </div>
   <div class="ot-content">
-    <h3>5. Name Me (Violett)</h3>
+    <h2>5. Name Me (Violett)</h2>
     <p><i>Sichtbarkeit gegen Credits.</i></p>
     <ul>
       <li><strong>Darf:</strong> Fotografieren und veröffentlichen.</li>
@@ -143,7 +143,7 @@ Genau hier setzen die **Offlinetags** an. Sie sind ein soziales Signal an Mensch
     <img src="https://do3eet-media.dreamofjapan.de/posts/offlinetags-ueberblick/BlurScreen.svg" alt="Blur Screen">
   </div>
   <div class="ot-content">
-    <h3>6. Blur Screen (Türkis)</h3>
+    <h2>6. Blur Screen (Türkis)</h2>
     <p><i>Der neue Standard für Tech-Events.</i></p>
     <ul>
       <li><strong>Darf:</strong> Den Vordergrund (Personen, Hardware) fotografieren.</li>
@@ -173,7 +173,7 @@ Und ganz ehrlich: Eigentlich bräuchte ich noch einen siebten Tag: **„Kann mit
 
 ---
 
-### 📝 Aufruf: Teilnahme an wissenschaftlicher Umfrage
+## 📝 Aufruf: Teilnahme an wissenschaftlicher Umfrage
 
 Passend zum Thema gibt es aktuell eine spannende Online-Umfrage im Rahmen einer Zusammenarbeit der **Universität Salzburg** und der **TU Chemnitz**. Es geht dabei um die Kommunikation von Fotopräferenzen auf öffentlichen Veranstaltungen.
 

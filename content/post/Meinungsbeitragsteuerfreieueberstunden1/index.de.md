@@ -21,7 +21,7 @@ Das Bundesfinanzministerium erhofft sich Überstunden attraktiver zu machen und 
 ## Problem der Idee
 Die meisten Arbeitnehmer sind motiviert und erledigen Ihre Arbeit gut, natürlich gibt es auch Ausnahmen. Der aktuelle Vorschlag kommt sicher durch die Medienpräsenz einiger Influencer, stellt aber die Arbeitsmoral aller Beschäftigter in Frage.
 
-# Mein Vorschlag
+## Mein Vorschlag
 Ich schlage vor, dass die Politik stattdessen die enormen Kosten für Weiterbildungen berücksichtigt, die für viele Arbeitnehmer kaum bezahlbar sind, selbst bei überdurchschnittlichen Gehältern. So kostet ein Kurs für die Absicherung eines Active Directory 2500€, ist aber für den DSGVO-Betrieb dieser Software notwendig. Oftmals müssen diese Schulungen vom Arbeitgeber finanziert werden oder eine individuelle Teilnahme ist schlichtweg nicht möglich. Des Weiteren würde eine solche Initiative, wie das Lebensarbeitszeitkonto, durch die steuerfreien Überstunden erheblich geschwächt. Eine staatliche Förderung individueller Weiterbildung wäre daher meiner Meinung nach effektiver, um sicherzustellen, dass jeder seine Arbeitsbelastung innerhalb der regulären Arbeitszeit bewältigen kann. Wenn dies selbst mit einem Team hochmotivierter Mitarbeiter nicht möglich ist, sollte der Arbeitgeber in Erwägung ziehen, zusätzliches Personal einzustellen. Ein solcher Ansatz würde nicht nur die Motivation zur Arbeit fördern, sondern auch dem Arbeitsmarkt insgesamt zugutekommen.
 
 ## Was ist ein Lebensarbeitszeitkonto?

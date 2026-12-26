@@ -17,7 +17,7 @@ In diesem Guide werden wir einige Best Practices für die Verwendung von BTRFS v
 - Komprimierung
 - Fehlerbehebung, Wartung, Datensicherung und Wiederherstellung
 
-# Linuxfilesystemhierarchygrundverständnis
+## Linuxfilesystemhierarchygrundverständnis
 Der Filesystem Hierarchy Standard beschreibt eine Verzeichnisstruktur für Linux-Dateisysteme. Er sorgt dafür, dass wichtige Dateien und Verzeichnisse an einem bestimmten Ort zu vermuten sind, was die Systemverwaltung und -nutzung vereinfacht. Die meisten Entwickler halten sich an diesen Vorschlag, um sich auch darauf verlassen zu können.
 
 Das VFS[^2] ist als Baumstruktur aufgebaut und verwendet keine Laufwerksbuchstaben wie unter Windows üblich. Das Dateisystem beginnt mit dem Root-Verzeichnis (`/`), von dem aus alle anderen Verzeichnisse abzweigen.
@@ -27,7 +27,7 @@ Das VFS[^2] ist als Baumstruktur aufgebaut und verwendet keine Laufwerksbuchstab
 - **Erweiterbarkeit:** Der FHS kann durch zusätzliche Verzeichnisse und Dateien erweitert werden.
 - **Empfehlung:** Man muss sich nicht an die Hierarchy halten, muss dann aber mit Problemen rechnen.
 
-## Wichtige Verzeichnisse im FHS
+### Wichtige Verzeichnisse im FHS
 
 * `/bin`: Enthält ausführbare Dateien, die für alle Benutzer verfügbar sind.
 * `/boot`: Enthält die Boot-Dateien des Systems und auf modernen Systemen auch EFI-Stubs. Meist nutzt man hier FAT32 als Dateisystem.
@@ -47,7 +47,7 @@ Das VFS[^2] ist als Baumstruktur aufgebaut und verwendet keine Laufwerksbuchstab
 * `/usr`: Enthält die meisten Programmdateien und Bibliotheken.
 * `/var`: Enthält variable Daten, z. B. Protokolldateien und Datenbanken.
 
-# Partitionierung vs partitionless
+## Partitionierung vs partitionless
 Als eine Besonderheit von BTRFS sehe ich den Betrieb von BTRFS im partitionless Modus. Hier wird das Blockdevice nicht wie üblich in Partitionen aufgeteilt, sondern das Dateisystem direkt auf dem Gerät abgelegt. Das heißt kein GPT oder MBR.
 Damit nimmt man mögliche Kompatibilitätsprobleme mit einigen älteren Systemen und Software in Kauf. Gewinnt aber auch effiziente Speichernutzung und Flexibilität. Besonders in virtuellen Umgebungen, wo eine Festplatte einfach vergrößert werden kann, muss man so keine Partitionen schieben um einen Bereich zu vergrößern.
 
@@ -65,7 +65,7 @@ mkfs.btrfs --csum xxhash /dev/sdx
 ```
 Man kann sich also hier immer Zeilen sparen, wenn man die gesamte Disk nutzen möchte und keine kleine Partition zum Booten braucht.
 
-# Subvolumelayout
+## Subvolumelayout
 Eine weitere Funktion die ich sehr viel auf meinen Systemnen nutze, sind die Subvolumes. Damit ist es möglich ein BTRFS in viele logische Einheiten zu teilen, die den Speicherplatz aber gemeinsam nutzen. Für den Nutzer und die Anwendungen erscheinen die Subvolumes wie normale Ordner bzw. Mountpoints (man kann einzelne Subvolumes an verschiedene Orte im VFS mounten).
 
 Die wie bei der Linuxfilesystemhierarchy gibt es hier nur Vorschläge, wie man sein BTRFS aufbauen kann. Nach meinem Wissen haben sich hier zwei Hauptlager neben dem "Chaos" durchgesetzt. Da wäre auf der einen Seite die @-Benennungskonvention und auf der anderen Seite (meiner Seite) das __-Layout (zwei Unterstriche). Also hier nun wie ich mein BTRFS-Laufwerk aufteile und die Befehle, wie man an dieses Ziel kommt.
@@ -104,7 +104,7 @@ Am Ende kann ein solches Layout zum Beispiel so aussehen:
 ```
 Da Snapshots aber kein Backup ersetzen... auf zum nächsten Punkt...
 
-# FWDW
+## FWDW
 Da BTRFS in den Metadaten auch Prüfsummen hält, kann man Hardwarefehler schnell, leicht und trotzdem zu spät (außer man nutzt die RAID-Funktionen von BTRFS) finden. In meinen Beispielen habe ich die Checksum übrigens von 32 bit CRC32C auf 64 bit xxhash geändert. Damit reduziert sich die Wahrscheinlichkeit von Hashkollisionen sehr.
 
 Unser Filesystem der Wahl liefert für das Monitoring der Fehler entsprechende Counter mit `btrfs device stats /run/btrfs-sdx/`. Diese sollten wie in meinem Beispiel alle 0 sein, sonst gibt es Probleme.
@@ -137,7 +137,7 @@ Rate:             2.36GiB/s
 Error summary:    no errors found
 ```
 
-## RAID
+### RAID
 BTRFS teilt die Daten in 3 Container
 1. Data
 2. Metadata
@@ -164,7 +164,7 @@ btrfs balance start -dconvert=raid1 -mconvert=raid1 /run/btrfs-sdx/
 
 Aber ein RAID schützt nicht vor Verschlüsselungstrojanern...
 
-## BTRFS Backup
+### BTRFS Backup
 Für ein Backup auf die Art, stellen Sie sicher, dass Ihr System und Ihre Backupspeicher btrfs-Dateisysteme verwenden... anders Funktioniert es leider nicht.
 
 Weiterhin ist es sehr wichtig für das Backup zuerst einen Snapshot anzulegen. Dadurch kopiert man einen konsistenten Zustand. Der Snapshot kann nach einem erfolgreichen Backup vernichtet werden.

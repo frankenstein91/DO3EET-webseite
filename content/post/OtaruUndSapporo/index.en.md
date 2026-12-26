@@ -18,7 +18,7 @@ From December 24 to 26, 2025, I spent the holidays in the nostalgic port town of
 
 <!--more-->
 
-# Otaru: Harbor Romance and the Fight for the Time of Day
+## Otaru: Harbor Romance and the Fight for the Time of Day
 
 My arrival in Otaru on Christmas Eve was greeted by the expected cold and the harbor's rough, unvarnished beauty. The Otaru Canal and port area—once the bustling heart of the herring trade—take on a character all their own in winter. The old stone warehouses reflected in the dark water tell of an era when money flowed here as freely as snow piled onto the rooftops. Wander away from the main drag, with the sea breeze blowing in and driving ice crystals into your face, and you feel the city's history far more vividly and honestly than inside the polished, warmly lit souvenir shops of Sakaimachi Street, where everything revolves around cheesecake and glassware.
 
@@ -35,7 +35,7 @@ Before finally boarding the train to Sapporo on December 26, I paid one last vis
 
 {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/OtaruUndSapporo/PXL_20251225_021911373.jpg" alt="Silence at Sumiyoshi Shrine in the snow" width="1000" height="1000" >}}
 
-# Sapporo: Aiming High (and Looking Way Down)
+## Sapporo: Aiming High (and Looking Way Down)
 
 The train ride from Otaru to Sapporo is short—barely 40 minutes—yet it marks a dramatic shift from a historic, almost village-like port town to the modern, grid-planned metropolis of the north. Parts of the route hug the coastline so closely that the waves nearly lap at the tracks—a spectacular panorama. Once in Sapporo, I headed up high—more than once—to take in the city from a bird's-eye view.
 
@@ -49,7 +49,7 @@ I had less luck initially with my trip up the Mount Moiwa Ropeway. My plan was t
 
 {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/OtaruUndSapporo/PXL_20251227_053618752.jpg" alt="Cloud-shrouded view from Mount Moiwa" width="1000" height="1000" >}}
 
-# Diving into Hokkaido's History
+## Diving into Hokkaido's History
 
 Beyond observation towers and temples of consumerism, I also dedicated time to the island's profound and often brutal history. A visit to the Hokkaido Museum and the Historical Village of Hokkaido (Kaitaku-no Mura) is practically mandatory if you want to understand how the wild, unforgiving northern frontier became modern-day Hokkaido.
 

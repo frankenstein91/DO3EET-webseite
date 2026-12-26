@@ -70,7 +70,7 @@
   align-items: center;
   gap: 0.5rem;
   font-size: 0.78rem;
-  color: var(--off-fg, #566f56);
+  color: var(--off-fg, #769676);
   border-bottom: 1px dashed var(--terminal-border, #003b00);
   padding-bottom: 0.55rem;
   margin-bottom: 0.75rem;
@@ -183,7 +183,7 @@
 
 .jp26-pager-center {
   font-size: 0.78rem;
-  color: var(--off-fg, #566f56);
+  color: var(--off-fg, #769676);
 }
 
 /* 6. Hero Banner & 3D Tilt Terminal Card */
@@ -468,7 +468,7 @@
   gap: 0.4rem;
   align-items: center;
   font-size: 0.72rem;
-  color: var(--off-fg, #566f56);
+  color: var(--off-fg, #769676);
   margin-bottom: 0.25rem;
 }
 
@@ -808,7 +808,7 @@ dialog.jp26-dialog::backdrop {
 .jp26-metric-pill span {
   display: block;
   font-size: 0.7rem;
-  color: var(--off-fg, #566f56);
+  color: var(--off-fg, #769676);
 }
 
 .jp26-metric-pill strong {

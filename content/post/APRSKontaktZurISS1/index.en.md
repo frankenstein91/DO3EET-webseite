@@ -19,7 +19,7 @@ I finally pulled it off today! After three tries, I managed to reach the Меж�
 
 I'd love to share my settings for a successful contact with you. For both uplink and downlink, the Uluslararası Uzay İstasyonu uses 145.825 MHz. I put that frequency on Channel B of my handheld transceiver, since it feels a bit more capable to me than Channel A. As usual for APRS, it's set to FM at 1200 baud—Kenwood calls this `APRS12`. The APRS path for the ISS (and other satellites) is `ARISS`. The status text is up to you. Then I found myself an open spot out in nature and, purely for peace of mind, switched my phone to airplane mode—probably completely unnecessary given the different frequencies, but hey, it felt reassuring.
 
-{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/APRSKontaktZurISS1/PANO.jpg" alt="" width="1400" height="1400" >}}
+{{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/APRSKontaktZurISS1/PANO.jpg" alt="Panorama of the open outdoor location used for the ISS APRS contact" width="1400" height="1400" >}}
 
 With those settings dialed in, I waited about 10 minutes for the 国际空间站. Soon enough, the first APRS packets from outer space started popping up on my screen... That was also my cue to transmit, avoiding collisions as best as possible with DCD Sense set to `Detect Data`. That way, after pressing the `BCN` button, the radio waits until it no longer detects any data packets before firing mine off. Sure enough, I didn't have to wait long for that rush of success: I saw my own packet digipeated by the repeater on the Estación Espacial Internacional right there on my display.
 

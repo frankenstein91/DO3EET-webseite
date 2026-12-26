@@ -21,12 +21,12 @@ The catch? There's no native Linux app. Providers want you to install a dedicate
 
 Here's my field report and a quick guide so you can set it up yourself.
 
-# Step 1: The Source
+## Step 1: The Source
 I found a site that generates free demo profiles for the Wireless Broadband Alliance (WBA): https://www.openroamingconnect.org/
 
 Another source for OpenRoaming profile downloads is: https://nttbpor.air-compass.net/
 
-# Step 2: Cracking the Black Box
+## Step 2: Cracking the Black Box
 So now I had this `.mobileconfig` file. Under the hood, that's basically just an XML file where Apple stores configuration profiles. Open it with `cat` or `vim`, though, and you'll mostly stare at binary gibberish—because it's usually digitally signed (`signed CMS/DER`).
 
 Since we have proper tools on Linux, I stripped the signature with `openssl` to get at the readable XML inside:
@@ -45,7 +45,7 @@ The crucial lines looked like this (abbreviated):
 ```
 Bingo! Plain-text username and password, valid until 2027.
 
-# Step 3: Feeding NetworkManager
+## Step 3: Feeding NetworkManager
 
 With those credentials in hand, I could feed them directly into NetworkManager. Since I wasn't in the mood for a click-fest in the GUI—and wanted to be sure every EAP flag was spot-on—I did the whole thing straight from the terminal with `nmcli`. Because Japan often broadcasts `cityroam` (the local partner SSID) alongside `OpenRoaming`, I created profiles for the whole set right away.
 
@@ -91,16 +91,16 @@ nmcli con add \
 
 Note: On your first connection, NetworkManager might ask for a CA certificate. Since we didn't extract the root cert, you can safely skip that for vacation purposes (check "No CA certificate is required" in the GUI).
 
-# Step 4: Status Quo – QRV in the Hotel
+## Step 4: Status Quo – QRV in the Hotel
 
 Right now I'm still sitting in my hotel room. A quick scan with `sudo iw dev wlp170s0 scan` unfortunately only turns up the hotel's own networks ("Noguchi"), locked down the old-fashioned way behind a standard WPA2 passphrase. Zero sign of the "Interworking" flag or Roaming Consortium codes advertising OpenRoaming anywhere on the spectrum in this building.
 
 Still, the profiles are saved and prioritized in NetworkManager. My laptop is essentially "armed and ready."
-# Outlook: The Planned Field Test
+## Outlook: The Planned Field Test
 
 The plan for later is simple: step outside the hotel and take a stroll toward Toyako Onsen Bus Terminal or the nearest Seicomart—classic Japanese hotspots for `cityroam` and `Wi2`. The theory is solid: as soon as my Framework picks up a beacon carrying the right identifier, it should roam in automatically over an encrypted link without me lifting a finger.
 
 Will my "XML hack" actually survive contact with the wild and send its first packet over OpenRoaming? I'll find out on my lakeside walk in just a moment.
 
-# Verdict
+## Verdict
 The on-site scan confirmed it: the coverage maps weren't lying. Outside major hubs like Sapporo, OpenRoaming hasn't arrived yet. Instead of seamless, encrypted certificate/EAP roaming, I had to fall back on good old `laketoya_free_wifi`—unencrypted and complete with an annoying captive portal. Long live the VPN!

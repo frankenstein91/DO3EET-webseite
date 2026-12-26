@@ -13,7 +13,7 @@ tags = [
 
 For this walkthrough, I'm spinning up a fresh Arch Linux VM. My goal is to provide a solid starting guide for setting up a secure cloud backup—naturally to the best of my knowledge, with no guarantees attached.
 <!--more-->
-# Accessing the AUR
+## Accessing the AUR
 Even though accessing the AUR[^1] is possible without extra tools, helper utilities make life much easier. I like using [pikaur](https://github.com/actionless/pikaur), which is written in Python. Installation is straightforward and takes just a few lines on the command line:
 ```bash
 sudo pacman -Sy --needed base-devel git pyalpm
@@ -28,7 +28,7 @@ cd ..
 rm -rf pikaur
 ```
 
-# Accessing Google Drive
+## Accessing Google Drive
 To access cloud storage, I went with the [rclone](https://rclone.org/) project. I originally wanted to use [google-drive-ocamlfuse](https://astrada.github.io/google-drive-ocamlfuse/), but kept running into brick walls during installation.
 Right away, `pikaur` gets its first real workout...
 ```bash
@@ -60,7 +60,7 @@ Where=/home/funker/.backups/googlemount
 Options=rw,_netdev,args2env,vfs-cache-mode=writes,config=/home/funker/.config/rclone/rclone.conf,cache-dir=/home/funker/.backups/.cache-dir/googlemount
 ```
 
-# Encrypting Files on Google
+## Encrypting Files on Google
 Sensitive data shouldn't sit unencrypted in the cloud, even if you trust the provider. Tools like `gocryptfs`, `cryfs`, and `Tomb` are great options here. On Arch Linux, `gocryptfs` installs cleanly as `gocryptfs`.
 We continue working inside `/home/funker/.backups`, where we create a `.config` directory as well.
 Since we want mounting to be automated, we'll generate a password file right away and initialize the encrypted container:
@@ -88,10 +88,10 @@ Options=passfile=/home/funker/.backups/.config/fs1.passwd,config=/home/funker/.b
 
 From here, you can mount your backup for a first test with `systemctl --user start home-funker-.backups-googledecry.mount`, and unmount it again with `systemctl --user stop home-funker-.backups-googledecry.mount`.
 
-# Status Check So Far
+## Status Check So Far
 With these lines in place, you've got an encrypted backup sitting on Google's cloud. As long as your account isn't hacked, deleted, or compromised, the only remaining risk is Google Drive ending up in the [Google Graveyard](https://gcemetery.co/) or Google shutting down altogether. Both scenarios are wildly unlikely—then again, I wouldn't have bet on Google Cloud Print getting axed either.
 
-# Adding a Second Cloud as a Mirror
+## Adding a Second Cloud as a Mirror
 To eliminate even that risk, it pays to hook up a second cloud provider. A local NAS or something similar would work well here too. For this example, we'll use S3 storage instead. To test it out, I'll quickly spin up a MinIO server in Docker:
 ```bash
 docker run -p 9000:9000 -p 9001:9001 --name minio -e "MINIO_ROOT_USER=admin" -e "MINIO_ROOT_PASSWORD=toortoor123" quay.io/minio/minio server /data --console-address ":9001"
@@ -122,7 +122,7 @@ Options=rw,_netdev,args2env,vfs-cache-mode=writes,config=/home/funker/.config/rc
 ```
 With that, accessing the S3 bucket should work smoothly, so we can move on to securing this side as well.
 
-# Encrypting Files on the Second Target
+## Encrypting Files on the Second Target
 Here too, we need to initialize an encrypted container:
 ```bash
 systemctl --user start home-funker-.backups-s3mount.mount
@@ -141,10 +141,10 @@ Where=/home/funker/.backups/s3decry
 Options=passfile=/home/funker/.backups/.config/fs2.passwd,config=/home/funker/.backups/.config/fs2.conf
 ```
 
-# Another Quick Checkpoint
+## Another Quick Checkpoint
 At this stage, you now have two encrypted locations for your backups, encrypted with separate passwords across different providers. As things stand, though, you still have to keep the data in sync manually.
 
-# Mirroring with `union`
+## Mirroring with `union`
 For this step, we manually extend `/home/funker/.config/rclone/rclone.conf`:
 ```
 [spiegel]
@@ -171,7 +171,7 @@ Options=rw,_netdev,args2env,config=/home/funker/.config/rclone/rclone.conf
 ```
 You can now mount the mirror with `systemctl --user start home-funker-OnlineBackup.mount` and unmount it with `systemctl --user stop home-funker-OnlineBackup.mount`. When stopping it, the automatically started dependency mounts stay active—which isn't exactly ideal, though it might come in handy for debugging.
 
-# Backup Path
+## Backup Path
 
 ```goat
                   .---------------.
@@ -193,7 +193,7 @@ You can now mount the mirror with `systemctl --user start home-funker-OnlineBack
 '------------------'            '----------------------'
 ```
 
-# Wrapping Up
+## Wrapping Up
 As always, questions are very welcome...
 
 [^1]: Arch User Repository

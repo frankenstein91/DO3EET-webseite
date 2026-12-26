@@ -20,7 +20,7 @@ Big things are supposedly coming to the area around Grimma's Upper Station (Ober
 Yet while colorful renderings promise an idyllic world of green corridors, pedestrian promenades, and modern buildings, one detail immediately jumps out: the City of Grimma completely disabled comments on that Facebook post. A telling move—one that reveals very little appetite for public participation or constructive debate. Anyone who takes a closer look at the plans quickly understands why City Hall preferred to nip critical questions in the bud: behind the pretty facade hides a textbook piece of misguided transport policy, miles out of touch with the real needs of people living in and around Grimma.
 <!--more-->
 
-### Rural Reality: Without P+R, Rail Commuting Dies
+## Rural Reality: Without P+R, Rail Commuting Dies
 
 The single most glaring flaw in the published drafts concerns parking and commuting: looking at the city's master plan for the development zone, it becomes clear that the already scarce parking spaces at Grimma Upper Station are to be built over or displaced by new buildings, green spaces, and plazas.
 
@@ -32,13 +32,13 @@ If these Park-and-Ride (P+R) spaces at the station vanish without replacement, t
 1. **Spillover into residential streets and supermarket lots:** Commuters will be forced onto surrounding side streets, clogging up residential neighborhoods. Even today, nearby supermarket parking lots are regularly repurposed by commuters—a conflict poised to escalate dramatically.
 2. **Back onto the highway:** Anyone who has to circle around for 20 minutes in the morning hunting in vain for a parking spot will simply write off the train altogether. Instead of advancing the mobility transition, this concept drives would-be rail riders straight back into their cars for the entire commute along the A14 or B107 into Leipzig.
 
-### A Rail Link with Baggage: When Tracks Turn into a Road on Paper
+## A Rail Link with Baggage: When Tracks Turn into a Road on Paper
 
 A glance at rail service itself also exposes the gulf between political PR and actual passenger utility. Even integrating the Leipzig line into the S-Bahn network under former Mayor Matthias Berger drew justified skepticism from many regular commuters back then: instead of a fast, direct link to Leipzig Central Station, routing trains through the City Tunnel meant a flood of stops and noticeably longer travel times. Meanwhile, the connection toward Döbeln fell by the wayside—Grimma was effectively downgraded into an appendage and terminus of a suburban network rather than strengthened as a capable rural rail hub.
 
 Just how low rail ranks in the planners' esteem is tellingly reflected in the city's own overview maps: right where the railway tracks actually run along the Upper Station, the corridor is drawn to look like a paved road. Whether that's down to simple drafting sloppiness or serves as a Freudian slip about local priorities, developing a "station quarter" while visually airbrushing out the railway line carries no small amount of irony.
 
-### Personal Experience: From Commuter Frustration to an e-Golf
+## Personal Experience: From Commuter Frustration to an e-Golf
 
 That riders are turning their backs on the rails is no theoretical thought experiment—it's lived reality. I myself have barely taken the train on this route since 2019, simply because the chronic unreliability and poor service quality of Mitteldeutsche Regiobahn (MRB) turned commuting into a daily gamble. The logical consequence back then was buying a VW e-Golf just to reach my destination reliably again.
 
@@ -50,13 +50,13 @@ So why am I writing this post anyway? Because this isn't about my personal commu
 
 My own path illustrates the exact creeping alienation now threatening others: when rail service falters and connections grow unattractive, people reluctantly fall back on cars. When City Hall now strips away parking at the Upper Station as part of its redevelopment plan, it willfully severs the final link enabling intermodal travel. If you can't even park your car to catch the train, you get permanently cemented onto federal highways and the Autobahn.
 
-### Wilbers Site and Forecourt: Pretty Words Don't Replace Infrastructure
+## Wilbers Site and Forecourt: Pretty Words Don't Replace Infrastructure
 
 That the area around the station deserves an upgrade is beyond dispute. Relocating and reorganizing bus traffic onto the former Wilbers site is, in principle, a sensible step toward better integrating bus and rail services. Yet a modern mobility hub ("intermodal node") only works as a complete system. A sleek new bus terminal is of little use to villagers if buses simply don't run at the frequency commuters need. If you want to strengthen bus transit, you cannot simultaneously choke off feeder traffic by car.
 
 When the city administration and STEG Stadtentwicklung GmbH put millions in public subsidies to work, the result needs to deliver genuine value for residents and commuters—not just an architectural stage set that creates practical obstacles in everyday life.
 
-### Before the Next Mega-Site: Finish Your Old Homework First
+## Before the Next Mega-Site: Finish Your Old Homework First
 
 Unfortunately, Grimma City Hall has a track record of launching big projects with glossy promises only to get bogged down in reality for years. One need only look at the city's still-unfinished flagship project: the [municipal fiber-optic rollout](https://www.grimma.de/portal/seiten/glasfaserausbau-900000204-27290.html).
 
@@ -64,7 +64,7 @@ Launched with great fanfare and millions in subsidies under an independent munic
 
 Before tearing open the next colossal construction zone at the Station Quarter and pouring millions into prestige projects, City Hall ought to prove first that it can bring ongoing infrastructure commitments cleanly and reliably across the finish line. Grimma doesn't need more permanent construction pits and pretty castles in the air while basic public-utility infrastructure lags years behind schedule.
 
-### Conclusion: We Are Paying Close Attention
+## Conclusion: We Are Paying Close Attention
 
 Disabling comments on municipal social media channels may be convenient for decision-makers at City Hall looking to dodge uncomfortable questions. That, however, is not how you build a sustainable urban development plan.
 

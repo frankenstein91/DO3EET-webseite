@@ -20,7 +20,7 @@ A few weeks back, the machine suffered an abrupt crash in the middle of the nigh
 
 ---
 
-### Detective Work in IPMI: Finding a Needle in a Fan-Spam Haystack
+## Detective Work in IPMI: Finding a Needle in a Fan-Spam Haystack
 
 Thankfully, server boards come with a BMC and IPMI (Intelligent Platform Management Interface). Even when the OS faceplants hard, the Baseboard Management Controller keeps logging low-level hardware events independently into the **System Event Log (SEL)**.
 
@@ -57,7 +57,7 @@ Checking the systemd journal from the previous boot (`journalctl -b -1`) nailed 
 
 ---
 
-### The Topology: Where the Heck Is `DIMMD3`?
+## The Topology: Where the Heck Is `DIMMD3`?
 
 Having a slot name in a log is only half the battle. Physically locating it inside a case crammed with cable harnesses, two chunky CPU coolers, and 24 tightly packed RAM sticks is the other half.
 
@@ -102,7 +102,7 @@ Result:
 
 ---
 
-### The Cheat-Sheet Trick
+## The Cheat-Sheet Trick
 
 Because balancing an open laptop on top of an open full-tower chassis is awkward at best, I whipped up a one-page A4 sheet in Typst with the slot map, labels, checklist, and serial number, and fired it straight over CUPS to my HP network printer.
 
@@ -110,7 +110,7 @@ Printed sheet in one hand, flashlight in the other—time to dive into the case.
 
 ---
 
-### Moment of Panic: The Wrong Serial Number?!
+## Moment of Panic: The Wrong Serial Number?!
 
 PC cleanly shut down, power cord yanked, grounded myself, side panel off.
 
@@ -126,7 +126,7 @@ On the paper sticker, however, manufacturers like SK Hynix often don't print tha
 
 ---
 
-### The Moment of Truth: Verification Boot
+## The Moment of Truth: Verification Boot
 
 Side panel back on, PSU flipped on, power button pressed.
 
@@ -145,7 +145,7 @@ Cross-checked every remaining module: serial number `2FCE471A` was completely go
 
 ---
 
-### Takeaways & Homelab Lessons
+## Takeaways & Homelab Lessons
 
 1. **ECC RAM is worth its weight in gold:** On a consumer rig without error correction, bad memory cells would likely have caused silent bit flips, corrupted databases, or mangled filesystems over time. Thanks to ECC, the BMC handed me a crystal-clear alert pointing straight to the exact slot.
 2. **Keep an eye on IPMI fan thresholds:** When fans spin below the BMC floor at idle, your SEL fills up in weeks. Tweaking the thresholds with `ipmitool sensor thresh "FAN1" lower 150 225 300` keeps real hardware faults from drowning in fan noise.

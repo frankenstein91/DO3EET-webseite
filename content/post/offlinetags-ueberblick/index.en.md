@@ -44,7 +44,7 @@ This is exactly where **Offlinetags** come in. They are a social signal for huma
   .ot-content {
     flex: 1;
   }
-  .ot-content h3 {
+  .ot-content h2 {
     margin-top: 0 !important;
   }
   @media (max-width: 40rem) {
@@ -64,7 +64,7 @@ This is exactly where **Offlinetags** come in. They are a social signal for huma
     <img src="https://do3eet-media.dreamofjapan.de/posts/offlinetags-ueberblick/TagMe.svg" alt="Tag Me">
   </div>
   <div class="ot-content">
-    <h3>1. Tag Me (Green)</h3>
+    <h2>1. Tag Me (Green)</h2>
     <p><i>The "all-round carefree package" for digital utilization.</i></p>
     <ul>
       <li><strong>May:</strong> Take photos, publish, tag, and apply facial recognition procedures.</li>
@@ -79,7 +79,7 @@ This is exactly where **Offlinetags** come in. They are a social signal for huma
     <img src="https://do3eet-media.dreamofjapan.de/posts/offlinetags-ueberblick/UploadMe.svg" alt="Upload Me">
   </div>
   <div class="ot-content">
-    <h3>2. Upload Me (Yellow)</h3>
+    <h2>2. Upload Me (Yellow)</h2>
     <p><i>Publication yes, tracking no.</i></p>
     <ul>
       <li><strong>May:</strong> Take the photo and post it publicly on the web.</li>
@@ -94,7 +94,7 @@ This is exactly where **Offlinetags** come in. They are a social signal for huma
     <img src="https://do3eet-media.dreamofjapan.de/posts/offlinetags-ueberblick/BlurMe.svg" alt="Blur Me">
   </div>
   <div class="ot-content">
-    <h3>3. Blur Me (Blue)</h3>
+    <h2>3. Blur Me (Blue)</h2>
     <p><i>Presence yes, identity no.</i></p>
     <ul>
       <li><strong>May:</strong> Photograph the person, <strong>provided</strong> they are made unrecognizable before publication.</li>
@@ -109,7 +109,7 @@ This is exactly where **Offlinetags** come in. They are a social signal for huma
     <img src="https://do3eet-media.dreamofjapan.de/posts/offlinetags-ueberblick/NoPhotos.svg" alt="No Photos">
   </div>
   <div class="ot-content">
-    <h3>4. No Photos (Red)</h3>
+    <h2>4. No Photos (Red)</h2>
     <p><i>The clear boundary.</i></p>
     <ul>
       <li><strong>May:</strong> Point the camera in another direction.</li>
@@ -128,7 +128,7 @@ This is exactly where **Offlinetags** come in. They are a social signal for huma
     <img src="https://do3eet-media.dreamofjapan.de/posts/offlinetags-ueberblick/NameMe.svg" alt="Name Me">
   </div>
   <div class="ot-content">
-    <h3>5. Name Me (Purple)</h3>
+    <h2>5. Name Me (Purple)</h2>
     <p><i>Visibility for credits.</i></p>
     <ul>
       <li><strong>May:</strong> Photograph and publish.</li>
@@ -143,7 +143,7 @@ This is exactly where **Offlinetags** come in. They are a social signal for huma
     <img src="https://do3eet-media.dreamofjapan.de/posts/offlinetags-ueberblick/BlurScreen.svg" alt="Blur Screen">
   </div>
   <div class="ot-content">
-    <h3>6. Blur Screen (Teal)</h3>
+    <h2>6. Blur Screen (Teal)</h2>
     <p><i>The new standard for tech events.</i></p>
     <ul>
       <li><strong>May:</strong> Photograph the foreground (people, hardware).</li>
@@ -173,7 +173,7 @@ And honestly: I actually need a seventh tag: **"Can't handle praise"**... ;)
 
 ---
 
-### 📝 Call for Participation: Scientific Survey
+## 📝 Call for Participation: Scientific Survey
 
 Fittingly, there is currently an exciting online survey as part of a collaboration between the **University of Salzburg** and **TU Chemnitz**. It deals with the communication of photo preferences at public events.
 

@@ -1,9 +1,9 @@
-<nav class="page__nav main-nav">
+<div class="page__nav main-nav">
     <div class="terminal-header-line">
       <span aria-hidden="true" class="terminal-prompt"><span class="prompt-user">frank@do3eet</span>:<span class="prompt-dir">~</span>$</span>
       <a href="{{ .Site.BaseURL }}" class="page__logo-inner">{{ .Site.Title }}</a>
       
-      <nav class="terminal-menu-inline" aria-label="{{ T "menu_start" }}">
+      <nav class="terminal-menu-inline" aria-label="{{ T "main_menu" | default "Hauptmenü" }}">
         <ul class="menu-list">
           {{ $currentPage := . }}
           {{ range .Site.Menus.main }}
@@ -12,7 +12,6 @@
             </li>
           {{ end }}
         </ul>
-        <span class="sr-only">{{ T "menu_end" }}</span>
       </nav>
     </div>
-</nav>
+</div>

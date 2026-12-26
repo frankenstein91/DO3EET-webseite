@@ -11,24 +11,24 @@ tags = [
 For many years, Linux has relied on the X11 server for graphical output, though Wayland has been around as a modern alternative for quite a while now.
 Wayland has a cleaner architecture and offers real advantages with certain applications—unfortunately, until now there hadn't been a single Wayland desktop environment I actually liked. My longtime favorite, Cinnamon, has been working on a Wayland port for a few weeks, but sadly it's pretty much unusable right now. In Cinnamon-Wayland, for instance, you can't even change the keyboard layout yet—it's hardcoded to ENG-US. Now, however, I've discovered Hyprland and I'm going to install it on my Framework laptop. I'm writing this post as I go through the setup. Hopefully it'll help Future Frank repeat this installation later on and give other readers a useful look into the process as well.
 
-# Installation
+## Installation
 As usual, I'm starting from my default setup: Arch Linux with `pikaur`. In case you don't know `pikaur`, it's an AUR helper / package manager for Arch Linux.
 ```bash
 pikaur -Sy hyprland xdg-desktop-portal-hyprland qt5-wayland qt6-wayland swaync nwg-panel nwg-menu nwg-shell-config swww
 ```
 That should install Hyprland along with all its dependencies.
 
-# Config
-## Monitor
+## Config
+### Monitor
 ```
 monitor=eDP-1,preferred,auto,1.333
 monitor=,preferred,auto,auto
 ```
-## Keyboard
+### Keyboard
 Configuration lives in `~/.config/hypr/hyprland.conf`.
 Important: change the keyboard layout to `kb_layout = de`.
 
-### Keybinds
+#### Keybinds
 ```
 bind = $mainMod, T, exec, $terminal
 bind = $mainMod ALT, 1, focusworkspaceoncurrentmonitor, 1
@@ -43,7 +43,7 @@ bind = $mainMod ALT, 9, focusworkspaceoncurrentmonitor, 9
 bind = $mainMod ALT, 0, focusworkspaceoncurrentmonitor, 10
 ```
 
-## Applications
+### Applications
 ```
 $terminal = tilix
 $fileManager = nemo
@@ -59,7 +59,7 @@ exec-once=nm-applet
 exec-once=blueberry-tray
 ```
 
-# Waydroid
+## Waydroid
 ```bash
 pikaur -S binder_linux-dkms waydroid
 ```
@@ -79,7 +79,7 @@ waydroid session start
 ```
 and `waydroid app install F-Droid.apk`.
 
-# Open Issues
+## Open Issues
 - Laptop lid close action
 - `blueberry-tray` isn't showing up
 - Screen stays black whenever the display changes resolution

@@ -18,7 +18,7 @@ Vom 24. bis zum 26. Dezember 2025 verbrachte ich meine Feiertage in der nostalgi
 
 <!--more-->
 
-# Otaru: Hafenromantik und der Kampf um die Uhrzeit
+## Otaru: Hafenromantik und der Kampf um die Uhrzeit
 
 Meine Ankunft in Otaru am Heiligabend wurde von der erwarteten Kälte und der rauen, ungeschminkten Schönheit des Hafens begleitet. Der Otaru-Kanal und der Hafenbereich, einst das geschäftige Herz des Heringshandels, haben im Winter eine ganz eigene Atmosphäre. Die alten Lagerhäuser aus Stein, die sich im dunklen Wasser spiegeln, erzählen von einer Zeit, als hier das Geld so locker saß wie der Schnee auf den Dächern. Spaziert man hier abseits der Hauptrouten entlang, wenn der Wind vom Meer herüberweht und einem Eiskristalle ins Gesicht treibt, spürt man die Geschichte der Stadt viel deutlicher und ehrlicher als in den polierten, warm beleuchteten Souvenirshops der Sakaimachi-Straße, wo sich alles nur um Käsekuchen und Glaswaren dreht.
 
@@ -35,7 +35,7 @@ Bevor ich am 26. Dezember endgültig in den Zug nach Sapporo stieg, stattete ich
 
 {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/OtaruUndSapporo/PXL_20251225_021911373.jpg" alt="Stille im Sumiyoshijinja im Schnee" width="1000" height="1000" >}}
 
-# Sapporo: Hoch hinaus (und tief blicken)
+## Sapporo: Hoch hinaus (und tief blicken)
 
 Die Zugfahrt von Otaru nach Sapporo ist kurz, kaum 40 Minuten, aber sie markiert den drastischen Wechsel von der historischen, fast dörflichen Hafenstadt in die moderne, schachbrettartig angelegte Metropole des Nordens. Der Zug schlängelt sich dabei zeitweise direkt an der Küste entlang, wo die Wellen fast bis an die Gleise schlagen – ein spektakuläres Panorama. In Sapporo angekommen, ging es für mich hoch hinaus – und zwar mehrfach, um die Stadt aus der Vogelperspektive zu begreifen.
 
@@ -49,7 +49,7 @@ Weniger Glück hatte ich zunächst mit meinem Ausflug zur Mount Moiwa Ropeway. M
 
 {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/OtaruUndSapporo/PXL_20251227_053618752.jpg" alt="Wolkenverhangener Blick vom Mount Moiwa" width="1000" height="1000" >}}
 
-# Eintauchen in die Geschichte Hokkaidos
+## Eintauchen in die Geschichte Hokkaidos
 
 Abseits der Aussichtstürme und Konsumtempel widmete ich mich auch der tiefgründigen und oft harten Geschichte dieser Insel. Ein Besuch im Hokkaido Museum und im Historical Village of Hokkaido (Kaitaku-no Mura) ist fast schon Pflicht, wenn man verstehen will, wie aus der wilden, unbarmherzigen Grenze des Nordens das heutige Hokkaido wurde.
 

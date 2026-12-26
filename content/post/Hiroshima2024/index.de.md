@@ -11,7 +11,7 @@ tags = [
 
 Bekannt ist die Stadt für seine unzähligen Denkmäler, Mahnmäler und Museen zum Weltkrieg und dem damit verbundenen Abwurf der amerikanischen Atombombe. So traurig und wichtig daas Thema ist, so möchte ich trotzdem eine Alterbative erwähnen. Denn es gibt Menschen die sich im Urlaub mit diesem Thema vielleicht nicht beschäftigen können/wollen. Ich habe diese Alternative heute selbst erkundet und bin sehr begeistert.
 
-# Mitaki-dera
+## Mitaki-dera
 Errichbar ist dieses wunderschöne Tempelgelände mit einem kurzen Zug-Trip und wenigen Minuten bergauf wandern. Kurz darauf steht man im wundervollem Tempel, versteckt in den bewaldeten Hängen des Berges Mitaki. Hier wandert man durch einen ruhigen Wald, das Rauschen des Baches begleitet die Schritte durch die Anlage.
 
 {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/Hiroshima2024/PXL_20241119_054044492.jpg" alt="Tempelgebäude" width="1400" height="1400" >}}

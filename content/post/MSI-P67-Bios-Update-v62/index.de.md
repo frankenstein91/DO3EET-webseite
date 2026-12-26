@@ -20,7 +20,7 @@ Da neuere Linux-Kernel und moderne Grafikkarten mit zeitgemäßer UEFI-Unterstü
 
 ---
 
-# Der MSI-Support und die verhängnisvolle Frage
+## Der MSI-Support und die verhängnisvolle Frage
 
 Auf der Support-Webseite von MSI findet man für die 6er-Serie (P67/H67/Z68) beim Sprung von Version 2.x auf 6.x keine gewöhnliche `.rom`- oder `.bin`-Datei für das boardeigene M-Flash, sondern lediglich eine ausführbare Windows-Datei: `E7673v62.exe`. Der Grund dafür: Mit Version 6.x wechselte MSI von Intel Management Engine 7 (ME7, 1.5/5 MB) auf Intel Management Engine 8 (ME8, 8 MB), um auch Ivy-Bridge-Prozessoren zu unterstützen. Dieser Wechsel erfordert eine Neupartitionierung des SPI-Flash-Bausteins in zwei Etappen.
 
@@ -43,7 +43,7 @@ Mit diesem scheinbaren Freifahrtschein machte ich mich ans Werk.
 
 ---
 
-# Vorbereitung des USB-Sticks
+## Vorbereitung des USB-Sticks
 
 Ich schnappte mir ein altes USB-Schätzchen (128 MB reichen für DOS völlig) und das aktuelle **FreeDOS 1.4 Lite USB-Image** (`FD14LITE.img`). Das Image wurde per `dd` auf den Stick geschrieben. 
 
@@ -54,7 +54,7 @@ Da der MSI-Flasher während der Ausführung temporäre Dateien entpacken muss, h
 
 ---
 
-# Der erste Versuch & Der 30-Minuten-Herzkasper
+## Der erste Versuch & Der 30-Minuten-Herzkasper
 
 Stick am rückseitigen USB-2.0-Port des MSI-Boards eingesteckt, über `F11` gebootet – FreeDOS meldete sich in Sekundenbruchteilen mit `C:\>`.
 
@@ -104,7 +104,7 @@ Jeder, der schon einmal ein BIOS geflasht hat, kennt dieses eisige Gefühl im Ma
 
 ---
 
-# Ursachenforschung: Warum das „Ja ist es“ eine Falle war
+## Ursachenforschung: Warum das „Ja ist es“ eine Falle war
 
 Bevor ich panisch den Netzstecker zog, ging es an die Analyse: Was genau war an dieser Stelle passiert?
 
@@ -127,7 +127,7 @@ Dazu kam, dass der MSI-Wrapper versuchte, über `system("cd XDXWRXGM")` in Sub-S
 
 ---
 
-# Die Lösung: Clean Real-Mode DOS
+## Die Lösung: Clean Real-Mode DOS
 
 Nachdem der PC ausgeschaltet und mit dem alten BIOS 2.70 unversehrt wieder hochgefahren war, passte ich den USB-Stick für einen echten **Clean-Boot** an:
 
@@ -177,7 +177,7 @@ AFUDOS.EXE E7673IMS.620 /p /b /n /k /x
 
 ---
 
-# Zweiter Versuch: Flash wie aus dem Bilderbuch
+## Zweiter Versuch: Flash wie aus dem Bilderbuch
 
 Stick wieder an den PC, gebootet – und die neue Begrüßung erschien sofort.
 
@@ -217,7 +217,7 @@ Die Intel-ME-8-Firmware wurde direkt aus dem SPI-Baustein finalisiert. Nach eine
 
 ---
 
-# Linux-Nachbereitung: Ein alter Workaround fliegt raus
+## Linux-Nachbereitung: Ein alter Workaround fliegt raus
 
 Nach dem erfolgreichen Update stand noch die Rückkehr zu Linux an. Auf dem System gab es eine historische Altlast in `/etc/default/grub`:
 ```text
@@ -229,7 +229,7 @@ Mit dem neuen BIOS 6.20 und aktivem UEFI-Boot ist dieser Workaround überflüssi
 
 ---
 
-# Fazit & Learnings für Nachahmer
+## Fazit & Learnings für Nachahmer
 
 1. **Glaube keinem unbegründeten „Ja ist es“:** FreeDOS ist großartig, aber hardwarenahe Flash-Tools aus der Ära 2011–2013 erwarten ein extrem primitives DOS-Umfeld.
 2. **`HIMEMX` ist der Feind von AFUDOS:** Wenn ein DOS-BIOS-Update sofort einfriert, liegt es fast immer an aktiven XMS-/EMS-Treibern. Immer mit `DOS=LOW` und ohne Treiber booten.

@@ -14,7 +14,7 @@ Alright folks, grab yourself a mug of tea or hot cocoa, because I've got a story
 <!--more-->
 {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/Detektiv1/fokus_stack_optimal.webp" alt="Otaru Winter" width="1000" height="1000" >}}
 
-# The Crime Scene: Completely Sus and Utterly Impossible
+## The Crime Scene: Completely Sus and Utterly Impossible
 
 Picture this: a young Hokkaido Prefectural Police officer—let's call him Tanaka—is standing there nearly freezing his ears off. He has zero clue what's going on and looks half a second away from crying. The guy's been on the force for three years; he knows all the usual stuff like bike thieves down by the canal or drunk tourists face-planting into snowbanks. But this? This is next-level weird. Straight-up X-Files material.
 
@@ -30,7 +30,7 @@ An old monk who looks about a hundred years old is full-on freaking out and mutt
 
 Tanaka's first instinct is to say something rational about "physics and all that," except honestly, "demon" is starting to sound more logical than anything else right now. He's half tempted to buy it, lol. I mean, look at the crime scene! How else do you explain it? Teleportation? Aliens?
 
-# Visitors from Tokyo: The Usual Suspects
+## Visitors from Tokyo: The Usual Suspects
 
 Suddenly, someone bellows from the back like he owns the whole place:
 > A Tengu? Don't talk nonsense! What rubbish! The wind probably just knocked it over and buried it in snow! Or trained crows carried it off!
@@ -43,7 +43,7 @@ While the "Master" starts rambling about "helicopters with giant magnets" (serio
 
 All of a sudden, he smirks down at his wristwatch. Not an "I'm getting ice cream later" smirk—more like a "Game over, I've got you, you are *so* cooked" smirk. Chills. That kid's plotting something, I'd bet money on it.
 
-# It's Showtime: The Sleeping Master Takes the Stage
+## It's Showtime: The Sleeping Master Takes the Stage
 
 What happens next? Nobody back at the precinct is ever going to believe Tanaka. If he puts this in his report, they're sending him straight to a psych eval.
 
@@ -70,7 +70,7 @@ the sleeping detective continues (though out of the corner of his eye, Tanaka co
 
 > Check out the science behind it: he used the tape as a sled! He looped the wide, heavy-duty tape around the lantern like a lasso while standing at the edge. Then he slid the whole thing across the frozen ice crust underneath the fresh snow right back to himself—without disturbing the snow on top. Smart, right? Physics, bitch! And only *after* that did he wipe the tape clean and string it up, to make it look like an official police line so nobody would notice the snow underneath was churned up. The perfect crime... almost.
 
-# Busted: The Truth Comes Out
+## Busted: The Truth Comes Out
 
 Silence. Dead silence in the courtyard. Just the wind whistling softly and a crow cawing somewhere in the distance.
 The young monk in charge of courtyard duties goes pale as a sheet. He's shaking, and it's not from the cold. He stares at the yellow tape like it's radioactive. He knows he's done for.

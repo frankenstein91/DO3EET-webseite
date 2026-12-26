@@ -61,7 +61,7 @@ Whether the interception happens directly on the end devices or, as in older pro
 ```
 
 
-# Potential Dangers
+## Potential Dangers
 Back in 2011, the CCC[^2] already warned that state authorities had gone way too far in their surveillance frenzy. Those concerns are more relevant than ever as the technical possibilities for monitoring online communication keep expanding.
 
 If such a key ever falls into the wrong hands, the fallout is impossible to contain. Governments—or whoever else gets hold of it—could intercept sensitive information like political opinions, private conversations, or trade secrets, and use it to blackmail, persecute, or discriminate against people.

@@ -14,7 +14,7 @@ Okay Leute, grabt euch nen Tee oder Kakao, denn ich muss euch was erzählen. Der
 <!--more-->
 {{< imgwebp src="https://do3eet-media.dreamofjapan.de/posts/Detektiv1/fokus_stack_optimal.webp" alt="Otaru Winter" width="1000" height="1000" >}}
 
-# Der Tatort: Komplett sus und absolut impossible
+## Der Tatort: Komplett sus und absolut impossible
 
 Checkt das mal: Ein junger Cop der Hokkaido-Polizei – nennen wir ihn Tanaka – steht da und friert sich fast die Ohren ab. Er peilt einfach gar nichts und sieht aus, als würde er gleich heulen. Der Typ ist seit drei Jahren dabei, kennt den ganzen Standard-Kram wie Fahrraddiebe am Kanal oder besoffene Touris, die in Schneewehen fallen. Aber das hier? Das ist next level weird. Das ist X-Files Material.
 
@@ -30,7 +30,7 @@ Ein alter Mönch, der aussieht als wäre er hundert Jahre alt, schiebt voll die 
 
 Tanaka will erst was Rationales sagen, so von wegen "Physik und so", aber ehrlich gesagt klingt "Dämon" gerade logischer als alles andere. Er ist kurz davor, es zu glauben, lol. Ich mein, guck dir den Tatort an! Wie soll das sonst gehen? Beamen? Aliens?
 
-# Besuch aus Tokio: Die üblichen Verdächtigen
+## Besuch aus Tokio: Die üblichen Verdächtigen
 
 Plötzlich brüllt einer von hinten rum, als wäre er der Boss vom ganzen Laden:
 > Tengu? Laber nicht! So ein Unsinn! Der Wind hat das Ding sicher nur umgepustet und dann zugeschneit! Oder dressierte Krähen haben es weggetragen!
@@ -43,7 +43,7 @@ Während der "Meister" jetzt irgendeinen Quatsch von "Hubschraubern mit Magneten
 
 Plötzlich grinst er in seine Armbanduhr. Aber nicht so ein "Ich freu mich auf Eiscreme"-Grinsen, sondern so ein "Game Over, ich hab dich, du bist sowas von erledigt"-Grinsen. Gänsehaut-Moment. Der Kleine plant irgendwas, da wette ich drauf.
 
-# It's Showtime: Der Schlafende Meister legt los
+## It's Showtime: Der Schlafende Meister legt los
 
 Was dann passiert, glaubt Tanaka eh keiner auf der Wache. Wenn der das in den Bericht schreibt, schicken die ihn zum Psychologen.
 
@@ -70,7 +70,7 @@ erklärt der Schlafende weiter (obwohl Tanaka schwören könnte, dass er im Auge
 
 > Pass auf, hier ist die Science dahinter: Er hat das Band als Schlitten benutzt! Er hat das breite, feste Band wie ein Lasso um die Laterne geworfen, als er noch am Rand stand. Dann hat er das Ding über die gefrorene Eisschicht unter dem Neuschnee zu sich gezogen. Ohne den Schnee zu berühren. Smart, oder? Physik, Bitch! Und erst danach hat er das Band saubergemacht und aufgehängt. Damit es so aussieht wie ne offizielle Absperrung und keiner checkt, dass der Schnee drunter aufgewühlt ist. Das perfekte Verbrechen... fast.
 
-# Busted: Die Wahrheit kommt ans Licht
+## Busted: Die Wahrheit kommt ans Licht
 
 Stille. Totale Stille im Hof. Nur der Wind pfeift leise und eine Krähe krächzt irgendwo.
 Der junge Mönch, der für den Hofdienst zuständig ist, wird kreidebleich. Er zittert, und das liegt nicht an der Kälte. Er starrt das gelbe Band an, als wäre es radioaktiv verseucht. Er weiß, dass er verloren hat.

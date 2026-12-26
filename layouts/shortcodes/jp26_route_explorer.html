@@ -104,9 +104,9 @@
         <span>Etappe #{{ .nr }} · {{ .dateLabel }}</span>
         <span class="jp26-tag">{{ .city }}</span>
       </div>
-      <h3 class="jp26-stage-card__title">
+      <h2 class="jp26-stage-card__title">
         <a href="{{ $stageUrl }}">{{ .title }}</a>
-      </h3>
+      </h2>
       {{- if not .slug }}
       <div><span class="jp26-tag" style="border-color:var(--jp-cyan); color:var(--jp-cyan);">Direkt in dieser Zusammenfassung (kein Einzelpost)</span></div>
       {{- end }}

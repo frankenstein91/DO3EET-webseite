@@ -20,7 +20,7 @@ Vor einigen Wochen gab es mitten in der Nacht einen abrupten Systemabsturz. Da i
 
 ---
 
-### Spurensuche im IPMI: Die Nadel im Lüfter-Heuhaufen
+## Spurensuche im IPMI: Die Nadel im Lüfter-Heuhaufen
 
 Glücklicherweise besitzen Server-Mainboards ein BMC mit IPMI (Intelligent Platform Management Interface). Selbst wenn das Betriebssystem hart wegschmiert, protokolliert der Baseboard Management Controller hardwarenahe Ereignisse unabhängig im sogenannten **System Event Log (SEL)**.
 
@@ -57,7 +57,7 @@ Ein Blick in die Systemd-Journale des vorherigen Boots (`journalctl -b -1`) brac
 
 ---
 
-### Die Topologie: Wo zum Teufel liegt `DIMMD3`?
+## Die Topologie: Wo zum Teufel liegt `DIMMD3`?
 
 Einen Slot-Namen im Log zu haben ist die halbe Miete. Ihn physisch im Gehäuse zwischen Kabelsträngen, zwei massiven CPU-Kühlern und 24 dicht gedrängten RAM-Riegeln zu finden, ist die andere.
 
@@ -102,7 +102,7 @@ Ergebnis:
 
 ---
 
-### Der Spickzettel-Trick
+## Der Spickzettel-Trick
 
 Weil es unhandlich ist, mit dem aufgeklappten Laptop auf dem aufgeschraubten Big-Tower herumzubalancieren, habe ich mir schnell mit Typst ein einseitiges A4-Datenblatt mit Lageplan, Slot-Kennzeichnung, Checkliste und Seriennummer gebaut und direkt über CUPS auf den HP-Netzwerkdrucker geschickt. 
 
@@ -110,7 +110,7 @@ Ein Zettel in der Hand, Taschenlampe an – und ab ans Gehäuse.
 
 ---
 
-### Der Schreckmoment: Die falsche Seriennummer?!
+## Der Schreckmoment: Die falsche Seriennummer?!
 
 PC ordnungsgemäß heruntergefahren, Kaltgerätestecker gezogen, geerdet, Seitenteil ab. 
 
@@ -126,7 +126,7 @@ Auf den Papieretiketten drucken Hersteller wie SK Hynix jedoch häufig nicht die
 
 ---
 
-### Die Stunde der Wahrheit: Der Kontroll-Boot
+## Die Stunde der Wahrheit: Der Kontroll-Boot
 
 Gehäuse wieder zu, Netzteil an, Einschaltknopf gedrückt. 
 
@@ -145,7 +145,7 @@ Ein Abgleich über alle verbleibenden Riegel: Die Seriennummer `2FCE471A` existi
 
 ---
 
-### Fazit & Homelab-Lektionen
+## Fazit & Homelab-Lektionen
 
 1. **ECC-RAM ist Gold wert:** In einem Consumer-System ohne Error Correction wäre der Rechner bei defekten Speicherzellen vermutlich schleichend mit Bit-Flips, korrupten Datenbanken oder Dateisystemfehlern gestorben. Dank ECC gab es eine klare Fehlermeldung mit genauer Slot-Angabe im BMC.
 2. **IPMI-Lüfterschwellen im Auge behalten:** Wenn die Lüfter im Leerlauf unter die BMC-Grenze fallen, läuft das SEL in wenigen Wochen voll. Die Grenzwerte lassen sich via `ipmitool sensor thresh "FAN1" lower 150 225 300` anpassen, damit echte Hardware-Fehler nicht im Rauschen untergehen.
