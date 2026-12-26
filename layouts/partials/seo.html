@@ -1,0 +1,224 @@
+{{- $siteTitle := .Site.Title -}}
+{{- $pageTitle := $siteTitle -}}
+{{- if not .IsHome -}}
+  {{- $cleanTitle := .Title | markdownify | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+  {{- if $cleanTitle -}}
+    {{- $pageTitle = $cleanTitle -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $fallbackDesc := .Site.Params.about.description | default $siteTitle -}}
+{{- $desc := "" -}}
+{{- if .IsHome -}}
+  {{- $desc = .Description | default $fallbackDesc -}}
+{{- else if .Description -}}
+  {{- $desc = .Description -}}
+{{- else if .IsPage -}}
+  {{- $summary := .Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+  {{- if $summary -}}
+    {{- $desc = $summary -}}
+  {{- else -}}
+    {{- $desc = printf "%s – %s" $pageTitle $siteTitle -}}
+  {{- end -}}
+{{- else if eq .Kind "term" -}}
+  {{- $desc = T "seo_term_description" (dict "Title" $pageTitle "SiteTitle" $siteTitle) | default (printf "%s – %s" $pageTitle $siteTitle) -}}
+{{- else if eq .Kind "taxonomy" -}}
+  {{- $desc = T "seo_taxonomy_description" (dict "Title" $pageTitle "SiteTitle" $siteTitle) | default (printf "%s – %s" $pageTitle $siteTitle) -}}
+{{- else if eq .Kind "section" -}}
+  {{- $summary := .Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+  {{- if $summary -}}
+    {{- $desc = $summary -}}
+  {{- else -}}
+    {{- $desc = T "seo_section_description" (dict "Title" $pageTitle "SiteTitle" $siteTitle) | default (printf "%s – %s" $pageTitle $siteTitle) -}}
+  {{- end -}}
+{{- else -}}
+  {{- $desc = $fallbackDesc -}}
+{{- end -}}
+{{- $desc = $desc | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 160 -}}
+
+{{- $isArticle := and .IsPage (in (slice "post" "japan2026-zusammenfassung") .Section) -}}
+{{- $langCode := .Site.Language.Locale | default .Site.Language.Lang -}}
+{{- $ogLocale := replace $langCode "-" "_" -}}
+{{- $authorName := .Params.author | default .Site.Params.author.name | default "Frank Tornack" -}}
+
+{{- /* Resolve preview image: frontmatter -> page resources -> first content image (excluding avatars/SVGs/data URIs) */ -}}
+{{- $ogImage := "" -}}
+{{- $ogImageAlt := "" -}}
+{{- with .Params.image -}}
+  {{- $ogImage = . -}}
+{{- else -}}
+  {{- with .Params.images -}}
+    {{- if gt (len .) 0 -}}
+      {{- $ogImage = index . 0 -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $ogImage -}}
+  {{- with .Resources.GetMatch "*{feature,cover,thumbnail}*" -}}
+    {{- if and (eq .ResourceType "image") (ne .MediaType.SubType "svg") -}}
+      {{- $ogImage = .Permalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if and (not $ogImage) .IsPage -}}
+  {{- range (.Resources.ByType "image") -}}
+    {{- if and (not $ogImage) (ne .MediaType.SubType "svg") -}}
+      {{- $ogImage = .Permalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if and (not $ogImage) .IsPage -}}
+  {{- $imgTags := findRE `<img[^>]+src="[^"]+"[^>]*>` .Content -}}
+  {{- range $imgTags -}}
+    {{- if not $ogImage -}}
+      {{- $srcMatch := findRESubmatch `src="([^"]+)"` . 1 -}}
+      {{- if gt (len $srcMatch) 0 -}}
+        {{- $candidate := index (index $srcMatch 0) 1 -}}
+        {{- $lower := lower $candidate -}}
+        {{- if and (not (strings.HasPrefix $lower "data:")) (not (strings.HasSuffix $lower ".svg")) (not (in $lower "/accounts/avatars/")) (not (in $lower "/custom_emojis/")) -}}
+          {{- $ogImage = $candidate -}}
+          {{- $altMatch := findRESubmatch `alt="([^"]+)"` . 1 -}}
+          {{- if gt (len $altMatch) 0 -}}
+            {{- $ogImageAlt = index (index $altMatch 0) 1 | htmlUnescape | strings.TrimSpace -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if $ogImage -}}
+  {{- if not (or (strings.HasPrefix $ogImage "http://") (strings.HasPrefix $ogImage "https://")) -}}
+    {{- if strings.HasPrefix $ogImage "/" -}}
+      {{- $ogImage = $ogImage | absURL -}}
+    {{- else -}}
+      {{- $ogImage = printf "%s%s" .Permalink $ogImage -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+<meta name="description" content="{{ $desc }}">
+
+<!-- OpenGraph -->
+<meta property="og:site_name" content="{{ $siteTitle }}">
+<meta property="og:title" content="{{ $pageTitle }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:type" content="{{ if $isArticle }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:locale" content="{{ $ogLocale }}">
+{{- if .IsTranslated }}
+  {{- range .Translations }}
+    {{- $altCode := .Language.Locale | default .Language.Lang }}
+<meta property="og:locale:alternate" content="{{ replace $altCode "-" "_" }}">
+  {{- end }}
+{{- end }}
+{{- if $ogImage }}
+<meta property="og:image" content="{{ $ogImage }}">
+  {{- if $ogImageAlt }}
+<meta property="og:image:alt" content="{{ $ogImageAlt }}">
+  {{- end }}
+{{- end }}
+{{- if $isArticle }}
+  {{- if not .Date.IsZero }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+  {{- end }}
+  {{- if not .Lastmod.IsZero }}
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+  {{- end }}
+<meta property="article:author" content="{{ $authorName }}">
+  {{- range .Params.tags }}
+<meta property="article:tag" content="{{ . }}">
+  {{- end }}
+{{- end }}
+
+<!-- Twitter / Social Card -->
+<meta name="twitter:card" content="{{ if $ogImage }}summary_large_image{{ else }}summary{{ end }}">
+<meta name="twitter:title" content="{{ $pageTitle }}">
+<meta name="twitter:description" content="{{ $desc }}">
+{{- if $ogImage }}
+<meta name="twitter:image" content="{{ $ogImage }}">
+  {{- if $ogImageAlt }}
+<meta name="twitter:image:alt" content="{{ $ogImageAlt }}">
+  {{- end }}
+{{- end }}
+
+<!-- Multilingual hreflang -->
+{{- if .IsTranslated }}
+  {{- $defaultLang := hugo.Sites.Default.Language.Lang -}}
+  {{- $xDefault := "" -}}
+  {{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+    {{- if eq .Language.Lang $defaultLang }}
+      {{- $xDefault = .Permalink -}}
+    {{- end }}
+  {{- end }}
+  {{- if not $xDefault }}
+    {{- $xDefault = (index .AllTranslations 0).Permalink -}}
+  {{- end }}
+<link rel="alternate" hreflang="x-default" href="{{ $xDefault }}">
+{{- end }}
+
+<!-- Structured Data (JSON-LD) -->
+{{- $sameAs := slice -}}
+{{- range .Site.Params.socialLinks -}}
+  {{- if and (strings.HasPrefix .url "https://") (not (strings.HasSuffix .url ".xml")) -}}
+    {{- $sameAs = $sameAs | append .url -}}
+  {{- end -}}
+{{- end -}}
+{{- $person := dict "@type" "Person" "name" $authorName "url" .Site.Home.Permalink -}}
+{{- if gt (len $sameAs) 0 -}}
+  {{- $person = merge $person (dict "sameAs" $sameAs) -}}
+{{- end -}}
+
+{{- $schema := dict -}}
+{{- if .IsHome -}}
+  {{- $schema = dict
+    "@context" "https://schema.org"
+    "@type" "WebSite"
+    "name" $siteTitle
+    "url" .Permalink
+    "description" $desc
+    "inLanguage" $langCode
+    "author" $person
+  -}}
+{{- else if $isArticle -}}
+  {{- $schema = dict
+    "@context" "https://schema.org"
+    "@type" "BlogPosting"
+    "headline" $pageTitle
+    "description" $desc
+    "url" .Permalink
+    "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+    "inLanguage" $langCode
+    "author" (dict "@type" "Person" "name" $authorName "url" .Site.Home.Permalink)
+    "publisher" (dict "@type" "Person" "name" $authorName "url" .Site.Home.Permalink)
+  -}}
+  {{- if not .Date.IsZero -}}
+    {{- $schema = merge $schema (dict "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")) -}}
+  {{- end -}}
+  {{- if not .Lastmod.IsZero -}}
+    {{- $schema = merge $schema (dict "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")) -}}
+  {{- end -}}
+  {{- with .Params.tags -}}
+    {{- $schema = merge $schema (dict "keywords" .) -}}
+  {{- end -}}
+  {{- if $ogImage -}}
+    {{- $schema = merge $schema (dict "image" $ogImage) -}}
+  {{- end -}}
+{{- else -}}
+  {{- $pageType := "WebPage" -}}
+  {{- if in (slice "section" "taxonomy" "term") .Kind -}}
+    {{- $pageType = "CollectionPage" -}}
+  {{- end -}}
+  {{- $schema = dict
+    "@context" "https://schema.org"
+    "@type" $pageType
+    "name" $pageTitle
+    "description" $desc
+    "url" .Permalink
+    "inLanguage" $langCode
+  -}}
+  {{- if $ogImage -}}
+    {{- $schema = merge $schema (dict "image" $ogImage) -}}
+  {{- end -}}
+{{- end -}}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>

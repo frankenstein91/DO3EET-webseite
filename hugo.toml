@@ -154,11 +154,16 @@ name = "Frank Tornack"
 [languages]
   [languages.de]
     label = "Deutsch"
+    locale = "de-DE"
     weight = 10
 
   [languages.en]
     label = "English"
+    locale = "en-US"
     weight = 20
+    [languages.en.params.about]
+      title = "DO3EET"
+      description = "I'm Frank. A computer scientist and amateur radio operator from Germany. I also love traveling to Japan."
 
 
 [markup]

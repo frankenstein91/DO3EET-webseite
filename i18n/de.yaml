@@ -18,4 +18,10 @@
   translation: "Von"
 - id: on_this_page
   translation: "Auf dieser Seite:"
+- id: seo_term_description
+  translation: "Beiträge zum Thema „{{ .Title }}“ – {{ .SiteTitle }}."
+- id: seo_taxonomy_description
+  translation: "Übersicht aller {{ .Title }} – {{ .SiteTitle }}."
+- id: seo_section_description
+  translation: "Alle Beiträge im Bereich „{{ .Title }}“ – {{ .SiteTitle }}."
 

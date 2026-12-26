@@ -18,4 +18,10 @@
   translation: "By"
 - id: on_this_page
   translation: "On this page:"
+- id: seo_term_description
+  translation: "Posts tagged “{{ .Title }}” on {{ .SiteTitle }}."
+- id: seo_taxonomy_description
+  translation: "Overview of all {{ .Title }} on {{ .SiteTitle }}."
+- id: seo_section_description
+  translation: "All posts in “{{ .Title }}” on {{ .SiteTitle }}."
 
