@@ -115,6 +115,13 @@ Auch mit Blick nach Japan hält 2027 ein paar besondere Marken bereit – inklus
 * **100 Jahre U-Bahn in Asien – Tokyo Metro Ginza Line (1927 → 2027):** Nicht nur die Quantenphysik feiert 2027 ihr Hundertjähriges: Am **30. Dezember 1927** rollte zwischen **Ueno und Asakusa** in Tokio die allererste U-Bahn Japans – und zugleich ganz Asiens –, die heutige gelbe **Ginza Line**. Ende 2027 wird sie stolze **100 Jahre** alt.
 * **Das „eigentliche“ Chūō-Shinkansen-Jahr (schade!):** Über mehr als ein Jahrzehnt hinweg galt **2027** als das große, fest angepeilte Eröffnungsjahr für den ersten Abschnitt der Magnetschwebebahn **Chūō Shinkansen** (Tokio/Shinagawa – Nagoya mit bis zu 505 km/h in rund 40 Minuten). Wegen des jahrelangen Streits um die Tunnelarbeiten in der Präfektur Shizuoka musste dieses Ziel allerdings aufgegeben werden – aktuell wird frühestens Mitte der 2030er Jahre damit gerechnet. Sehr schade, denn eine Fahrt im 500-km/h-Maglev hätte wunderbar zu diesem Jahr gepasst.
 
+## 8. 50 Jahre Mikroprozessor-Geschichte (1977 → 2027)
+
+Auch in der CPU-Welt markiert 2027 ein rundes Halbjahrhundert-Jubiläum – gleich zwei wegweisende 8-Bit-Prozessoren von **1977** werden in diesem Jahr **50 Jahre** alt:
+
+* **Intel 8085 (März 1977):** Der direkte Nachfolger des legendären 8080 und gleichzeitig Intels letzter großer 8-Bit-Prozessor vor dem 8086 – dank einfacher 5-Volt-Versorgung ein Arbeitstier in zahllosen frühen Computern, Terminals und Embedded-Systemen.
+* **Bellmac-8 (1977):** Entwickelt von den Bell Labs, war er einer der ersten Ein-Chip-Mikroprozessoren in **CMOS**-Technik und damit ein früher Vorbote der stromsparenden Chip-Architekturen, ohne die heute nichts mehr läuft.
+
 ## Auf ein starkes Jahr 2027!
 
 Eine Primzahl nach zehn Jahren Durststrecke, der erste Primzahlzwilling des Jahrhunderts, kryptografisch „safe“ und in Basis 36 auch noch `1KB` – wenn das kein gutes Omen für ein neues Jahr voller spannender Technik-, Funk- und Astronomie-Projekte ist, dann weiß ich auch nicht.

@@ -115,6 +115,13 @@ Looking over to Japan, 2027 brings a few notable milestones as well—including 
 * **100 Years of Subways in Asia – Tokyo Metro Ginza Line (1927 → 2027):** Quantum physics isn't the only thing turning 100 in 2027: on **December 30, 1927**, the very first subway line in Japan—and all of Asia—opened between **Ueno and Asakusa** in Tokyo, today's yellow **Ginza Line**. At the end of 2027, it celebrates its **centennial**.
 * **The "Original" Chūō Shinkansen Year (a pity!):** For well over a decade, **2027** was famously slated as the target opening year for the first phase of the superconducting maglev **Chūō Shinkansen** (Tokyo/Shinagawa to Nagoya in ~40 minutes at up to 505 km/h). Due to years of disputes over tunneling through Shizuoka Prefecture, however, that target had to be abandoned, pushing the opening to the mid-2030s at the earliest. A real pity—a 500 km/h maglev ride would have been a fitting highlight for 2027.
 
+## 8. 50 Years of Microprocessor History (1977 → 2027)
+
+In the world of CPUs, 2027 also marks a half-century milestone—two notable 8-bit processors from **1977** turn **50** this year:
+
+* **Intel 8085 (March 1977):** The direct successor to the iconic 8080 and Intel's last major 8-bit processor before the 8086—requiring only a single 5-volt supply, it became a workhorse in countless early computers, terminals, and embedded systems.
+* **Bellmac-8 (1977):** Developed at Bell Labs, it was one of the earliest single-chip microprocessors built in **CMOS**, an early forerunner of the low-power chip designs that underpin modern computing.
+
 ## Here's to a Great 2027!
 
 A prime year after a ten-year wait, the first twin prime of the century, cryptographically "safe," and `1KB` in base 36—if that isn't a good omen for a new year full of exciting tech, amateur radio, and astronomy projects, I don't know what is.
