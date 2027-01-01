@@ -99,6 +99,14 @@ Dass Primzahlen keine reine Erfindung von Mathematikern sind, zeigt ausgerechnet
 
 Im Frühjahr **2027** (zuletzt 2014) ist nach genau **13 Jahren** wieder die sogenannte *Baton Rouge Brood* (**Brood XXII**) in Teilen von Louisiana und Mississippi an der Reihe. Ein Primzahl-Jahr, in dem also sogar die Natur im Primzahl-Takt schlüpft.
 
+## 6. 2027 auf Straße, im ÖPNV und in der Luft
+
+Selbst wer in Deutschland einfach vor die Tür geht – oder abhebt –, kann der Zahl 2027 auf Schildern, Fahrplänen und Anzeigetafeln begegnen:
+
+* **Staatsstraße `St 2027` (Bayern):** Eine Bundesstraße 2027 gibt es zwar nicht (Bundesstraßen sind maximal dreistellig nummeriert), aber im bayerischen Regierungsbezirk Schwaben existiert tatsächlich die **Staatsstraße 2027** – sie zieht sich unter anderem durch die Landkreise Unterallgäu, Augsburg und Günzburg (etwa über Schwabmünchen, Lagerlechfeld und Zusmarshausen).
+* **Buslinie `2027` (Niedersachsen):** Auch im öffentlichen Nahverkehr fährt die Zahl mit: Im Raum Stade – Himmelpforten – Oldendorf – Gräpel bedient die **KVG Stade** ganz regulär die Regionalbuslinie **2027**.
+* **Flugnummern mit 2027:** Auch am Himmel trägt so mancher Flug die Jahreszahl im Rufzeichen bzw. auf dem Ticket – darunter **Lufthansa `LH 2027`** (Düsseldorf – München), **Eurowings `EW 2027`** (u. a. Dresden – Stuttgart) und **Condor `DE 2027`** (u. a. Phoenix – Frankfurt).
+
 ## Auf ein starkes Jahr 2027!
 
 Eine Primzahl nach zehn Jahren Durststrecke, der erste Primzahlzwilling des Jahrhunderts, kryptografisch „safe“ und in Basis 36 auch noch `1KB` – wenn das kein gutes Omen für ein neues Jahr voller spannender Technik-, Funk- und Astronomie-Projekte ist, dann weiß ich auch nicht.

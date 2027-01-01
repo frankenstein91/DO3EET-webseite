@@ -99,6 +99,14 @@ Prime numbers are not just an abstract invention of mathematicians—nature uses
 
 In spring **2027** (last seen in 2014), it is once again time for the 13-year *Baton Rouge Brood* (**Brood XXII**) across parts of Louisiana and Mississippi. A prime-numbered year in which even nature keeps time in primes.
 
+## 6. 2027 on German Roads, Transit, and in the Air
+
+Even closer to home in Germany, you can literally run into the number 2027 on road signs, bus timetables, and airport departure boards:
+
+* **State Road `St 2027` (Bavaria):** There is no federal highway *B 2027* (German *Bundesstraßen* only go up to three digits), but Bavaria's Swabia region does have **Staatsstraße 2027**, winding through the districts of Unterallgäu, Augsburg, and Günzburg (passing places like Schwabmünchen, Lagerlechfeld, and Zusmarshausen).
+* **Bus Route `2027` (Lower Saxony):** Public transit has its own 2027 as well: in the Stade – Himmelpforten – Oldendorf – Gräpel area, **KVG Stade** operates regional bus route **2027**.
+* **Flight Numbers:** In the air, several airlines use 2027 as a flight number too—including **Lufthansa `LH 2027`** (Düsseldorf – Munich), **Eurowings `EW 2027`** (e.g., Dresden – Stuttgart), and **Condor `DE 2027`** (e.g., Phoenix – Frankfurt).
+
 ## Here's to a Great 2027!
 
 A prime year after a ten-year wait, the first twin prime of the century, cryptographically "safe," and `1KB` in base 36—if that isn't a good omen for a new year full of exciting tech, amateur radio, and astronomy projects, I don't know what is.
