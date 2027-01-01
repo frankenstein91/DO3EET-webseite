@@ -11,10 +11,13 @@ tags = [
     "Primzahlen",
     "Zahlentheorie",
     "Informatik",
+    "Physik",
+    "Astronomie",
+    "Biologie",
     "2027"
 ]
-description = "Frohes neues Jahr 2027! Warum wir zehn Jahre auf diese Jahreszahl gewartet haben: Primzahl-Comeback, der erste Primzahlzwilling des 21. Jahrhunderts, eine Safe Prime, Collatz-Rekorde und 1KB in Basis 36."
-summary = "Willkommen im Jahr 2027! Aus mathematischer Sicht ist der Jahreswechsel ein echtes Ereignis: Nach zehn Jahren Pause ist die Jahreszahl endlich wieder eine Primzahl – und nicht nur irgendeine, sondern der Auftakt zum ersten Primzahlzwilling des 21. Jahrhunderts, eine sichere Primzahl und in Basis 36 schlicht 1KB."
+description = "Frohes neues Jahr 2027! Warum diese Jahreszahl besonders ist: Primzahl-Comeback, der erste Primzahlzwilling des 21. Jahrhunderts, eine Safe Prime, Collatz, 1KB in Basis 36 sowie 100 Jahre Quantenphysik und die Sonnenfinsternis 2027."
+summary = "Willkommen im Jahr 2027! Aus Sicht von Mathematik, Informatik, Physik und Astronomie hat dieses Jahr einiges zu bieten: Nach zehn Jahren Pause ist die Jahreszahl wieder eine Primzahl, bildet den ersten Primzahlzwilling des 21. Jahrhunderts, steht für 100 Jahre Solvay-Konferenz und Unschärferelation – und bringt am 2. August eine Jahrhundert-Sonnenfinsternis."
 +++
 
 Frohes neues Jahr! Ich hoffe, ihr seid gut in den **1. Januar 2027** gestartet.
@@ -71,6 +74,30 @@ Je nachdem, welche Basis man wählt, versteckt 2027 überraschende Abkürzungen 
 | **Basis 13** | **`BCC`** | Besteht nur aus zwei Zeichen und erinnert verdächtig an *Blind Carbon Copy* oder *Block Check Character*. |
 | **Basis 23** | **`3J3`** | Ein echtes Palindrom – vorwärts wie rückwärts identisch. |
 | **Basis 27** | **`2L2`** | Und noch ein Palindrom! |
+
+## 4. 2027 in Physik und Astronomie
+
+Auch wenn `2027` nicht als exakter Wert in den fundamentalen Naturkonstanten steht, spielt die Zahl – und das Jahr selbst – in der Physik und am Nachthimmel eine bemerkenswerte Rolle:
+
+### 100 Jahre Quanten-Meilensteine (1927 → 2027)
+2027 markiert das **100-jährige Jubiläum** eines der prägendsten Jahre der modernen Physik:
+* **5. Solvay-Konferenz (1927):** Das legendäre Brüsseler Treffen (*„Elektronen und Photonen“*) mit der berühmten Debatte zwischen Albert Einstein und Niels Bohr über die Grundlagen der Quantenmechanik.
+* **Heisenbergsche Unschärferelation (1927):** Im selben Jahr veröffentlichte Werner Heisenberg seine grundlegende Arbeit zur Unschärferelation.
+* **Experimenteller Nachweis der Materiewellen (1927):** Durch die Elektronenbeugung (Davisson-Germer-Experiment sowie G. P. Thomson) wurde Louis de Broglies Theorie (\(\lambda = h / p\)) erstmals im Labor bestätigt.
+
+### Die Zahl 2027 am Himmel
+Wer in astronomischen Katalogen blättert, begegnet der 2027 gleich zweimal:
+* **NGC 2027:** Ein offener Sternhaufen (ca. 12 mag) im Sternbild Schwertfisch (*Dorado*), der zur Großen Magellanschen Wolke (LMC) gehört.
+* **Asteroid `(2027) Shen Guo`:** Ein Hauptgürtel-Asteroid, benannt nach dem chinesischen Universalgelehrten und Astronomen **Shen Guo** (1031–1095), der unter anderem die magnetische Deklination des Kompasses beschrieb.
+
+### Die Jahrhundert-Sonnenfinsternis am 2. August 2027
+Und schließlich wartet 2027 auch noch mit einem echten Himmelsereignis auf: Am **2. August 2027** zieht eine totale Sonnenfinsternis über Südspanien, Gibraltar, Nordafrika und die Arabische Halbinsel. Bei Luxor in Ägypten erreicht die Totalität **6 Minuten und 22 Sekunden** – die längste totale Sonnenfinsternis über Land bis zum Jahr **2114**.
+
+## 5. Primzahlen in der Natur: 2027 schlüpft Brood XXII
+
+Dass Primzahlen keine reine Erfindung von Mathematikern sind, zeigt ausgerechnet das Tierreich – und zwar genau in diesem Jahr. Nordamerikanische periodische Zikaden (*Magicicada*) verbringen fast ihr gesamtes Leben unter der Erde und schlüpfen streng synchron alle **13 oder 17 Jahre**. Dass beides **Primzahlen** sind, ist ein cleverer evolutionärer Schutzmechanismus: So vermeiden die Zikaden, dass ihr Massenschlupf regelmäßig mit den 2-, 3-, 4- oder 6-Jahres-Zyklen von Fressfeinden zusammentrifft.
+
+Im Frühjahr **2027** (zuletzt 2014) ist nach genau **13 Jahren** wieder die sogenannte *Baton Rouge Brood* (**Brood XXII**) in Teilen von Louisiana und Mississippi an der Reihe. Ein Primzahl-Jahr, in dem also sogar die Natur im Primzahl-Takt schlüpft.
 
 ## Auf ein starkes Jahr 2027!
 

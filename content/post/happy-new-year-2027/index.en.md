@@ -11,10 +11,13 @@ tags = [
     "Prime Numbers",
     "Number Theory",
     "Computer Science",
+    "Physics",
+    "Astronomy",
+    "Biology",
     "2027"
 ]
-description = "Happy New Year 2027! Why we waited ten years for this number: a prime comeback, the first twin prime of the 21st century, a Safe Prime, a Collatz climb, and 1KB in base 36."
-summary = "Welcome to 2027! From a mathematical point of view, turning the calendar page this time is a genuine milestone: after a ten-year wait, the year is finally prime again—not only kicking off the first twin prime pair of the 21st century, but also qualifying as a Safe Prime and spelling out 1KB in base 36."
+description = "Happy New Year 2027! Why this year stands out: a prime comeback, the first twin prime of the 21st century, a Safe Prime, Collatz, 1KB in base 36, 100 years of quantum milestones, and the 2027 solar eclipse."
+summary = "Welcome to 2027! Across mathematics, computer science, physics, and astronomy, this year has plenty to offer: after a ten-year wait it is prime again, kicks off the first twin prime pair of the 21st century, marks 100 years since the 1927 Solvay Conference and Heisenberg's uncertainty principle, and brings a once-in-a-century total solar eclipse on August 2."
 +++
 
 Happy New Year! I hope you had a great start into **January 1, 2027**.
@@ -71,6 +74,30 @@ Depending on the base you pick, 2027 hides some neat shortcuts and symmetries:
 | **Base 13** | **`BCC`** | Uses only two distinct symbols and looks suspiciously like *Blind Carbon Copy* or *Block Check Character*. |
 | **Base 23** | **`3J3`** | A true palindrome—identical forwards and backwards. |
 | **Base 27** | **`2L2`** | And another palindrome! |
+
+## 4. 2027 in Physics and Astronomy
+
+Even if `2027` does not appear as an exact value among fundamental physical constants, both the number and the year itself play a remarkable role in physics and astronomy:
+
+### 100 Years of Quantum Milestones (1927 → 2027)
+2027 marks the **centennial** of one of the most defining years in modern physics:
+* **5th Solvay Conference (1927):** The legendary Brussels gathering (*"Electrons and Photons"*) featuring the famous debate between Albert Einstein and Niels Bohr over the foundations of quantum mechanics.
+* **Heisenberg's Uncertainty Principle (1927):** In the very same year, Werner Heisenberg published his landmark paper on the uncertainty principle.
+* **Experimental Proof of Matter Waves (1927):** Through electron diffraction (the Davisson–Germer experiment and G. P. Thomson), Louis de Broglie's hypothesis (\(\lambda = h / p\)) was confirmed in the lab for the first time.
+
+### The Number 2027 in the Sky
+Flip through astronomical catalogs and you will run into 2027 twice:
+* **NGC 2027:** An open star cluster (around magnitude 12) in the constellation Dorado, located within the Large Magellanic Cloud (LMC).
+* **Asteroid `(2027) Shen Guo`:** A main-belt asteroid named after the Chinese polymath and astronomer **Shen Guo** (1031–1095), who among other things described the magnetic declination of the compass.
+
+### The Total Solar Eclipse of August 2, 2027
+Finally, 2027 brings a true once-in-a-generation skywatching event: on **August 2, 2027**, a total solar eclipse will sweep across southern Spain, Gibraltar, North Africa, and the Arabian Peninsula. Near Luxor in Egypt, totality will last **6 minutes and 22 seconds**—the longest total solar eclipse visible from land until **2114**.
+
+## 5. Prime Numbers in Nature: Brood XXII Emerges in 2027
+
+Prime numbers are not just an abstract invention of mathematicians—nature uses them too, and right on cue this year. North American periodical cicadas (*Magicicada*) spend almost their entire lives underground, emerging in massive, synchronized swarms every **13 or 17 years**. The fact that both are **prime numbers** is a clever evolutionary defense: it minimizes the overlap with predators that follow 2-, 3-, 4-, or 6-year population cycles.
+
+In spring **2027** (last seen in 2014), it is once again time for the 13-year *Baton Rouge Brood* (**Brood XXII**) across parts of Louisiana and Mississippi. A prime-numbered year in which even nature keeps time in primes.
 
 ## Here's to a Great 2027!
 
