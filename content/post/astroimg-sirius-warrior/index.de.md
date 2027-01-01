@@ -2,7 +2,7 @@
 title = "AstroImg „Sirius Warrior“ Quest: Wenn die eigene Plattform Sirius erkennt – und ihn trotzdem ablehnt"
 date = "2026-12-24T10:53:44+01:00"
 draft = false
-toc = true
+toc = false
 author = "Frank Tornack"
 tags = [
     "Astronomie",

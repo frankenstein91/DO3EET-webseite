@@ -2,7 +2,7 @@
 title = "Neues Retro-Projekt gestartet: SHARP PC-E500S unter Linux – PLINK-Server, Amateurfunk-Logbuch & erste Schritte Richtung Rust/WASM-Emulator"
 date = "2026-12-14T18:30:00+01:00"
 draft = false
-toc = true
+toc = false
 author = "Frank Tornack"
 tags = [
     "SHARP",

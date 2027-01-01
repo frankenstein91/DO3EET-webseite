@@ -2,7 +2,7 @@
 title = 'AstroImg "Sirius Warrior" Quest: When the Platform Identifies Sirius Itself – and Rejects It Anyway'
 date = "2026-12-24T10:53:44+01:00"
 draft = false
-toc = true
+toc = false
 author = "Frank Tornack"
 tags = [
     "Astronomy",

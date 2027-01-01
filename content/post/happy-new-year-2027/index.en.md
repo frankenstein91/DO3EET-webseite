@@ -2,7 +2,7 @@
 title = "Happy New Year 2027: Why This Year Is a Mathematical Treat"
 date = "2027-01-01T13:45:54+01:00"
 draft = false
-toc = true
+toc = false
 math = true
 author = "Frank Tornack"
 tags = [

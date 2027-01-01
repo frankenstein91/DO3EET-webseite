@@ -2,7 +2,7 @@
 title = "Mein gehärteter 40C3-Laptop mit Arch Linux: Die komplette Nachbauanleitung (LUKS2, Secure Boot, Stealth-Firewall, Offline-KI & Amateurfunk)"
 date = "2026-12-21T12:56:42+01:00"
 draft = false
-toc = true
+toc = false
 author = "Frank Tornack"
 tags = [
     "40C3",

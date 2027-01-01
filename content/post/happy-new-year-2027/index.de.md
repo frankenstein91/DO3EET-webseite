@@ -2,7 +2,7 @@
 title = "Frohes neues Jahr 2027: Warum diese Jahreszahl ein mathematischer Glücksfall ist"
 date = "2027-01-01T13:45:54+01:00"
 draft = false
-toc = true
+toc = false
 math = true
 author = "Frank Tornack"
 tags = [
