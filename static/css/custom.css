@@ -1248,4 +1248,9 @@ img {
     display: none;
 }
 
+/* Inline MathJax sauber auf die Grundlinie des Fließtexts setzen */
+mjx-container[jax="CHTML"]:not([display="true"]) {
+    vertical-align: baseline;
+}
+
 
