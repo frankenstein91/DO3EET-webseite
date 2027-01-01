@@ -107,6 +107,14 @@ Selbst wer in Deutschland einfach vor die Tür geht – oder abhebt –, kann de
 * **Buslinie `2027` (Niedersachsen):** Auch im öffentlichen Nahverkehr fährt die Zahl mit: Im Raum Stade – Himmelpforten – Oldendorf – Gräpel bedient die **KVG Stade** ganz regulär die Regionalbuslinie **2027**.
 * **Flugnummern mit 2027:** Auch am Himmel trägt so mancher Flug die Jahreszahl im Rufzeichen bzw. auf dem Ticket – darunter **Lufthansa `LH 2027`** (Düsseldorf – München), **Eurowings `EW 2027`** (u. a. Dresden – Stuttgart) und **Condor `DE 2027`** (u. a. Phoenix – Frankfurt).
 
+## 7. 2027 in Japan: Reiwa 9, 100 Jahre U-Bahn und ein geplatzter Maglev-Traum
+
+Auch mit Blick nach Japan hält 2027 ein paar besondere Marken bereit – inklusive eines kleinen Wermutstropfens:
+
+* **Reiwa 9 (令和9年) & das Schnapszahl-Datum `9.9.9`:** Nach dem japanischen Kaiserkalender ist 2027 das neunte Jahr der Reiwa-Ära. Damit fällt der **9. September 2027** auf das prägnante Datum **令和9年9月9日** (`9.9.9`). Solche Ziffernfolgen (*Zorome*) sind in Japan traditionell begehrt – etwa für Eheschließungen, limitierte Gedenkfahrkarten oder Schrein-Stempel (*Goshuin*).
+* **100 Jahre U-Bahn in Asien – Tokyo Metro Ginza Line (1927 → 2027):** Nicht nur die Quantenphysik feiert 2027 ihr Hundertjähriges: Am **30. Dezember 1927** rollte zwischen **Ueno und Asakusa** in Tokio die allererste U-Bahn Japans – und zugleich ganz Asiens –, die heutige gelbe **Ginza Line**. Ende 2027 wird sie stolze **100 Jahre** alt.
+* **Das „eigentliche“ Chūō-Shinkansen-Jahr (schade!):** Über mehr als ein Jahrzehnt hinweg galt **2027** als das große, fest angepeilte Eröffnungsjahr für den ersten Abschnitt der Magnetschwebebahn **Chūō Shinkansen** (Tokio/Shinagawa – Nagoya mit bis zu 505 km/h in rund 40 Minuten). Wegen des jahrelangen Streits um die Tunnelarbeiten in der Präfektur Shizuoka musste dieses Ziel allerdings aufgegeben werden – aktuell wird frühestens Mitte der 2030er Jahre damit gerechnet. Sehr schade, denn eine Fahrt im 500-km/h-Maglev hätte wunderbar zu diesem Jahr gepasst.
+
 ## Auf ein starkes Jahr 2027!
 
 Eine Primzahl nach zehn Jahren Durststrecke, der erste Primzahlzwilling des Jahrhunderts, kryptografisch „safe“ und in Basis 36 auch noch `1KB` – wenn das kein gutes Omen für ein neues Jahr voller spannender Technik-, Funk- und Astronomie-Projekte ist, dann weiß ich auch nicht.

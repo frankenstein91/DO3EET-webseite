@@ -107,6 +107,14 @@ Even closer to home in Germany, you can literally run into the number 2027 on ro
 * **Bus Route `2027` (Lower Saxony):** Public transit has its own 2027 as well: in the Stade – Himmelpforten – Oldendorf – Gräpel area, **KVG Stade** operates regional bus route **2027**.
 * **Flight Numbers:** In the air, several airlines use 2027 as a flight number too—including **Lufthansa `LH 2027`** (Düsseldorf – Munich), **Eurowings `EW 2027`** (e.g., Dresden – Stuttgart), and **Condor `DE 2027`** (e.g., Phoenix – Frankfurt).
 
+## 7. 2027 in Japan: Reiwa 9, 100 Years of Subway History, and a Postponed Maglev Dream
+
+Looking over to Japan, 2027 brings a few notable milestones as well—including one minor disappointment:
+
+* **Reiwa 9 (令和9年) & the Triple-Nine Date `9.9.9`:** On the Japanese imperial calendar, 2027 is the ninth year of the Reiwa era. That means **September 9, 2027** becomes **令和9年9月9日** (`9.9.9`). Such repeating-digit dates (*Zorome*) are hugely popular in Japan for marriage registrations, commemorative train tickets, and shrine stamps (*Goshuin*).
+* **100 Years of Subways in Asia – Tokyo Metro Ginza Line (1927 → 2027):** Quantum physics isn't the only thing turning 100 in 2027: on **December 30, 1927**, the very first subway line in Japan—and all of Asia—opened between **Ueno and Asakusa** in Tokyo, today's yellow **Ginza Line**. At the end of 2027, it celebrates its **centennial**.
+* **The "Original" Chūō Shinkansen Year (a pity!):** For well over a decade, **2027** was famously slated as the target opening year for the first phase of the superconducting maglev **Chūō Shinkansen** (Tokyo/Shinagawa to Nagoya in ~40 minutes at up to 505 km/h). Due to years of disputes over tunneling through Shizuoka Prefecture, however, that target had to be abandoned, pushing the opening to the mid-2030s at the earliest. A real pity—a 500 km/h maglev ride would have been a fitting highlight for 2027.
+
 ## Here's to a Great 2027!
 
 A prime year after a ten-year wait, the first twin prime of the century, cryptographically "safe," and `1KB` in base 36—if that isn't a good omen for a new year full of exciting tech, amateur radio, and astronomy projects, I don't know what is.
